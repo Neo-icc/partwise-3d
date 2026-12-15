@@ -1,0 +1,16 @@
+import {createServer} from 'node:http'
+import {readFileSync} from 'node:fs'
+export async function local(){
+ const files=Object.fromEntries(['index.html','bicycle.html','heart.html','topics.js','bicycle.webp','heart.webp'].map(n=>[n,readFileSync('../partwise-3d/'+n)]))
+ files['all.html']=readFileSync('../Partwise-3D.html')
+ const server=createServer((req,res)=>{
+   const path=req.url.split('?')[0].split('/').at(-1)||'index.html'
+   if(!Object.hasOwn(files,path)){res.writeHead(404);res.end();return}
+   const type=path.endsWith('.js')?'text/javascript; charset=utf-8':path.endsWith('.webp')?'image/webp':'text/html; charset=utf-8'
+   res.writeHead(200,{'Content-Type':type,'Cache-Control':'no-cache'})
+   res.end(files[path])
+ })
+ await new Promise(ok=>server.listen(0,'127.0.0.1',ok))
+ server.unref()
+ return {server,url:'http://127.0.0.1:'+server.address().port+'/partwise-3d/'}
+}

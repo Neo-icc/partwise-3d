@@ -68,6 +68,7 @@ dialog h2{font-size:21px}
 .close{width:36px;height:36px;border-radius:50%;justify-content:center;margin-right:-7px}
 dialog p{color:#555965;font-size:14px;line-height:1.75;margin-top:5px}
 dialog h3{font-size:16px;margin:19px 0 0}
+dialog .maker{display:block;color:#6c737e;font-size:12px;line-height:1.4;font-weight:450;letter-spacing:.012em;margin-top:17px}
 #offline-view{border:none;display:block;width:100%;height:100dvh;position:fixed;inset:0;z-index:99;background:#fff}
 @media(min-width:850px) and (max-height:800px){:root{--header:65px}main{padding:4.5vh 0 14px}.heading{margin-bottom:24px}h1{font-size:40px}.heading p{margin-top:9px}.cardtop{padding-top:20px}.art{height:clamp(232px,40vh,318px)}.cardbottom{padding:20px 0 23px}footer{margin-top:24px}}
 @media(max-width:970px){:root{--page:92vw}h1{font-size:36px}.cardbottom{margin:0 21px}.cardtop{padding:20px 21px 0}.open{width:40px;height:40px}.category{font-size:12px}.id{font-size:11px}.cardbottom p{font-size:13px}}
@@ -118,6 +119,13 @@ html:lang(en) h1{padding-left:0}
  .heading{justify-content:center}.open{width:auto;height:30px;font-size:11px;border-radius:25px;padding:0 9px;gap:4px}.open svg{width:13px}
 }
 @media(max-height:560px) and (max-width:590px) and (orientation:landscape){.open span{display:none}.cardbottom{margin:0 9px}.open{padding:0 7px;height:27px}h2{font-size:15px}}
+.phone-note{display:none}
+@media(max-width:600px) and (orientation:portrait){
+.heading .phone-note{display:flex;gap:5px;justify-content:center;align-items:center;font-size:12px;color:#666d78;margin-top:9px}
+.heading .phone-note svg{width:15px;height:15px}
+.heading .phone-note svg:nth-of-type(2){margin-left:8px}
+.heading p:not(.phone-note){display:none}
+}
 .card[aria-busy="true"] .open svg{display:none}.card[aria-busy="true"] .open:after{content:'';width:14px;height:14px;border-radius:50%;border:2px solid #fff5;border-top-color:#fff;animation:load .7s linear infinite}@keyframes load{to{transform:rotate(360deg)}}@media(prefers-reduced-motion:reduce){.card[aria-busy="true"] .open:after{animation:none}}</style></head>
 <body>
 <div id="library">
@@ -129,6 +137,7 @@ html:lang(en) h1{padding-left:0}
 <div class="heading"><div>
 <h1><span data-en="How things work">万物如何运作</span><b id="mark">？</b></h1>
 <p data-en="Choose a topic to start an interactive 3D lesson.">选择一个主题，进入对应的 3D 互动课堂。</p>
+<p class="phone-note"><svg aria-hidden="true" viewBox="0 0 24 24"><rect width="20" height="12" x="2" y="6" rx="2"/></svg><span data-en="Landscape for cycling">横屏看传动</span><svg aria-hidden="true" viewBox="0 0 24 24"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/></svg><span data-en="Portrait for blood flow">竖屏看血流</span></p>
 </div>
 </div>
 <div class="gallery" id="topics"></div>
@@ -150,6 +159,7 @@ html:lang(en) h1{padding-left:0}
 <h3 data-en="Inspect and compare">旋转与多选</h3><p data-en="Drag to orbit. Scroll or pinch to zoom. Select parts on the model or in the list. Tap again to deselect. Clear keeps the current view.">拖动旋转，滚轮或双指捏合缩放。点击模型、标签或目录可以多选，再点一次取消。「清空选择」保留当前视角。</p>
 <h3 data-en="Follow the motion">观察联动</h3><p data-en="Try Pedal drive on the bicycle or Valve motion in the heart. Pause or change the playback speed to see a detail.">自行车可从「踩踏传动」开始，心脏可从「瓣膜开合」开始。使用播放和倍速控件暂停或慢放。</p>
 <h3 data-en="Back to home">切换模型</h3><p data-en="Select Home at the top left to choose another topic. The software renderer runs automatically when WebGL 2 is unavailable. The heart is an educational illustration.">点左上角「返回首页」选择另一个主题。浏览器不支持 WebGL 2 时会自动切换至软件渲染。心脏为教学示意，不能用于诊断。</p>
+<small class="maker" lang="zh-CN">由 Stephen 校长手搓</small>
 </dialog>
 </div>
 <script src="topics.js"></script>
@@ -359,7 +369,9 @@ body:has(dialog[open]){overflow:hidden}
 #community{width:min(94vw,514px);max-height:min(88dvh,790px);padding:0 25px 22px;overscroll-behavior:contain;scrollbar-width:thin;font-variant-numeric:tabular-nums}
 #community h2{font-size:21px}
 #community .head{z-index:1;gap:9px}
-#community .head h2{margin-right:auto}
+#community .head .title-group{margin-right:auto;min-width:0}
+#community .maker{margin-top:4px}
+#community:has(#statsPanel[hidden]) .maker,body:has(#contribute:not([hidden])) #manual .maker{display:none}
 #community button{border-radius:10px;min-height:38px;justify-content:center;font-size:13px;flex-shrink:0}
 #community button:disabled{cursor:wait;opacity:.62}
 #community .reload{color:#666f7b;width:35px}
@@ -382,9 +394,10 @@ body:has(dialog[open]){overflow:hidden}
 #community .title{flex:1;overflow-wrap:anywhere;line-height:1.5}
 #community .vote{min-width:78px;gap:7px;padding:0 12px;background:#f4f5f7;font-weight:600;border:1px solid transparent}
 #community .vote span{font-size:12px;color:#6b7280;font-weight:500}
-#community .vote[aria-pressed=true]{background:#fff2ee;color:#b43324;border-color:#f8d8ce}
+#community .vote[aria-pressed=true]{background:#fff2ee;color:#b43324;border-color:#f8d8ce;cursor:default;opacity:1}
 #community .vote[aria-pressed=true] span{color:inherit}
-#community .vote:hover{border-color:#de8c7e}
+#community .vote:enabled:hover{border-color:#de8c7e}
+#community .idea:focus-visible{outline:2px solid #3468c0;outline-offset:2px;border-radius:8px}
 #community .empty{padding:18px 13px;border-radius:13px;background:#f6f7f9;color:#626974;font-size:14px;text-align:center;margin:13px 0 4px;line-height:1.6}
 #community .more{margin:12px auto 0;color:#444e5a;padding:0 14px;border:1px solid #e1e4e8}
 #community .status:not(:empty){font-size:13px;line-height:1.6;margin:13px 0 0;color:#456055}
@@ -422,7 +435,7 @@ body:has(dialog[open]){overflow:hidden}
  <button id="openStats" aria-haspopup="dialog"><span></span><bdi></bdi></button>
 </div>
 <dialog id="community" aria-labelledby="panelName">
- <div class="head"><h2 id="panelName"></h2><button class="reload"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg></button><button class="close"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div>
+ <div class="head"><div class="title-group"><h2 id="panelName"></h2><small class="maker" lang="zh-CN">由 Stephen 校长手搓</small></div><button class="reload"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg></button><button class="close"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div>
  <div id="ideaPanel" hidden>
    <p class="intro"></p>
    <form class="entry"><input maxlength="80" type="text" required autocomplete="off" enterkeyhint="send"><button class="publish"></button></form>
@@ -463,6 +476,13 @@ const reload=query(panel,'.reload'),closeBtn=query(panel,'.close'),input=q('inpu
 const en=()=>document.documentElement.lang==='en',t=(a,b)=>en()?b:a,num=n=>n.toLocaleString(en()?'en-US':'zh-CN')
 const setLabel=(button,name)=>{button.setAttribute('aria-label',name);button.title=name}
 let count,active,revision=0,rows=[],people=[],search='',searchTimer
+let channel,lastVote
+try{
+ channel=new BroadcastChannel('partwise-3d-votes')
+ channel.onmessage=()=>{
+  if(panel.open&&active===ideas&&!submit.disabled)loadIdeas()
+ }
+}catch{}
 function labels(){
  txt(query(openIdeas,'span'),t('下一期想看什么？','Suggest a topic'))
  txt(query(openStats,'span'),t('访问','Visits'))
@@ -549,25 +569,36 @@ function drawIdeas(focusId){
   const button=el('button',undefined,'vote')
   const chosen=!!item.voted
   button.setAttribute('aria-pressed',String(chosen))
-  setLabel(button,(chosen?t('撤回一票','Undo vote'):t('支持 +1','Vote +1'))+' · '+item.title+' · '+num(item.score))
-  button.append(el('span',chosen?'✓':'+1'),el('b',num(item.score)))
-  button.onclick=async()=>{
-   if(submit.disabled)return
+  button.disabled=chosen
+  const voted=t('已支持','Voted')
+  setLabel(button,(chosen?voted:t('支持 +1','Vote +1'))+' · '+item.title+' · '+num(item.score))
+  button.append(el('span',chosen?voted:'+1'),el('b',num(item.score)))
+  if(!chosen)button.onclick=async event=>{
+   if(submit.disabled||button.disabled||item.voted)return
+   // Ranking can move another idea under the pointer between taps.
+   const now=performance.now(),x=event.clientX,y=event.clientY
+   if(event.detail&&lastVote&&now-lastVote.at<1600&&Math.hypot(x-lastVote.x,y-lastVote.y)<24){
+    lastVote.at=now
+    return
+   }
    const ticket=++revision
-   submit.disabled=true;button.disabled=true;clearTimeout(searchTimer)
+   submit.disabled=true;button.disabled=true;input.readOnly=true;clearTimeout(searchTimer)
    status(ideas,t('正在保存…','Saving…'))
    try{
-    const data=await api.request('vote',{id:item.id,on:!chosen})
+    const data=await api.request('vote',{id:item.id,on:true})
+    if(event.detail)lastVote={x,y,at:performance.now()}
+    channel?.postMessage('refresh')
     if(ticket!==revision)return
-    item.score=data.score;item.voted=data.on
+    item.score=data.score;item.voted=true
     rows.sort((a,b)=>b.score-a.score||b.id-a.id)
-    drawIdeas(item.id);status(ideas,chosen?t('已撤回这一票。','Vote removed.'):t('已支持，再点一次可撤回。','Voted. Click again to undo.'))
+    drawIdeas(item.id)
+    status(ideas,data.recorded===false?t('该 IP 已支持这个主题，未重复计票。','This IP already voted. The total is unchanged.'):t('已支持，计入 1 票。','Your vote has been counted.'))
    }catch(e){if(ticket===revision)fail(ideas,e)}
-   finally{button.disabled=false;submit.disabled=false}
+   finally{button.disabled=!!item.voted;submit.disabled=false;input.readOnly=false}
   }
   row.append(el('span',String(index+1).padStart(2,'0'),'rank'),title,button)
   list.append(row)
-  if(item.id===focusId)button.focus({preventScroll:true})
+  if(item.id===focusId){row.tabIndex=-1;row.focus({preventScroll:true})}
  }
 }
 async function loadIdeas(more=false,notice=''){
@@ -594,6 +625,7 @@ q('form').onsubmit=async e=>{
  status(ideas,t('正在保存…','Saving…'))
  try{
   const data=await api.request('ideas',{title})
+  if(data.result!=='already')channel?.postMessage('refresh')
   if(ticket!==revision)return
   input.value='';search=''
   const msg={new:t('已公开提议，计入你的第 1 票。','Suggestion published with your vote.'),matched:t('已合并到相同提议，并为它 +1。','Matched an existing suggestion and added your vote.'),already:t('这个 IP 已支持该提议，未重复计票。','This IP has already voted for that idea.')}[data.result]
@@ -613,7 +645,7 @@ function show(node){
  ideas.hidden=node!==ideas;stats.hidden=node!==stats
  txt($('#panelName'),node===stats?t('访问统计','Visit statistics'):t('下一期想看什么？','What should we build next?'))
  if(node===ideas){
-  txt(q('.intro'),t('写下你想看的 3D 互动，或给喜欢的提议点 +1。每个 IP 对每个主题可投一票，再点一次可撤回。','Suggest a 3D model or vote for a favorite. One vote per topic per IP. Click again to undo.'))
+  txt(q('.intro'),t('写下你想看的 3D 互动，或给喜欢的提议点 +1。同一公网 IP 对每个主题只能投一票，投票后不能撤回。','Suggest a 3D model or vote +1. Each public IP gets one vote per topic. Votes are final.'))
   input.placeholder=t('例如，肺泡如何交换氧气？','How do lungs exchange oxygen?')
   input.setAttribute('aria-label',t('想看的互动主题','Suggested topic'))
   txt(submit,t('提交','Submit'))

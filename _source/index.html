@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#f6f7f8">
+  <meta name="description" content="Explore a road bicycle in 3D. Take it apart, inspect 14 components, and see the drivetrain in motion.">
+  <title>公路自行车 · Partwise</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='m16 1 15 8-15 8L1 9ZM1 14l15 8 15-8v6l-15 8L1 20Z' fill='%23ef4028'/%3E%3C/svg%3E">
+</head>
+<body>
+  <main id="app">
+    <canvas id="view" aria-label="Interactive 3D road bicycle. Drag to rotate or use arrow keys. Use the parts list to inspect a component." tabindex="0"></canvas>
+    <div id="usable" aria-hidden="true"></div>
+    <header>
+      <div class="brand">
+        <svg viewBox="0 0 36 36" aria-hidden="true"><path d="M18 1 35 10 18 19 1 10Z"/><path d="M1 14 18 23 35 14 35 20 18 29 1 20Z"/><path d="M1 24 18 33 35 24 35 27 18 36 1 27Z"/></svg>
+        Partwise
+      </div>
+      <nav aria-label="查看选项">
+        <button id="list-btn" aria-haspopup="dialog" aria-expanded="false" aria-controls="part-list">
+          <i data-icon="list"></i><span data-t="list">零件目录</span> <span id="part-count">14</span>
+        </button>
+        <button id="restore" data-h="restore"><i data-icon="rotate-ccw"></i><span data-t="restore">全部复原</span></button>
+        <div class="vline"></div>
+        <button class="icon-btn" id="lang" title="English">EN</button>
+        <button class="icon-btn" id="help-btn" data-h="help"><i data-icon="circle-question-mark"></i></button>
+        <button class="icon-btn" id="fullscreen" data-h="fullscreen"><i data-icon="maximize"></i></button>
+      </nav>
+    </header>
+    <aside id="rail">
+      <section id="intro">
+        <div class="eyebrow"><span></span>MODEL 01</div>
+        <h1 data-t="bike">公路自行车</h1>
+        <div class="demo-label" data-t="demos">联动演示</div>
+        <div id="presets"></div>
+      </section>
+      <button class="back" id="back" hidden><i data-icon="arrow-left"></i><span data-t="back"></span></button>
+      <section id="panel" hidden>
+        <div class="selection-top">
+          <strong id="count" aria-live="polite"></strong>
+          <button id="clear" class="link" data-t="clear"></button>
+        </div>
+        <div class="chips" id="chips"></div>
+        <div id="visibility">
+          <button id="xray" aria-pressed="true"><i data-icon="scan-eye"></i><span data-t="xray"></span><span class="switch"></span></button>
+          <button id="only" aria-pressed="false"><i data-icon="focus"></i><span data-t="only"></span></button>
+        </div>
+        <div id="relation" hidden>
+          <div class="numbers">
+            <span><b id="pedal-count">0.00</b><small data-t="turns"></small></span>
+            <i data-icon="arrow-right"></i>
+            <span><b id="wheel-count">0.00</b><small data-t="wheelTurns"></small></span>
+          </div>
+          <p id="drive-desc" data-t="driveDesc"></p>
+        </div>
+        <div id="action-status" hidden>
+          <span id="action-label"></span><b id="action-value"></b>
+          <div class="meter"><span id="action-bar"></span></div>
+        </div>
+        <div id="part-info">
+          <div class="part-top">
+            <div class="eyebrow" id="part-index"></div>
+            <div class="arrows" id="arrows">
+              <button id="prev" class="icon-btn" data-h="prev"><i data-icon="chevron-left"></i></button>
+              <button id="next" class="icon-btn" data-h="next"><i data-icon="chevron-right"></i></button>
+            </div>
+          </div>
+          <div class="part-line">
+            <h2 id="part-title"></h2>
+            <button id="read" class="icon-btn" data-h="more"><i data-icon="info"></i></button>
+          </div>
+          <div id="part-spec"></div>
+          <p id="part-caption"></p>
+        </div>
+        <div id="sub" hidden>
+          <div class="sub-title" data-t="sub"></div>
+          <div id="subitems"></div>
+          <p id="sub-caption"></p>
+        </div>
+        <button id="isolate"><i data-icon="box"></i><span data-t="isolate"></span><i data-icon="arrow-up-right"></i></button>
+      </section>
+    </aside>
+    <div id="pins"></div>
+    <div id="tracker" hidden></div>
+    <div id="tooltip" role="tooltip" hidden></div>
+    <div class="tools">
+      <div class="tool-group">
+        <button class="icon-btn" id="zoom-in" data-h="zoomIn"><i data-icon="plus"></i></button>
+        <button class="icon-btn" id="zoom-out" data-h="zoomOut"><i data-icon="minus"></i></button>
+        <div class="hline"></div>
+        <button class="icon-btn" id="reset" data-h="reset"><i data-icon="scan"></i></button>
+      </div>
+      <button id="markers" class="icon-btn" aria-pressed="true" data-h="markers"><i data-icon="map-pin"></i></button>
+      <button id="labels" class="icon-btn" aria-pressed="false" data-h="labels"><i data-icon="tags"></i></button>
+    </div>
+    <div class="bottom">
+      <section class="controls" aria-label="演示控制">
+        <div class="assembly">
+          <div class="ends">
+            <button id="assemble" class="active"><i data-icon="box"></i><span data-t="assembled"></span></button>
+            <output id="amount" for="explosion">0%</output>
+            <button id="separate"><span data-t="exploded"></span><i data-icon="layers"></i></button>
+          </div>
+          <input type="range" min="0" max="100" value="0" step="0.1" id="explosion" data-h="slider">
+        </div>
+        <div class="vline"></div>
+        <div class="player">
+          <label id="mode-box" class="choice"><select id="mode" data-h="mode"></select><i data-icon="chevron-down"></i></label>
+          <button id="replay" class="icon-btn" data-h="replay"><i data-icon="rotate-ccw"></i></button>
+          <button class="play-btn" id="motion" aria-pressed="false"><i data-icon="play"></i><span></span></button>
+          <label class="choice">
+            <select id="speed" data-h="speed">
+              <option value=".25">0.25×</option><option value=".5">0.5×</option><option value="1" selected>1×</option>
+              <option value="1.5">1.5×</option><option value="2">2×</option>
+            </select><i data-icon="chevron-down"></i>
+          </label>
+        </div>
+      </section>
+      <div class="hints" aria-hidden="true">
+        <span><i data-icon="rotate-3d"></i><span data-t="rotate"></span></span>
+        <span><i data-icon="move"></i><span data-t="pan"></span></span>
+        <span><i data-icon="mouse"></i><span data-t="zoom"></span></span>
+        <span><i data-icon="mouse-pointer-2"></i><span data-t="hint"></span></span>
+      </div>
+    </div>
+    <dialog id="part-list" aria-labelledby="list-title">
+      <div class="dialog-head">
+        <h2 id="list-title" data-t="list"></h2>
+        <button class="icon-btn close" data-h="close"><i data-icon="x"></i></button>
+      </div>
+      <div id="rows"></div>
+      <div class="list-footer">
+        <button id="clear-list" class="link" data-t="clear"></button>
+        <button class="play-btn" id="done"></button>
+      </div>
+    </dialog>
+    <dialog id="knowledge" aria-labelledby="info-title">
+      <div class="dialog-head"><h2 id="info-title"></h2>
+        <button class="icon-btn close" data-h="close"><i data-icon="x"></i></button>
+      </div>
+      <div id="article"></div>
+    </dialog>
+    <dialog id="help" aria-labelledby="help-title">
+      <div class="dialog-head">
+        <h2 id="help-title" data-t="help"></h2>
+        <button class="icon-btn close" data-h="close"><i data-icon="x"></i></button>
+      </div>
+      <div id="instructions"></div>
+    </dialog>
+    <div id="loading"><span></span>正在加载自行车模型</div>
+  </main>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

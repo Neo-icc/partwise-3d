@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#fafafa">
+  <title>心脏与血流 · Partwise</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Cpath d='M18 1 35 10 18 19 1 10ZM1 14 18 23 35 14 35 20 18 29 1 20ZM1 24 18 33 35 24 35 27 18 36 1 27Z' fill='%23e2434c'/%3E%3C/svg%3E">
+</head>
+<body>
+<main id="app">
+  <canvas id="view" tabindex="0" data-h="canvas"></canvas>
+  <div id="area"></div>
+  <div id="tags"><svg id="guides"></svg></div>
+  <div id="tooltip" hidden></div>
+  <div id="loading"><i data-i="heart-pulse"></i><span>正在加载心脏模型</span></div>
+  <header>
+    <div class="brand"><svg viewBox="0 0 36 36"><path d="M18 1 35 10 18 19 1 10ZM1 14 18 23 35 14 35 20 18 29 1 20ZM1 24 18 33 35 24 35 27 18 36 1 27Z"/></svg>Partwise</div>
+    <div id="views" class="seg">
+      <button id="outer"><i data-i="box"></i><span data-t="outer"></span></button>
+      <button id="cut"><i data-i="layers"></i><span data-t="cut"></span></button>
+      <button id="loop"><i data-i="repeat-2"></i><span data-t="loop"></span></button>
+    </div>
+    <nav>
+      <button id="catalog" class="border"><i data-i="list"></i><span data-t="catalog"></span><b id="count"></b></button>
+      <button id="reset" data-h="restore"><i data-i="rotate-ccw"></i><span data-t="restore"></span></button>
+      <em></em>
+      <button id="lang">EN</button>
+      <button id="help" data-h="help"><i data-i="circle-help"></i></button>
+      <button id="full" data-h="full"><i data-i="maximize"></i></button>
+    </nav>
+  </header>
+  <aside id="rail">
+    <div id="intro">
+      <div class="eyebrow"><b></b>MODEL 02</div>
+      <h1 data-t="title"></h1>
+      <p class="sub" data-t="intro"></p>
+      <div class="tiny" data-t="demo"></div>
+      <div id="presets">
+        <button id="pump"><i data-i="heart-pulse"></i><span data-t="pump"></span><i data-i="play"></i></button>
+        <button id="valve"><i data-i="panels-top-left"></i><span data-t="valve"></span><i data-i="play"></i></button>
+        <button id="exchange"><i data-i="arrow-right-left"></i><span data-t="exchange"></span><i data-i="play"></i></button>
+      </div>
+    </div>
+    <div id="selection" hidden>
+      <button id="back" class="border"><i data-i="arrow-left"></i><span data-t="back"></span></button>
+      <div id="card">
+        <div id="picks">
+          <div class="row"><strong id="total"></strong><button class="link" id="clear" data-t="clear"></button></div>
+          <div id="chips"></div>
+          <div class="row" id="visions"><button id="xray"><i data-i="scan-eye"></i><span data-t="xray"></span><b class="switch"></b></button><button id="solo"><i data-i="focus"></i><span data-t="solo"></span></button></div>
+        </div>
+        <div class="row titleline"><h2 id="name"></h2><div id="browse"><button id="prev" data-h="prev"><i data-i="chevron-left"></i></button><button id="next" data-h="next"><i data-i="chevron-right"></i></button></div><button id="read" data-h="read"><i data-i="info"></i></button></div>
+        <p id="summary"></p>
+        <div id="valvestate" hidden></div>
+        <button id="isolate"><i data-i="box"></i><span data-t="isolate"></span><i data-i="arrow-up-right"></i></button>
+      </div>
+    </div>
+    <section id="sectioning">
+      <div class="row"><span data-t="surface"></span><output id="pct"></output><button id="expose" data-t="expose"></button></div>
+      <input type="range" min="0" max="100" value="0" id="slice" data-h="slice">
+    </section>
+    <div id="legend">
+      <div class="row colors">
+        <span><b></b><span data-t="rich"></span></span>
+        <span><b></b><span data-t="poor"></span></span>
+        <button id="palette" data-h="palette"><i data-i="palette"></i><span data-t="real"></span></button>
+      </div>
+      <p id="hint"></p>
+    </div>
+    <section id="exchangePanel" hidden>
+      <h3 data-t="follow"></h3>
+      <div class="sample"><b data-t="lung"></b><i><em id="gain"></em></i></div>
+      <div class="sample"><b data-t="tissues"></b><i><em id="lose"></em></i></div>
+    </section>
+  </aside>
+  <div id="tools">
+    <div class="group">
+      <button id="zin" data-h="zin"><i data-i="plus"></i></button>
+      <button id="zout" data-h="zout"><i data-i="minus"></i></button>
+      <em></em>
+      <button id="home" data-h="home"><i data-i="scan"></i></button>
+    </div>
+    <button id="labels" data-h="labels"><i data-i="tags"></i></button>
+    <button id="streams" data-h="streams"><i data-i="droplets"></i></button>
+  </div>
+  <div id="orientation"></div>
+  <div id="bottom">
+    <div id="deck">
+      <div id="transport">
+        <button id="play" data-h="play"></button>
+        <button id="replay" data-h="replay"><i data-i="rotate-ccw"></i></button>
+        <label class="choice"><select id="speed" data-h="speed"><option value="0.1">0.1×</option><option value="0.25" selected>0.25×</option><option value="0.5">0.5×</option><option value="1">1×</option></select><i data-i="chevron-down"></i></label>
+      </div>
+      <div id="timePanel">
+        <div class="row upper"><h3 id="phase"></h3><span id="timer"></span></div>
+        <div id="phaseDesc"></div>
+        <div id="ruler"><input id="clock" data-h="clock" type="range" min="0" max="799" step="1" value="0"></div>
+        <div id="phases"></div>
+      </div>
+      <div id="volume">
+        <div class="tiny" data-t="vol"></div>
+        <div><strong id="ml"></strong> mL</div>
+        <svg viewBox="0 0 134 32"><path id="trace" fill="none"></path><circle id="cursor" r="3.8"></circle></svg>
+      </div>
+    </div>
+    <div id="tips"><span><i data-i="rotate-3d"></i><span data-t="rotate"></span></span><span><i data-i="mouse"></i><span data-t="wheel"></span></span><span><i data-i="mouse-pointer-2"></i><span data-t="pick"></span></span><span><i data-i="activity"></i><span data-t="ref"></span></span></div>
+  </div>
+  <dialog id="list">
+    <div class="dialog-top"><h2 data-t="catalog"></h2><button class="close" data-h="close"><i data-i="x"></i></button></div>
+    <div id="rows"></div>
+    <div class="dialog-end"><button class="link" id="clearlist" data-t="clear"></button><button id="done"></button></div>
+  </dialog>
+  <dialog id="guide">
+    <div class="dialog-top"><h2 id="articleTitle"></h2><button class="close" data-h="close"><i data-i="x"></i></button></div>
+    <article></article>
+  </dialog>
+</main>
+<script type="module" src="/src/main.js"></script>
+</body></html>
