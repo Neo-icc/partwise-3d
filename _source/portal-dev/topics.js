@@ -20,5 +20,25 @@ window.PARTWISE_TOPICS = [
     title: ["心脏与血流", "Heart & blood flow"],
     summary: ["跟随一次心跳，看血液如何进出心脏。", "Trace blood flow as the valves open and close."],
     enter: ["进入心脏", "Explore heart"]
+  },
+  {
+    id: "motor",
+    page: "motor.html",
+    cover: "motor.webp",
+    icon: "electric",
+    category: ["电力驱动", "Electric drive"],
+    title: ["电动汽车电驱", "Electric car motor"],
+    summary: ["看电机怎样带动车轮，又怎样回收能量。", "Follow the motor through drive and regeneration."],
+    enter: ["进入电驱", "Explore motor"]
+  },
+  {
+    id: "turbo",
+    page: "turbo.html",
+    cover: "turbo.webp",
+    icon: "engine",
+    category: ["内燃机", "Combustion"],
+    title: ["涡轮增压发动机", "Turbo engine"],
+    summary: ["跟随活塞做功，看废气怎样驱动涡轮。", "Track four strokes and see exhaust spin the turbo."],
+    enter: ["进入发动机", "Explore engine"]
   }
 ]

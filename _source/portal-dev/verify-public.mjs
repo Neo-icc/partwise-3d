@@ -15,8 +15,8 @@ try {
     assert.equal(base.search + base.hash + base.username + base.password, '')
   }
   console.log(fixture ? 'LOCAL REHEARSAL' : 'PUBLIC', base.href)
-  for (const name of ['', 'index.html', 'topics.js', 'bicycle.webp', 'heart.webp', 'bicycle.html', 'heart.html']) {
-    const file = name || 'index.html'
+  for (const name of ['', 'index.html', 'topics.js', 'topics.js?v=4', 'bicycle.webp', 'heart.webp','motor.html','turbo.html','motor.webp','turbo.webp', 'bicycle.html', 'heart.html']) {
+    const file = name.split('?')[0] || 'index.html'
     const url = new URL(name, base)
     const source = await readFile(new URL('../partwise-3d/' + file, import.meta.url))
     const response = await fetch(url, {
@@ -31,7 +31,7 @@ try {
     assert.equal(digest(body), digest(source), 'Unexpected file version at ' + url.href)
     console.log(name || '/', response.status, mime, body.length, digest(body), 'CORS', response.headers.get('access-control-allow-origin') ?? 'absent')
   }
-  console.log('PASS: directory entry point and all six site files match the release')
+  console.log('PASS: directory entry point and all ten site files match the release')
 } finally {
   fixture?.server.close()
 }

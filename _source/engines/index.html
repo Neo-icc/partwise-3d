@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f8f9fb">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Cpath d='M18 1 35 10 18 19 1 10ZM1 14 18 23 35 14 35 20 18 29 1 20ZM1 24 18 33 35 24 35 27 18 36 1 27Z' fill='%23ec432d'/%3E%3C/svg%3E">
+<title>Partwise</title>
+</head>
+<body>
+<main id="app">
+ <header>
+  <a id="to-library" href="index.html"><span class="brand"><svg viewBox="0 0 36 36"><path d="M18 1 35 10 18 19 1 10ZM1 14 18 23 35 14 35 20 18 29 1 20ZM1 24 18 33 35 24 35 27 18 36 1 27Z"/></svg>Partwise</span><span class="go-library"><i data-symbol="ArrowLeft"></i><span id="library-name" data-en="Home">返回首页</span></span></a>
+  <div id="views" class="seg"><button id="outside" data-en="Exterior">外观</button><button id="section" data-en="Cutaway">剖面</button></div>
+  <nav><button id="catalog"><i data-symbol="List"></i><span data-en="Parts">部件目录</span><b id="badge"></b></button><button id="restore"><i data-symbol="RotateCcw"></i><span data-en="Reset">全部复原</span></button><i class="divider"></i><button id="lang">EN</button><button id="help"><i data-symbol="CircleHelp"></i></button><button id="full"><i data-symbol="Maximize"></i></button></nav>
+ </header>
+ <div id="main">
+ <aside id="rail">
+  <div class="topic"><span id="number"></span><button id="tip"><i data-symbol="RectangleHorizontal"></i><span data-en="Rotate for detail">横屏看全景</span><i data-symbol="X"></i></button></div>
+  <div class="titleRow"><h1 id="title"></h1><button id="more"><span data-en="Details">展开说明</span><i data-symbol="ChevronDown"></i></button></div>
+  <p id="sub"></p>
+  <div id="demos"></div>
+  <div class="guide" id="starter"><div class="mini"><i data-symbol="MousePointerClick"></i><span data-en="Explore the model">开始探索</span></div><p id="intro"></p></div>
+  <section id="current" hidden>
+   <div class="row"><strong id="amount"></strong><button id="clear" data-en="Clear">清空选择</button></div>
+   <div id="chips"></div>
+   <div class="seg" id="focus"><button id="ghost" data-en="X-ray">原位透视</button><button id="solo" data-en="Isolate">仅看所选</button><button id="solid" data-en="Solid">实体</button></div>
+   <div id="description"><div class="row"><h3 id="name"></h3><button id="inspect"><i data-symbol="Box"></i><span data-en="View">独立查看</span></button></div><p id="caption"></p></div>
+  </section>
+  <div class="story" id="story" hidden><h3></h3><p></p></div>
+ </aside>
+ <section id="viewer">
+ <div id="stage">
+  <canvas id="view" tabindex="0"></canvas>
+  <svg id="leaders"></svg><div id="labels"></div>
+  <span id="tooltip" hidden></span>
+  <div id="loading"><span data-en="Preparing 3D model">正在载入三维模型</span></div>
+ </div>
+ <div id="tools">
+   <div class="group"><button id="in"><i data-symbol="Plus"></i></button><button id="out"><i data-symbol="Minus"></i></button><button id="fit"><i data-symbol="Scan"></i></button></div>
+   <button id="label-switch"><i data-symbol="Tags"></i></button>
+   <button id="flow"><i data-symbol="Route"></i></button>
+   <button id="large"><i data-symbol="Expand"></i><span data-en="Enlarge">大图</span></button>
+   <button id="quick"><i data-symbol="Play"></i></button>
+ </div>
+ <div id="legend"></div>
+ </section>
+ </div>
+ <section id="deck">
+  <div id="values"></div>
+  <div id="middle">
+   <div class="row" id="phaseLine"></div>
+   <div id="steps"></div>
+  </div>
+  <div id="load"><label for="power" class="row"><span data-en="Load">工况</span><strong id="percent"></strong></label><input id="power" type="range" min="10" max="100" step="5" value="60"></div>
+  <div class="line"></div>
+  <div id="separation">
+   <div class="row"><button id="assemble" data-en="Assemble">完整组装</button><span id="progress"></span><button id="separate" data-en="Explode">完全拆解</button></div>
+   <input type="range" min="0" max="100" step="1" value="0" id="explosion">
+  </div>
+  <div class="line"></div>
+  <div class="controls">
+   <button id="restart"><i data-symbol="RotateCcw"></i></button>
+   <button id="play"><i data-symbol="Play"></i><span data-en="Play">播放</span></button>
+   <label class="speed"><select id="speed"><option value=".25">0.25×</option><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select><i data-symbol="ChevronDown"></i></label>
+  </div>
+ </section>
+</main>
+<dialog id="library"><div class="row hd"><h2 data-en="Parts directory">部件目录</h2><button id="clearList" data-en="Clear">清空选择</button><button class="close"><i data-symbol="X"></i></button></div><div id="items"></div><button id="done"></button></dialog>
+<dialog id="guide"><div class="row hd"><h2 data-en="How to explore">使用指南</h2><button class="close"><i data-symbol="X"></i></button></div><div id="helpText"></div></dialog>
+<dialog id="details"><div class="row hd"><h2 id="detail-title"></h2><button class="close"><i data-symbol="X"></i></button></div><div id="detail-text"></div><button id="detail-focus"></button></dialog>
+<script type="module" src="./main.js"></script>
+</body></html>

@@ -18,7 +18,7 @@ async function visit(ip,width=1280,height=830,context=null) {
  p.on('response',r=>{if(r.url().startsWith(api)&&r.status()>=400)console.log('response',r.url().split('?')[0],r.status())})
  if(!live)await p.route(home+'**',async route=>{
   const path=new URL(route.request().url()).pathname.split('/').at(-1)||'index.html'
-  if(!['index.html','topics.js','bicycle.html','bicycle.webp','heart.html','heart.webp'].includes(path))return route.abort()
+  if(!['index.html','topics.js','bicycle.html','bicycle.webp','heart.html','heart.webp','motor.html','turbo.html','motor.webp','turbo.webp'].includes(path))return route.abort()
   if(path.endsWith('.html')&&!preview)return route.fulfill({contentType:'text/html; charset=utf-8',body:readFileSync('../partwise-3d/'+path,'utf8').replaceAll(api,'https://partwise.invalid/')})
   await route.fulfill({path:'../partwise-3d/'+path})
  })

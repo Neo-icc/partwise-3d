@@ -1,7 +1,7 @@
 import {createServer} from 'node:http'
 import {readFileSync} from 'node:fs'
 export async function local(){
- const files=Object.fromEntries(['index.html','bicycle.html','heart.html','topics.js','bicycle.webp','heart.webp'].map(n=>[n,readFileSync('../partwise-3d/'+n)]))
+ const files=Object.fromEntries(['index.html','bicycle.html','heart.html','topics.js','bicycle.webp','heart.webp','motor.html','turbo.html','motor.webp','turbo.webp'].map(n=>[n,readFileSync('../partwise-3d/'+n)]))
  files['all.html']=readFileSync('../Partwise-3D.html')
  const server=createServer((req,res)=>{
    const path=req.url.split('?')[0].split('/').at(-1)||'index.html'

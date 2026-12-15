@@ -126,6 +126,59 @@ html:lang(en) h1{padding-left:0}
 .heading .phone-note svg:nth-of-type(2){margin-left:8px}
 .heading p:not(.phone-note){display:none}
 }
+#motor{--tint:#fff6ed;--tone:#d16c19}
+#turbo{--tint:#f0f7fa;--tone:#13708b}
+#motor img,#turbo img{filter:drop-shadow(0 11px 9px #20304817)}
+#topics .open{flex-shrink:0}
+@media(min-width:761px){
+ :root{--header:clamp(60px,7.35vh,78px);--page:min(90vw,1170px)}
+ main{padding:clamp(18px,3.2vh,40px) 0 14px}
+ .heading{margin-bottom:clamp(16px,2.6vh,30px)}
+ h1{font-size:clamp(33px,3vw,46px)}
+ .heading p{margin-top:7px;font-size:14px}
+ .gallery{gap:clamp(16px,1.45vw,25px)}
+ .card{border-radius:22px}
+ .cardtop{padding:17px clamp(16px,1.8vw,27px) 0}
+ .art{height:clamp(145px,min(19.5vw,calc(48vh - 249px)),295px);margin:3px 0 7px}
+ .art img{height:98%;width:90%}
+ #heart .art img{height:97%}
+ #heart .art:after{bottom:-3%}
+ .cardbottom{padding:15px 0 18px;margin:0 clamp(16px,1.8vw,27px);gap:11px}
+ .cardbottom p{margin-top:4px;font-size:clamp(12px,1.01vw,14px)}
+ h2{font-size:clamp(20px,1.77vw,27px)}
+ .open{height:39px;gap:8px;padding:0 15px;font-size:13px}
+ footer{margin-top:19px}
+}
+@media(min-width:761px) and (max-width:940px){
+ .cardbottom{gap:5px;margin:0 14px}
+ .cardbottom p{font-size:12px}
+ .open{font-size:11px;gap:5px;padding:0 10px}
+ html:lang(en) .open span{display:none}
+}
+@media(max-width:760px) and (orientation:portrait){
+ main{padding:clamp(18px,3.1vh,32px) 0 14px}
+ .heading{margin-bottom:17px}
+ .art{height:clamp(117px,min(34vw,17.3vh),216px);margin:6px 0}
+ .art img{width:94%;height:96%}
+ .cardbottom{padding:12px 0 13px;gap:11px}
+ .cardbottom p{margin-top:4px;min-height:0}
+ .open{height:36px}
+ .cardtop{padding-top:12px}
+ footer{margin-top:19px}
+}
+@media(max-width:358px){.cardbottom{margin:0 8px}h2{font-size:16px}html:lang(en) h2{font-size:16px}}
+@media(max-height:560px) and (orientation:landscape){
+ .art{height:clamp(100px,34vh,165px)}.cardtop{padding:9px 14px 0}.cardbottom{padding:9px 0}.cardbottom p{display:none}.open{height:29px}
+}
+@media(min-width:761px) and (min-height:561px) and (max-height:795px){
+ main{padding:14px 0 8px}.heading{margin-bottom:13px}.heading h1{font-size:32px}
+ .heading p{font-size:13px;margin-top:4px}
+ .cardtop{padding-top:11px}
+ .cardbottom{padding:10px 0 11px}
+ .cardbottom h2{font-size:20px}.cardbottom p{font-size:12px}
+ .art{height:clamp(121px,calc(50vh - 211px),180px);margin:1px 0 5px}
+ .gallery{gap:13px}footer{margin-top:13px}
+}
 .card[aria-busy="true"] .open svg{display:none}.card[aria-busy="true"] .open:after{content:'';width:14px;height:14px;border-radius:50%;border:2px solid #fff5;border-top-color:#fff;animation:load .7s linear infinite}@keyframes load{to{transform:rotate(360deg)}}@media(prefers-reduced-motion:reduce){.card[aria-busy="true"] .open:after{animation:none}}</style></head>
 <body>
 <div id="library">
@@ -150,6 +203,8 @@ html:lang(en) h1{padding-left:0}
 </template>
 <template id="icon-bike"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="18.5" cy="17.5" r="3.5"/><circle cx="5.5" cy="17.5" r="3.5"/><circle cx="15" cy="5" r="1"/><path d="M12 17.5V14l-3-3 4-3 2 3h2"/></svg></template>
 <template id="icon-pulse"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5"/><path d="M3.22 13H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27"/></svg></template>
+<template id="icon-electric"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/></svg></template>
+<template id="icon-engine"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/></svg></template>
 <template id="icon-box"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg></template>
 <noscript>请启用 JavaScript 后使用互动模型。</noscript>
 <footer><span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M16.466 7.5C15.643 4.237 13.952 2 12 2 9.239 2 7 6.477 7 12s2.239 10 5 10c.342 0 .677-.069 1-.2"/><path d="m15.194 13.707 3.814 1.86-1.86 3.814"/><path d="M19 15.57c-1.804.885-4.274 1.43-7 1.43-5.523 0-10-2.239-10-5s4.477-5 10-5c4.838 0 8.873 1.718 9.8 4"/></svg><span data-en="Orbit">旋转观察</span></span><span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"/><path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"/><path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"/></svg><span data-en="Layers">分层查看</span></span><span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="12" r="1"/><path d="M18.944 12.33a1 1 0 0 0 0-.66 7.5 7.5 0 0 0-13.888 0 1 1 0 0 0 0 .66 7.5 7.5 0 0 0 13.888 0"/></svg><span data-en="X-ray">多选透视</span></span><span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"/></svg><span data-en="Playback">动态演示</span></span></footer>
@@ -157,12 +212,12 @@ html:lang(en) h1{padding-left:0}
 <dialog id="manual" aria-labelledby="guideTitle"><div class="head"><h2 id="guideTitle" data-en="Using the models">使用指南</h2><button class="close" aria-label="关闭"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div>
 <h3 data-en="Choose a topic">选择主题</h3><p data-en="Open a topic to enter its own 3D lesson. Only the model you choose will load.">点击一张主题卡片，进入它的互动页面。首页只加载封面，选定主题后才加载对应的 3D 模型。</p>
 <h3 data-en="Inspect and compare">旋转与多选</h3><p data-en="Drag to orbit. Scroll or pinch to zoom. Select parts on the model or in the list. Tap again to deselect. Clear keeps the current view.">拖动旋转，滚轮或双指捏合缩放。点击模型、标签或目录可以多选，再点一次取消。「清空选择」保留当前视角。</p>
-<h3 data-en="Follow the motion">观察联动</h3><p data-en="Try Pedal drive on the bicycle or Valve motion in the heart. Pause or change the playback speed to see a detail.">自行车可从「踩踏传动」开始，心脏可从「瓣膜开合」开始。使用播放和倍速控件暂停或慢放。</p>
+<h3 data-en="Follow the motion">观察联动</h3><p data-en="Try Pedal drive, Valve motion, Gear reduction or Four strokes. Pause or change the playback speed to see a detail.">试试自行车的「踩踏传动」、心脏的「瓣膜开合」、电驱的「两级减速」和发动机的「四冲程」。使用播放和倍速控件暂停或慢放。</p>
 <h3 data-en="Back to home">切换模型</h3><p data-en="Select Home at the top left to choose another topic. The software renderer runs automatically when WebGL 2 is unavailable. The heart is an educational illustration.">点左上角「返回首页」选择另一个主题。浏览器不支持 WebGL 2 时会自动切换至软件渲染。心脏为教学示意，不能用于诊断。</p>
 <small class="maker" lang="zh-CN">由 Stephen 校长手搓</small>
 </dialog>
 </div>
-<script src="topics.js"></script>
+<script src="topics.js?v=4"></script>
 <script>
 (()=>{
 const $=s=>document.getElementById(s), all=s=>Array.from(document.querySelectorAll(s))
@@ -213,7 +268,7 @@ function locationChange(){
  const id=a[0]
  if(!topics.some(t=>t.id===id)){
    $('library').hidden=false;document.body.style.overflow=''
-   if(lastLink)$(lastLink).focus({preventScroll:true})
+   if(lastLink){$(lastLink).focus({preventScroll:true});$(lastLink).scrollIntoView({block:'nearest'})}
    return
  }
  lastLink=id
@@ -237,8 +292,14 @@ addEventListener('message',e=>{
 })
 addEventListener('hashchange',locationChange)
 addEventListener('pageshow',()=>{if(!frame)locationChange();for(const a of all('.card'))a.removeAttribute('aria-busy')})
+try{
+ const item=sessionStorage.getItem('partwise.return')
+ sessionStorage.removeItem('partwise.return')
+ if(!single&&topics.some(t=>t.id===item))requestAnimationFrame(()=>$(item).scrollIntoView({block:'nearest'}))
+}catch{}
 for(const link of all('.card'))link.addEventListener('click',e=>{
  if(single||e.metaKey||e.shiftKey||e.ctrlKey||e.altKey)return
+ try{sessionStorage.setItem('partwise.return',link.id)}catch{}
  link.setAttribute('aria-busy','true')
  setTimeout(()=>link.removeAttribute('aria-busy'),12000)
 })

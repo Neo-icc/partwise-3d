@@ -20,12 +20,19 @@ for(const [id,file,key] of [['bicycle','portal-dev/built-bike/index.html','separ
  apps[id]=doc
  writeFileSync(site+id+'.html',liveDoc(doc))
 }
+for(const id of ['motor','turbo']){
+ const raw=text('built-'+id+'/index.html')
+ apps[id]=raw
+ writeFileSync(site+id+'.html',liveDoc(raw))
+ writeFileSync(site+id+'.webp',readFileSync('art/'+id+'0.webp'))
+}
 const embedded=JSON.stringify(apps).replace(/</g,'\\u003c')
 const config=text('topics.js')
 writeFileSync(site+'topics.js',config)
 writeFileSync(site+'bicycle.webp',readFileSync('art/bike0.webp'))
 writeFileSync(site+'heart.webp',readFileSync('art/heart0.webp'))
-const standalone=home.replace('<script src="topics.js"></script>',()=>'<script data-topics>'+config.replace('bicycle.webp',art('bike0')).replace('heart.webp',art('heart0'))+'</script>').replace('<script>',()=>'<script id="models" type="application/json">'+embedded+'</script><script>')
+const offlineTopics=Object.keys(apps).reduce((result,id)=>result.replace(id+'.webp',art((id==='bicycle'?'bike':id)+'0')),config)
+const standalone=home.replace(/<script src="topics\.js[^"]*"><\/script>/,()=>'<script data-topics>'+offlineTopics+'</script>').replace('<script>',()=>'<script id="models" type="application/json">'+embedded+'</script><script>')
 if(!standalone.includes('id="models"'))throw Error('No data')
 writeFileSync('../Partwise-3D.html',standalone)
 console.log('Model library',home.length,apps.bicycle.length,apps.heart.length,standalone.length)
