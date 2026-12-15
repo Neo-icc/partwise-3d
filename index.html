@@ -149,7 +149,7 @@ html:lang(en) h1{padding-left:0}
 <h3 data-en="Choose a topic">选择主题</h3><p data-en="Open a topic to enter its own 3D lesson. Only the model you choose will load.">点击一张主题卡片，进入它的互动页面。首页只加载封面，选定主题后才加载对应的 3D 模型。</p>
 <h3 data-en="Inspect and compare">旋转与多选</h3><p data-en="Drag to orbit. Scroll or pinch to zoom. Select parts on the model or in the list. Tap again to deselect. Clear keeps the current view.">拖动旋转，滚轮或双指捏合缩放。点击模型、标签或目录可以多选，再点一次取消。「清空选择」保留当前视角。</p>
 <h3 data-en="Follow the motion">观察联动</h3><p data-en="Try Pedal drive on the bicycle or Valve motion in the heart. Pause or change the playback speed to see a detail.">自行车可从「踩踏传动」开始，心脏可从「瓣膜开合」开始。使用播放和倍速控件暂停或慢放。</p>
-<h3 data-en="Back to home">切换模型</h3><p data-en="Select Home at the top left to choose another topic. A browser with WebGL 2 is required. The heart is an educational illustration.">点左上角「返回首页」选择另一个主题。互动模型需要支持 WebGL 2 的浏览器。心脏为教学示意，不能用于诊断。</p>
+<h3 data-en="Back to home">切换模型</h3><p data-en="Select Home at the top left to choose another topic. The software renderer runs automatically when WebGL 2 is unavailable. The heart is an educational illustration.">点左上角「返回首页」选择另一个主题。浏览器不支持 WebGL 2 时会自动切换至软件渲染。心脏为教学示意，不能用于诊断。</p>
 </dialog>
 </div>
 <script src="topics.js"></script>
@@ -273,4 +273,372 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
-</script></body></html>
+</script><script>
+(()=>{
+'use strict'
+if(location.origin!=='https://neo-icc.github.io'||!location.pathname.startsWith('/partwise-3d/'))return
+const api='https://partwise-ideas-neo-icc.boiledkoala128.chatgpt.site/'
+async function request(path,body){
+ const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),8500)
+ try{
+  const options={mode:'cors',credentials:'omit',referrerPolicy:'no-referrer',cache:'no-store',signal:ctrl.signal}
+  if(body)Object.assign(options,{method:'POST',keepalive:true,body:JSON.stringify(body)})
+  const r=await fetch(api+path,options)
+  const data=await r.json()
+  if(!r.ok)throw Error(data.error||'unavailable')
+  return data
+ }finally{clearTimeout(timer)}
+}
+let clicks=0,timer,summary,pending=new Set()
+function receive(data){
+ if(data.summary&&(!summary||summary.visits<=data.summary.visits)){
+  summary=data.summary
+  if(window.partwiseCommunity.update)window.partwiseCommunity.update(summary)
+ }
+ return data
+}
+const outbox='partwise.pending.'
+function clearItem(id){try{sessionStorage.removeItem(outbox+id)}catch{}}
+function deliver(batch){
+ const send=()=>request('event',batch)
+ const task=send().catch(e=>{
+  if(document.visibilityState==='hidden'||e.message==='address')throw e
+  return send()
+ }).then(data=>{clearItem(batch.id);return receive(data)})
+ pending.add(task)
+ task.then(()=>pending.delete(task),()=>pending.delete(task))
+ return task
+}
+function recover(){
+ try{
+  const ids=Object.keys(sessionStorage).filter(key=>key.startsWith(outbox))
+  for(const id of ids){
+   const entry=JSON.parse(sessionStorage.getItem(id))
+   if(entry?.data&&Date.now()-entry.when<120000)deliver({...entry.data,detail:false}).catch(()=>{})
+   else sessionStorage.removeItem(id)
+  }
+ }catch{}
+}
+function report(visits=0,detail=false){
+ clearTimeout(timer)
+ if(!visits&&!clicks)return Promise.resolve()
+ const batch={visits,clicks,id:crypto.randomUUID(),detail}
+ clicks=0
+ try{sessionStorage.setItem(outbox+batch.id,JSON.stringify({when:Date.now(),data:batch}))}catch{}
+ return deliver(batch)
+}
+function flush(){if(clicks)report().catch(()=>{})}
+addEventListener('click',evt=>{
+ if(!evt.isTrusted)return
+ clicks++
+ if(clicks>=30)return flush()
+ clearTimeout(timer)
+ timer=setTimeout(flush,1600)
+},true)
+addEventListener('pageshow',()=>{recover();report(1).catch(()=>{})})
+addEventListener('pagehide',flush)
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')flush()})
+window.partwiseCommunity={request,async stats(offset=0){
+ if(clicks&&!offset&&!pending.size)return report(0,true)
+ flush()
+ await Promise.allSettled(Array.from(pending))
+ return receive(await request('stats?offset='+offset))
+}}
+})()
+</script>
+<style>
+body:has(dialog[open]){overflow:hidden}
+#library{min-height:100svh;display:flex;flex-direction:column}
+#contribute{margin-top:auto;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:0 clamp(10px,2.5vw,42px) max(7px,env(safe-area-inset-bottom));line-height:1.35;color:#707680}
+#contribute button{font-size:12px;min-height:38px;padding:0 6px;gap:6px;border-radius:8px}
+#contribute svg{width:15px;height:15px;stroke-width:1.65}
+#contribute button:hover,#contribute button:focus-visible{color:#bd3020;text-decoration:underline;text-underline-offset:3px}
+#openIdeas{grid-column:2}
+#openStats{grid-column:3;justify-self:end;font-variant-numeric:tabular-nums}
+#openStats span{color:#515863}
+#community{width:min(94vw,514px);max-height:min(88dvh,790px);padding:0 25px 22px;overscroll-behavior:contain;scrollbar-width:thin;font-variant-numeric:tabular-nums}
+#community h2{font-size:21px}
+#community .head{z-index:1;gap:9px}
+#community .head h2{margin-right:auto}
+#community button{border-radius:10px;min-height:38px;justify-content:center;font-size:13px;flex-shrink:0}
+#community button:disabled{cursor:wait;opacity:.62}
+#community .reload{color:#666f7b;width:35px}
+#community .reload svg{width:17px}
+#community .reload:hover{background:#f2f4f7}
+#community .close{border-radius:50%}
+#community .intro{margin:17px 0 13px;line-height:1.6}
+#community .entry{display:flex;align-items:center;gap:8px}
+#community input{height:44px;border-radius:12px;background:#f7f8fa;padding:0 13px;min-width:0;flex:1;border:1px solid #e1e4e8;color:inherit;font:inherit;font-size:15px;outline-color:#bb4439}
+#community .publish{background:#e3402c;color:white;font-weight:bold;padding:0 16px;height:44px;border-radius:12px}
+#community .publish:hover{background:#cb3320}
+#community .small{font-size:12px;color:#666d78;line-height:1.65;margin-top:9px}
+#community .row{display:flex;gap:12px;align-items:center;justify-content:space-between}
+#community .listHead{margin:21px 0 6px;font-size:14px}
+#community .listHead span{font-size:12px;color:#707680}
+#community .listHead h3{margin:0;font-size:15px}
+#community .idea{padding:13px 0;border-bottom:1px solid #eceef0;font-size:15px}
+#community .rank{font-size:13px;color:#747c89;text-align:center;min-width:20px;font-weight:600}
+#community .idea:first-child .rank{color:#c83321}
+#community .title{flex:1;overflow-wrap:anywhere;line-height:1.5}
+#community .vote{min-width:78px;gap:7px;padding:0 12px;background:#f4f5f7;font-weight:600;border:1px solid transparent}
+#community .vote span{font-size:12px;color:#6b7280;font-weight:500}
+#community .vote[aria-pressed=true]{background:#fff2ee;color:#b43324;border-color:#f8d8ce}
+#community .vote[aria-pressed=true] span{color:inherit}
+#community .vote:hover{border-color:#de8c7e}
+#community .empty{padding:18px 13px;border-radius:13px;background:#f6f7f9;color:#626974;font-size:14px;text-align:center;margin:13px 0 4px;line-height:1.6}
+#community .more{margin:12px auto 0;color:#444e5a;padding:0 14px;border:1px solid #e1e4e8}
+#community .status:not(:empty){font-size:13px;line-height:1.6;margin:13px 0 0;color:#456055}
+#community .status.error:not(:empty){color:#b43224}
+#community .metrics{display:grid;grid-template-columns:repeat(3,1fr);background:#f6f7f9;border-radius:15px;padding:17px 0;margin-top:19px}
+#community .metric{text-align:center;font-size:12px;color:#5e6570}
+#community .metric+.metric{border-left:1px solid #dce0e5}
+#community .metric b{display:block;font-size:clamp(17px,5vw,24px);font-weight:650;color:var(--ink);margin-bottom:5px;overflow-wrap:anywhere}
+#community .metric:first-child b{color:#c83421}
+#community .region{margin:13px 0;font-size:13px}
+#community .region small{font-size:12px;color:#626974}
+#community .track{height:5px;background:#eef0f3;border-radius:6px;margin-top:7px;overflow:hidden}
+#community .track i{display:block;background:#e76452;border-radius:6px;height:100%}
+#community table{width:100%;border-collapse:collapse;text-align:right;font-size:13px}
+#community th{color:#6c737e;font-size:12px;font-weight:500}
+#community td,#community th{border-bottom:1px solid #eef0f2;padding:9px 0}
+#community tr>:first-child{text-align:left}
+#community tr.mine{color:#b43223;font-weight:600}
+#community code{font:12px ui-monospace,monospace}
+@media(max-width:550px){
+ #community{padding:0 17px 20px;border-radius:20px}
+ #community input{font-size:16px;padding:0 9px}
+ #community .publish{padding:0 12px}
+ #community h2{font-size:19px}
+ #community .idea{gap:7px;font-size:14px}
+ #community .vote{padding:0 8px;min-width:68px}
+ #contribute{padding-left:6px;padding-right:6px}
+ #contribute button{font-size:11px;gap:4px}
+ #openStats{max-width:100%;overflow-wrap:anywhere}
+}
+@media(max-width:370px){#contribute svg{display:none}#openStats{padding:0 1px}}
+</style>
+<div id="contribute" hidden>
+ <button id="openIdeas" aria-haspopup="dialog"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"/></svg><span></span></button>
+ <button id="openStats" aria-haspopup="dialog"><span></span><bdi></bdi></button>
+</div>
+<dialog id="community" aria-labelledby="panelName">
+ <div class="head"><h2 id="panelName"></h2><button class="reload"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg></button><button class="close"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div>
+ <div id="ideaPanel" hidden>
+   <p class="intro"></p>
+   <form class="entry"><input maxlength="80" type="text" required autocomplete="off" enterkeyhint="send"><button class="publish"></button></form>
+   <p class="small"></p>
+   <div class="status" role="status" aria-live="polite"></div>
+   <div class="row listHead"><h3></h3><span></span></div>
+   <div class="ranking"></div>
+   <button class="more" hidden></button>
+ </div>
+ <div id="statsPanel" hidden>
+   <div class="status" role="status" aria-live="polite"></div>
+   <div class="report" hidden>
+    <div class="metrics"></div>
+    <p class="small definition"></p>
+    <div class="row listHead"><h3 class="regionTitle"></h3><span class="regionHint"></span></div>
+    <div class="regions"></div>
+    <div class="row listHead"><h3 class="activity"></h3></div>
+    <table><thead></thead><tbody></tbody></table>
+    <button class="more" hidden></button>
+    <p class="small privacy"></p>
+   </div>
+ </div>
+</dialog>
+<script>
+(()=>{
+'use strict'
+const api=window.partwiseCommunity
+if(!api)return
+const $=s=>document.querySelector(s),el=(tag,txt,cls)=>{
+ const node=document.createElement(tag)
+ if(txt!==undefined)node.textContent=txt
+ if(cls)node.className=cls
+ return node
+}
+const bar=$('#contribute'),openIdeas=$('#openIdeas'),openStats=$('#openStats'),panel=$('#community'),ideas=$('#ideaPanel'),stats=$('#statsPanel')
+const query=(node,s)=>node.querySelector(s),q=s=>query(ideas,s),v=s=>query(stats,s),txt=(node,t)=>{node.textContent=t}
+const reload=query(panel,'.reload'),closeBtn=query(panel,'.close'),input=q('input'),submit=q('.publish')
+const en=()=>document.documentElement.lang==='en',t=(a,b)=>en()?b:a,num=n=>n.toLocaleString(en()?'en-US':'zh-CN')
+const setLabel=(button,name)=>{button.setAttribute('aria-label',name);button.title=name}
+let count,active,revision=0,rows=[],people=[],search='',searchTimer
+function labels(){
+ txt(query(openIdeas,'span'),t('下一期想看什么？','Suggest a topic'))
+ txt(query(openStats,'span'),t('访问','Visits'))
+ txt(query(openStats,'bdi'),count?num(count.visitors):'')
+ setLabel(openStats,t('访问统计','Visit statistics')+(count?t(' · '+num(count.visitors)+' 个独立 IP',' · '+num(count.visitors)+' unique IPs'):''))
+ setLabel(reload,t('刷新','Refresh'))
+ setLabel(closeBtn,t('关闭','Close'))
+}
+$('#library').append(bar)
+bar.hidden=false
+labels()
+new MutationObserver(labels).observe(document.documentElement,{attributes:true,attributeFilter:['lang']})
+api.update=s=>{count=s;labels()}
+function status(node,msg='',error=false){
+ const area=query(node,'.status')
+ area.classList.toggle('error',error);txt(area,msg)
+}
+const loading=t=>t('正在载入…','Loading…')
+function fail(node,error){
+ let msg=t('暂时无法连接，请点右上角的刷新按钮重试。','Could not connect. Use Refresh to try again.')
+ if(error.message==='limit')msg=t('每个 IP 每 24 小时可提 5 个新主题，仍可为其他主题投票。','Up to 5 new topics per IP every 24 hours. You can still vote.')
+ if(error.message==='invalid')msg=t('请填写简短的主题名称，去掉链接、联系方式和特殊符号。','Enter a short topic without links, contact details or special characters.')
+ if(error.message==='address')msg=t('暂时无法识别网络地址，请稍后重试。','Unable to identify the network. Please try again later.')
+ status(node,msg,true)
+}
+const localeName=code=>{
+ if(!code)return t('地区未知','Unknown region')
+ try{return new Intl.DisplayNames([en()?'en':'zh-CN'],{type:'region'}).of(code)}catch{return code}
+}
+function drawStats(data,append){
+ if(!append){
+  v('.metrics').replaceChildren()
+  const summary=data.summary
+  for(const [key,label] of [['visitors',t('独立 IP','Unique IPs')],['visits',t('页面访问','Page views')],['clicks',t('点击','Clicks')]]){
+   const box=el('div',undefined,'metric');box.append(el('b',num(summary[key])),label);v('.metrics').append(box)
+  }
+  txt(v('.definition'),t('每个公网 IP 只算一次。每次打开或重新进入首页、互动页各算一次页面访问。同一网络可能有多人共用。','Each public IP counts once. Opening or revisiting a page adds a view. Several people may share one IP.'))
+  txt(v('.regionTitle'),t('地区分布','Regions'));txt(v('.regionHint'),t('按独立 IP','By unique IP'))
+  const regions=v('.regions');regions.replaceChildren()
+  for(const group of data.regions){
+   const row=el('div',undefined,'region'),line=el('div',undefined,'row'),track=el('div',undefined,'track'),fill=el('i')
+   const percent=group.n*100/summary.visitors
+   const name=[localeName(group.country),group.region].filter(Boolean).join(' · ')
+   line.append(el('span',name),el('small',num(group.n)+'  ·  '+(percent<0.1?'<0.1':+percent.toFixed(1))+'%'))
+   fill.style.width=Math.max(percent,.6)+'%';track.append(fill);row.append(line,track);regions.append(row)
+  }
+  if(!data.regions.length)regions.append(el('p',t('暂时没有访问记录。','No visits yet.'),'empty'))
+  txt(v('.activity'),t('每个 IP 的活动','Activity per IP'))
+  const tr=el('tr')
+  for(const title of [t('匿名编号','Anonymous ID'),t('访问','Views'),t('点击','Clicks')])tr.append(el('th',title))
+  v('thead').replaceChildren(tr)
+  v('tbody').replaceChildren()
+  people=[]
+  if(data.mine)person(data.mine,true)
+  txt(v('.privacy'),t('只保存加密生成的匿名编号和汇总数字，不公开完整 IP。地区由网络服务商估算。点击只统计次数，不记录点了什么或输入内容。','Only keyed IDs and totals are stored. Full addresses are hidden. Regions are approximate. Clicks are counted without recording the targets or what you type.'))
+ }
+ for(const entry of data.people)if(!people.includes(entry.ref))person(entry,false)
+ v('.more').hidden=!data.more;txt(v('.more'),t('显示更多','Show more'))
+ v('.report').hidden=false
+ function person(entry,mine){
+  const tr=el('tr',undefined,mine?'mine':''),td=el('td')
+  td.append(el('code',entry.ref.toUpperCase()));if(mine)td.append(t(' · 当前',' · You'))
+  else people.push(entry.ref)
+  tr.append(td,el('td',num(entry.visits)),el('td',num(entry.clicks)));v('tbody').append(tr)
+ }
+}
+async function loadStats(more=false){
+ const ticket=++revision
+ status(stats,loading(t));v('.more').disabled=true
+ try{
+  const data=await api.stats(more?people.length:0)
+  if(ticket!==revision)return
+  drawStats(data,more);status(stats)
+ }catch(e){if(ticket===revision)fail(stats,e)}
+ finally{v('.more').disabled=false}
+}
+function drawIdeas(focusId){
+ const list=q('.ranking');list.replaceChildren()
+ if(!rows.length)list.append(el('div',search?t('还没有相同主题。点击「提交」发起提议。','No match yet. Submit your idea to start the vote.'):t('还没有人提议。来写下你最想看的第一个主题吧。','No ideas yet. Be the first to suggest a topic.'),'empty'))
+ for(const [index,item] of rows.entries()){
+  const row=el('div',undefined,'idea row')
+  const title=el('div',item.title,'title')
+  title.dir='auto'
+  const button=el('button',undefined,'vote')
+  const chosen=!!item.voted
+  button.setAttribute('aria-pressed',String(chosen))
+  setLabel(button,(chosen?t('撤回一票','Undo vote'):t('支持 +1','Vote +1'))+' · '+item.title+' · '+num(item.score))
+  button.append(el('span',chosen?'✓':'+1'),el('b',num(item.score)))
+  button.onclick=async()=>{
+   if(submit.disabled)return
+   const ticket=++revision
+   submit.disabled=true;button.disabled=true;clearTimeout(searchTimer)
+   status(ideas,t('正在保存…','Saving…'))
+   try{
+    const data=await api.request('vote',{id:item.id,on:!chosen})
+    if(ticket!==revision)return
+    item.score=data.score;item.voted=data.on
+    rows.sort((a,b)=>b.score-a.score||b.id-a.id)
+    drawIdeas(item.id);status(ideas,chosen?t('已撤回这一票。','Vote removed.'):t('已支持，再点一次可撤回。','Voted. Click again to undo.'))
+   }catch(e){if(ticket===revision)fail(ideas,e)}
+   finally{button.disabled=false;submit.disabled=false}
+  }
+  row.append(el('span',String(index+1).padStart(2,'0'),'rank'),title,button)
+  list.append(row)
+  if(item.id===focusId)button.focus({preventScroll:true})
+ }
+}
+async function loadIdeas(more=false,notice=''){
+ const ticket=++revision
+ status(ideas,notice||loading(t));q('.more').disabled=true
+ txt(q('.listHead h3'),search?t('相似提议','Matching ideas'):t('大家最想看','Most requested'))
+ try{
+  const data=await api.request('ideas?offset='+(more?rows.length:0)+'&q='+encodeURIComponent(search))
+  if(ticket!==revision)return
+  if(!more)rows=[]
+  rows=rows.concat(data.items.filter(item=>!rows.some(other=>item.id===other.id)))
+  q('.more').hidden=!data.more
+  drawIdeas()
+  status(ideas,notice)
+ }catch(e){if(ticket===revision)fail(ideas,e)}
+ finally{q('.more').disabled=false}
+}
+q('form').onsubmit=async e=>{
+ e.preventDefault()
+ const title=input.value.trim()
+ if(!title||submit.disabled)return input.focus()
+ const ticket=++revision
+ clearTimeout(searchTimer);submit.disabled=true;input.readOnly=true
+ status(ideas,t('正在保存…','Saving…'))
+ try{
+  const data=await api.request('ideas',{title})
+  if(ticket!==revision)return
+  input.value='';search=''
+  const msg={new:t('已公开提议，计入你的第 1 票。','Suggestion published with your vote.'),matched:t('已合并到相同提议，并为它 +1。','Matched an existing suggestion and added your vote.'),already:t('这个 IP 已支持该提议，未重复计票。','This IP has already voted for that idea.')}[data.result]
+  await loadIdeas(false,msg)
+ }catch(e){if(ticket===revision)fail(ideas,e)}
+ finally{submit.disabled=false;input.readOnly=false}
+}
+input.oninput=()=>{
+ clearTimeout(searchTimer)
+ search=input.value.trim()
+ searchTimer=setTimeout(()=>loadIdeas(),350)
+}
+q('.more').onclick=()=>loadIdeas(true)
+v('.more').onclick=()=>loadStats(true)
+function show(node){
+ active=node
+ ideas.hidden=node!==ideas;stats.hidden=node!==stats
+ txt($('#panelName'),node===stats?t('访问统计','Visit statistics'):t('下一期想看什么？','What should we build next?'))
+ if(node===ideas){
+  txt(q('.intro'),t('写下你想看的 3D 互动，或给喜欢的提议点 +1。每个 IP 对每个主题可投一票，再点一次可撤回。','Suggest a 3D model or vote for a favorite. One vote per topic per IP. Click again to undo.'))
+  input.placeholder=t('例如，肺泡如何交换氧气？','How do lungs exchange oxygen?')
+  input.setAttribute('aria-label',t('想看的互动主题','Suggested topic'))
+  txt(submit,t('提交','Submit'))
+  txt(q('.small'),t('提议会公开显示，限 80 字。请勿填写联系方式。','Public suggestions, up to 80 characters. Leave out contact details.'))
+  txt(q('.listHead span'),t('按票数排序','By votes'));txt(q('.more'),t('显示更多','Show more'))
+  q('.ranking').replaceChildren();q('.more').hidden=true
+  search=input.value.trim()
+  loadIdeas()
+ }else{
+  v('.report').hidden=true
+  loadStats()
+ }
+ panel.showModal()
+ panel.scrollTop=0
+}
+openIdeas.onclick=()=>show(ideas)
+openStats.onclick=()=>show(stats)
+reload.onclick=()=>active===ideas?loadIdeas():loadStats()
+closeBtn.onclick=()=>panel.close()
+panel.addEventListener('close',()=>{revision++;clearTimeout(searchTimer)})
+panel.onclick=e=>{
+ if(e.target!==panel)return
+ const r=panel.getBoundingClientRect()
+ if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)panel.close()
+}
+})()
+</script>
+</body></html>
