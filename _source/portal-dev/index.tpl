@@ -266,7 +266,9 @@ for(const [i,topic] of topics.entries()){
  at('.id b').textContent=String(i+1).padStart(2,'0')
  const image=at('img')
  image.src=topic.cover
- if(i>=4)image.loading='lazy'
+ image.loading=i<2?'eager':'lazy'
+ image.decoding='async'
+ if('fetchPriority' in image)image.fetchPriority=i<2?'high':'low'
  for(const [selector,k] of [['.category span','category'],['h2','title'],['p','summary'],['.open span','enter']]){
    const [cn,english=cn]=topic[k]
    at(selector).textContent=cn;at(selector).dataset.en=english
