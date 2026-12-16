@@ -1,4 +1,4 @@
-const site = 'https://neo-icc.github.io'
+const sites = ['https://neo-icc.github.io', 'https://alevelplan.com', 'https://www.alevelplan.com']
 const encoder = new TextEncoder()
 const uuid = /^[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$/
 const norm = title => title.normalize('NFKC').toLowerCase().replace(/[\s?？。！!，,、.·]+/gu,'')
@@ -52,7 +52,7 @@ async function stats(db, n, identity) {
 }
 async function board(db, n, who, search) {
   const q = norm(search).slice(0,80)
-  const {results} = await db.prepare(`SELECT i.id,i.title,count(v.voter) AS score,coalesce(max(v.voter=?),0) AS voted
+  const {results} = await db.prepare(`SELECT i.id,i.title,i.reply,i.reply_en,count(v.voter) AS score,coalesce(max(v.voter=?),0) AS voted
     FROM ideas i LEFT JOIN votes v ON i.id=v.idea WHERE instr(i.normalized,?)>0
     GROUP BY i.id ORDER BY score DESC,i.id DESC LIMIT ? OFFSET ?`).bind(who,q,limit+1,n).all()
   return {items:results.slice(0,limit),more:results.length>limit}
@@ -88,20 +88,22 @@ async function vote(db,voter,{id,on}) {
 export default {
   async fetch(req,env) {
     const url=new URL(req.url)
+    const path=url.pathname.replace(/^\/api(?=\/)/,"")
     const headers={'Cache-Control':'no-store','Content-Type':'application/json; charset=utf-8','X-Content-Type-Options':'nosniff','Vary':'Origin'}
     const reply=(data,status=200)=>Response.json(data,{status,headers})
-    if(url.pathname==='/'||url.pathname==='/health')return reply({service:'Partwise · 万物如何运作',home:'https://neo-icc.github.io/partwise-3d/'})
-    if(req.headers.get('Origin')!==site) return reply({error:'origin'},403)
-    headers['Access-Control-Allow-Origin']=site
-    if(req.method==='OPTIONS')return new Response(null,{status:204,headers:{...headers,'Access-Control-Allow-Methods':'GET, POST, OPTIONS','Access-Control-Allow-Headers':'Content-Type'}})
+    if(path==='/'||path==='/health')return reply({service:'Partwise · 万物如何运作',home:'https://alevelplan.com/'})
+    const origin=req.headers.get('Origin')
+    if(origin && !sites.includes(origin)) return reply({error:'origin'},403)
+    if(origin) headers['Access-Control-Allow-Origin']=origin
+    if(req.method==='OPTIONS')return new Response(null,{status:204,headers:{...headers,'Access-Control-Allow-Methods':'GET, POST, OPTIONS','Access-Control-Allow-Headers':'Content-Type','Access-Control-Max-Age':'86400'}})
     try {
       const db=env.DB,now=Date.now()
       const page=Number(url.searchParams.get('offset')||0)
       if(!Number.isSafeInteger(page)||page<0||page>1000000) fail('invalid')
       const identity=await identify(req,env)
       if(req.method==='GET') {
-        if(url.pathname==='/stats') return reply(await stats(db,page,identity))
-        if(url.pathname==='/ideas') return reply(await board(db,page,identity?.voter||'',url.searchParams.get('q')||''))
+        if(path==='/stats') return reply(await stats(db,page,identity))
+        if(path==='/ideas') return reply(await board(db,page,identity?.voter||'',url.searchParams.get('q')||''))
       }
       if(req.method!=='POST')fail('missing',404)
       if(!identity)fail('address',503)
@@ -121,13 +123,13 @@ export default {
       let data
       try { data=JSON.parse(raw+decoder.decode()) } catch{fail('invalid')}
       if(!data||typeof data!=='object')fail('invalid')
-      if(url.pathname==='/event') {
+      if(path==='/event') {
         await log(db,identity,data,now)
         if(data.detail===true)return reply(await stats(db,0,identity))
         return reply(data.visits?{summary:await db.prepare(sumSQL).first()}:{ok:true})
       }
-      if(url.pathname==='/ideas')return reply(await suggest(db,identity.voter,data,now))
-      if(url.pathname==='/vote')return reply(await vote(db,identity.voter,data))
+      if(path==='/ideas')return reply(await suggest(db,identity.voter,data,now))
+      if(path==='/vote')return reply(await vote(db,identity.voter,data))
       fail('missing',404)
     } catch(e) {
       return e.status&&Number.isInteger(e.status)&&e.code?reply({error:e.code},e.status):reply({error:'unavailable'},503)

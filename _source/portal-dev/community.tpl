@@ -34,6 +34,8 @@ body:has(dialog[open]){overflow:hidden}
 #community .rank{font-size:13px;color:#747c89;text-align:center;min-width:20px;font-weight:600}
 #community .idea:first-child .rank{color:#c83321}
 #community .title{flex:1;overflow-wrap:anywhere;line-height:1.5}
+#community .reply{margin-top:5px;padding:5px 8px;border-radius:7px;background:#f2f4f7;color:#3c434d;font-size:12.5px;line-height:1.5;display:block;width:fit-content;max-width:100%}
+#community .reply b{font-weight:600;color:#b43324}
 #community .vote{min-width:78px;gap:7px;padding:0 12px;background:#f4f5f7;font-weight:600;border:1px solid transparent}
 #community .vote span{font-size:12px;color:#6b7280;font-weight:500}
 #community .vote[aria-pressed=true]{background:#fff2ee;color:#b43324;border-color:#f8d8ce;cursor:default;opacity:1}
@@ -77,7 +79,7 @@ body:has(dialog[open]){overflow:hidden}
  <button id="openStats" aria-haspopup="dialog"><span></span><bdi></bdi></button>
 </div>
 <dialog id="community" aria-labelledby="panelName">
- <div class="head"><div class="title-group"><h2 id="panelName"></h2><small class="maker" lang="zh-CN">由 Stephen 校长手搓</small></div><button class="reload">@@RefreshCw@@</button><button class="close">@@X@@</button></div>
+ <div class="head"><div class="title-group"><h2 id="panelName"></h2><small class="maker" data-en="Handcrafted by Stephen, husband to Michelle, father of Evelynn.">由 Stephen 校长手搓</small></div><button class="reload">@@RefreshCw@@</button><button class="close">@@X@@</button></div>
  <div id="ideaPanel" hidden>
    <p class="intro"></p>
    <form class="entry"><input maxlength="80" type="text" required autocomplete="off" enterkeyhint="send"><button class="publish"></button></form>
@@ -94,9 +96,6 @@ body:has(dialog[open]){overflow:hidden}
     <p class="small definition"></p>
     <div class="row listHead"><h3 class="regionTitle"></h3><span class="regionHint"></span></div>
     <div class="regions"></div>
-    <div class="row listHead"><h3 class="activity"></h3></div>
-    <table><thead></thead><tbody></tbody></table>
-    <button class="more" hidden></button>
     <p class="small privacy"></p>
    </div>
  </div>
@@ -117,7 +116,8 @@ const query=(node,s)=>node.querySelector(s),q=s=>query(ideas,s),v=s=>query(stats
 const reload=query(panel,'.reload'),closeBtn=query(panel,'.close'),input=q('input'),submit=q('.publish')
 const en=()=>document.documentElement.lang==='en',t=(a,b)=>en()?b:a,num=n=>n.toLocaleString(en()?'en-US':'zh-CN')
 const setLabel=(button,name)=>{button.setAttribute('aria-label',name);button.title=name}
-let count,active,revision=0,rows=[],people=[],search='',searchTimer
+let count,active,revision=0,rows=[],search='',searchTimer
+try{const c=JSON.parse(localStorage.getItem('partwise.stats.cache'));if(c&&c.data&&c.data.summary)count=c.data.summary}catch{}
 let channel,lastVote
 try{
  channel=new BroadcastChannel('partwise-3d-votes')
@@ -132,11 +132,13 @@ function labels(){
  setLabel(openStats,t('访问统计','Visit statistics')+(count?t(' · '+num(count.visitors)+' 个独立 IP',' · '+num(count.visitors)+' unique IPs'):''))
  setLabel(reload,t('刷新','Refresh'))
  setLabel(closeBtn,t('关闭','Close'))
+ const maker=query(panel,'.maker')
+ if(maker)txt(maker,t('由 Stephen 校长手搓','Handcrafted by Stephen, husband to Michelle, father of Evelynn.'))
 }
 $('#library').append(bar)
 bar.hidden=false
 labels()
-new MutationObserver(labels).observe(document.documentElement,{attributes:true,attributeFilter:['lang']})
+new MutationObserver(()=>{labels();if(panel.open&&active===ideas&&rows.length)drawIdeas()}).observe(document.documentElement,{attributes:true,attributeFilter:['lang']})
 api.update=s=>{count=s;labels()}
 function status(node,msg='',error=false){
  const area=query(node,'.status')
@@ -154,60 +156,50 @@ const localeName=code=>{
  if(!code)return t('地区未知','Unknown region')
  try{return new Intl.DisplayNames([en()?'en':'zh-CN'],{type:'region'}).of(code)}catch{return code}
 }
-function drawStats(data,append){
- if(!append){
-  v('.metrics').replaceChildren()
-  const summary=data.summary
-  for(const [key,label] of [['visitors',t('独立 IP','Unique IPs')],['visits',t('页面访问','Page views')],['clicks',t('点击','Clicks')]]){
-   const box=el('div',undefined,'metric');box.append(el('b',num(summary[key])),label);v('.metrics').append(box)
-  }
-  txt(v('.definition'),t('每个公网 IP 只算一次。每次打开或重新进入首页、互动页各算一次页面访问。同一网络可能有多人共用。','Each public IP counts once. Opening or revisiting a page adds a view. Several people may share one IP.'))
-  txt(v('.regionTitle'),t('地区分布','Regions'));txt(v('.regionHint'),t('按独立 IP','By unique IP'))
-  const regions=v('.regions');regions.replaceChildren()
-  for(const group of data.regions){
-   const row=el('div',undefined,'region'),line=el('div',undefined,'row'),track=el('div',undefined,'track'),fill=el('i')
-   const percent=group.n*100/summary.visitors
-   const name=[localeName(group.country),group.region].filter(Boolean).join(' · ')
-   line.append(el('span',name),el('small',num(group.n)+'  ·  '+(percent<0.1?'<0.1':+percent.toFixed(1))+'%'))
-   fill.style.width=Math.max(percent,.6)+'%';track.append(fill);row.append(line,track);regions.append(row)
-  }
-  if(!data.regions.length)regions.append(el('p',t('暂时没有访问记录。','No visits yet.'),'empty'))
-  txt(v('.activity'),t('每个 IP 的活动','Activity per IP'))
-  const tr=el('tr')
-  for(const title of [t('匿名编号','Anonymous ID'),t('访问','Views'),t('点击','Clicks')])tr.append(el('th',title))
-  v('thead').replaceChildren(tr)
-  v('tbody').replaceChildren()
-  people=[]
-  if(data.mine)person(data.mine,true)
-  txt(v('.privacy'),t('只保存加密生成的匿名编号和汇总数字，不公开完整 IP。地区由网络服务商估算。点击只统计次数，不记录点了什么或输入内容。','Only keyed IDs and totals are stored. Full addresses are hidden. Regions are approximate. Clicks are counted without recording the targets or what you type.'))
+function drawStats(data){
+ v('.metrics').replaceChildren()
+ const summary=data.summary
+ for(const [key,label] of [['visitors',t('独立 IP','Unique IPs')],['visits',t('页面访问','Page views')],['clicks',t('点击','Clicks')]]){
+  const box=el('div',undefined,'metric');box.append(el('b',num(summary[key])),label);v('.metrics').append(box)
  }
- for(const entry of data.people)if(!people.includes(entry.ref))person(entry,false)
- v('.more').hidden=!data.more;txt(v('.more'),t('显示更多','Show more'))
+ txt(v('.definition'),t('每个公网 IP 只算一次。每次打开或重新进入首页、互动页各算一次页面访问。同一网络可能有多人共用。','Each public IP counts once. Opening or revisiting a page adds a view. Several people may share one IP.'))
+ txt(v('.regionTitle'),t('地区分布','Regions'));txt(v('.regionHint'),t('按独立 IP','By unique IP'))
+ const regions=v('.regions');regions.replaceChildren()
+ for(const group of data.regions){
+  const row=el('div',undefined,'region'),line=el('div',undefined,'row'),track=el('div',undefined,'track'),fill=el('i')
+  const percent=group.n*100/summary.visitors
+  const name=[localeName(group.country),group.region].filter(Boolean).join(' · ')
+  line.append(el('span',name),el('small',num(group.n)+'  ·  '+(percent<0.1?'<0.1':+percent.toFixed(1))+'%'))
+  fill.style.width=Math.max(percent,.6)+'%';track.append(fill);row.append(line,track);regions.append(row)
+ }
+ if(!data.regions.length)regions.append(el('p',t('暂时没有访问记录。','No visits yet.'),'empty'))
+ txt(v('.privacy'),t('只公开汇总数字，不公开完整 IP。地区由网络服务商估算。点击只统计次数，不记录点了什么或输入内容。','Only totals are shown. Full addresses are hidden. Regions are approximate. Clicks are counted without recording targets or what you type.'))
  v('.report').hidden=false
- function person(entry,mine){
-  const tr=el('tr',undefined,mine?'mine':''),td=el('td')
-  td.append(el('code',entry.ref.toUpperCase()));if(mine)td.append(t(' · 当前',' · You'))
-  else people.push(entry.ref)
-  tr.append(td,el('td',num(entry.visits)),el('td',num(entry.clicks)));v('tbody').append(tr)
- }
 }
-async function loadStats(more=false){
+async function loadStats(){
  const ticket=++revision
- status(stats,loading(t));v('.more').disabled=true
+ status(stats,loading(t))
  try{
-  const data=await api.stats(more?people.length:0)
+  const data=await api.stats()
   if(ticket!==revision)return
-  drawStats(data,more);status(stats)
- }catch(e){if(ticket===revision)fail(stats,e)}
- finally{v('.more').disabled=false}
+  drawStats(data);status(stats)
+ }catch(e){
+  if(ticket!==revision)return
+  let cached=null
+  try{const c=JSON.parse(localStorage.getItem('partwise.stats.cache'));if(c&&c.data)cached=c.data}catch{}
+  if(cached){drawStats(cached);status(stats,t('网络较慢，显示上次数据。','Slow connection — showing saved data.'))}
+  else fail(stats,e)
+ }
 }
 function drawIdeas(focusId){
  const list=q('.ranking');list.replaceChildren()
  if(!rows.length)list.append(el('div',search?t('还没有相同主题。点击「提交」发起提议。','No match yet. Submit your idea to start the vote.'):t('还没有人提议。来写下你最想看的第一个主题吧。','No ideas yet. Be the first to suggest a topic.'),'empty'))
  for(const [index,item] of rows.entries()){
   const row=el('div',undefined,'idea row')
-  const title=el('div',item.title,'title')
+  const title=el('div',undefined,'title')
   title.dir='auto'
+  title.append(el('span',item.title))
+  const answer=en()?(item.reply_en||item.reply):item.reply;if(answer){const reply=el('div',undefined,'reply');reply.append(el('b',t('管理员回复：','Admin reply: ')),answer);title.append(reply)}
   const button=el('button',undefined,'vote')
   const chosen=!!item.voted
   button.setAttribute('aria-pressed',String(chosen))
@@ -281,7 +273,6 @@ input.oninput=()=>{
  searchTimer=setTimeout(()=>loadIdeas(),350)
 }
 q('.more').onclick=()=>loadIdeas(true)
-v('.more').onclick=()=>loadStats(true)
 function show(node){
  active=node
  ideas.hidden=node!==ideas;stats.hidden=node!==stats

@@ -119,13 +119,6 @@ html:lang(en) h1{padding-left:0}
  .heading{justify-content:center}.open{width:auto;height:30px;font-size:11px;border-radius:25px;padding:0 9px;gap:4px}.open svg{width:13px}
 }
 @media(max-height:560px) and (max-width:590px) and (orientation:landscape){.open span{display:none}.cardbottom{margin:0 9px}.open{padding:0 7px;height:27px}h2{font-size:15px}}
-.phone-note{display:none}
-@media(max-width:600px) and (orientation:portrait){
-.heading .phone-note{display:flex;gap:5px;justify-content:center;align-items:center;font-size:12px;color:#666d78;margin-top:9px}
-.heading .phone-note svg{width:15px;height:15px}
-.heading .phone-note svg:nth-of-type(2){margin-left:8px}
-.heading p:not(.phone-note){display:none}
-}
 #motor{--tint:#fff6ed;--tone:#d16c19}
 #turbo{--tint:#f0f7fa;--tone:#13708b}
 #motor img,#turbo img{filter:drop-shadow(0 11px 9px #20304817)}
@@ -190,7 +183,6 @@ html:lang(en) h1{padding-left:0}
 <div class="heading"><div>
 <h1><span data-en="How things work">万物如何运作</span><b id="mark">？</b></h1>
 <p data-en="Choose a topic to start an interactive 3D lesson.">选择一个主题，进入对应的 3D 互动课堂。</p>
-<p class="phone-note">@@RectangleHorizontal@@<span data-en="Landscape for cycling">横屏看传动</span>@@Smartphone@@<span data-en="Portrait for blood flow">竖屏看血流</span></p>
 </div>
 </div>
 <div class="gallery" id="topics"></div>
@@ -214,7 +206,7 @@ html:lang(en) h1{padding-left:0}
 <h3 data-en="Inspect and compare">旋转与多选</h3><p data-en="Drag to orbit. Scroll or pinch to zoom. Select parts on the model or in the list. Tap again to deselect. Clear keeps the current view.">拖动旋转，滚轮或双指捏合缩放。点击模型、标签或目录可以多选，再点一次取消。「清空选择」保留当前视角。</p>
 <h3 data-en="Follow the motion">观察联动</h3><p data-en="Try Pedal drive, Valve motion, Gear reduction or Four strokes. Pause or change the playback speed to see a detail.">试试自行车的「踩踏传动」、心脏的「瓣膜开合」、电驱的「两级减速」和发动机的「四冲程」。使用播放和倍速控件暂停或慢放。</p>
 <h3 data-en="Back to home">切换模型</h3><p data-en="Select Home at the top left to choose another topic. The software renderer runs automatically when WebGL 2 is unavailable. The heart is an educational illustration.">点左上角「返回首页」选择另一个主题。浏览器不支持 WebGL 2 时会自动切换至软件渲染。心脏为教学示意，不能用于诊断。</p>
-<small class="maker" lang="zh-CN">由 Stephen 校长手搓</small>
+<small class="maker" data-en="Handcrafted by Stephen, husband to Michelle, father of Evelynn.">由 Stephen 校长手搓</small>
 </dialog>
 </div>
 <script src="topics.js?v=4"></script>

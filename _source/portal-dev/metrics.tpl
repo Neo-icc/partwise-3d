@@ -1,18 +1,23 @@
 <script>
 (()=>{
 'use strict'
-if(location.origin!=='https://neo-icc.github.io'||!location.pathname.startsWith('/partwise-3d/'))return
-const api='https://partwise-ideas-neo-icc.boiledkoala128.chatgpt.site/'
-async function request(path,body){
- const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),8500)
- try{
-  const options={mode:'cors',credentials:'omit',referrerPolicy:'no-referrer',cache:'no-store',signal:ctrl.signal}
-  if(body)Object.assign(options,{method:'POST',keepalive:true,body:JSON.stringify(body)})
-  const r=await fetch(api+path,options)
-  const data=await r.json()
-  if(!r.ok)throw Error(data.error||'unavailable')
-  return data
- }finally{clearTimeout(timer)}
+if(location.origin!=='https://alevelplan.com'&&location.origin!=='https://neo-icc.github.io'&&location.origin!=='https://www.alevelplan.com')return
+const api=(location.hostname==='alevelplan.com'||location.hostname==='www.alevelplan.com')?'/api/':'https://api.alevelplan.com/'
+async function request(path,body,tries=1){
+ let last
+ for(let attempt=0;attempt<tries;attempt++){
+  const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),15000)
+  try{
+   const options={mode:'cors',credentials:'omit',referrerPolicy:'no-referrer',cache:'no-store',signal:ctrl.signal}
+   if(body)Object.assign(options,{method:'POST',keepalive:true,body:JSON.stringify(body)})
+   const r=await fetch(api+path,options)
+   const data=await r.json()
+   if(!r.ok)throw Error(data.error||'unavailable')
+   return data
+  }catch(e){last=e;if(attempt+1<tries)await new Promise(r=>setTimeout(r,350))}
+  finally{clearTimeout(timer)}
+ }
+ throw last
 }
 let clicks=0,timer,summary,pending=new Set()
 function receive(data){
@@ -20,6 +25,7 @@ function receive(data){
   summary=data.summary
   if(window.partwiseCommunity.update)window.partwiseCommunity.update(summary)
  }
+ try{if(data.regions&&data.people)localStorage.setItem('partwise.stats.cache',JSON.stringify({at:Date.now(),data}))}catch{}
  return data
 }
 const outbox='partwise.pending.'
@@ -64,10 +70,14 @@ addEventListener('pageshow',()=>{recover();report(1).catch(()=>{})})
 addEventListener('pagehide',flush)
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')flush()})
 window.partwiseCommunity={request,async stats(offset=0){
- if(clicks&&!offset&&!pending.size)return report(0,true)
- flush()
- await Promise.allSettled(Array.from(pending))
- return receive(await request('stats?offset='+offset))
+ let direct=null
+ if(clicks&&!offset){direct=report(0,true)}
+ else flush()
+ if(direct){
+  const quick=await Promise.race([direct.catch(()=>null),new Promise(r=>setTimeout(()=>r(null),1800))])
+  if(quick&&quick.summary)return receive(quick)
+ }
+ return receive(await request('stats?offset='+offset,undefined,2))
 }}
 })()
 </script>
