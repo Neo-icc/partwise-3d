@@ -271,9 +271,10 @@ for(const [i,topic] of topics.entries()){
  at('.id b').textContent=String(i+1).padStart(2,'0')
  const image=at('img')
  image.src=topic.cover
- image.loading=i<2?'eager':'lazy'
+ if(topic.coverSm){image.srcset=topic.coverSm+' 600w, '+topic.cover+' '+topic.coverW+'w';image.sizes='(max-width:760px) 46vw, 420px'}
+ image.loading=i<1?'eager':'lazy'
  image.decoding='async'
- if('fetchPriority' in image)image.fetchPriority=i<2?'high':'low'
+ if('fetchPriority' in image)image.fetchPriority=i<1?'high':'low'
  for(const [selector,k] of [['.category span','category'],['h2','title'],['p','summary'],['.open span','enter']]){
    const [cn,english=cn]=topic[k]
    at(selector).textContent=cn;at(selector).dataset.en=english
@@ -281,7 +282,7 @@ for(const [i,topic] of topics.entries()){
  at('.category').prepend(($('icon-'+topic.icon)||$('icon-box')).content.cloneNode(true))
  if(topic.featured){
    news.hidden=false;news.dataset.topic=topic.id
-   news.querySelector('img').src=topic.cover
+   news.querySelector('img').src=topic.coverXs||topic.coverSm||topic.cover
    $('new-title').textContent=topic.featured[0];$('new-title').dataset.en=topic.featured[1]
    at('.category').append(news.querySelector('.fresh').cloneNode(true))
  }
