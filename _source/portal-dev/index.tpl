@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#f7f8fa">
 <title>万物如何运作 · Partwise</title>
 <meta name="description" content="选择感兴趣的 3D 互动主题，探索机械结构、生命现象与背后的原理。">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Cpath d='M18 1 35 10 18 19 1 10ZM1 14 18 23 35 14 35 20 18 29 1 20ZM1 24 18 33 35 24 35 27 18 36 1 27Z' fill='%23ec432d'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns%3D'http://www.w3.org/2000/svg' viewBox%3D'0 0 36 36'%3E%3Cpath d%3D'M18 1 35 10 18 19 1 10ZM1 14 18 23 35 14 35 20 18 29 1 20ZM1 24 18 33 35 24 35 27 18 36 1 27Z' fill%3D'%23e83f2d'/%3E%3C/svg%3E">
 <style>
 *{box-sizing:border-box}
 :root{--ink:#1b1d21;--muted:#636872;--accent:#e83f2d;--line:#e4e6e9;--page:min(88vw,1200px);--header:78px;font-family:Arial,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;color:var(--ink);background:#f7f8fa}

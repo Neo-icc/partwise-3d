@@ -69,9 +69,15 @@
 
 此目录是纯静态站点，无需构建。将 `index.html`、`topics.js`、四个 HTML 互动页面、四个 WebP 封面和八个 `voice-*.mp3` 音轨放在相同目录中。GitHub Pages 可以从主分支根目录发布。站点使用相对路径，可以放到仓库对应的子目录下。
 
+### 收藏夹和主屏幕图标
+
+发布时把 `favicon.ico`、`favicon.svg`、`partwise-16.png`、`partwise-32.png`、`apple-touch-icon.png`、`partwise-192.png`、`partwise-512.png` 和 `site.webmanifest` 一起放到页面所在目录。托管平台须优先返回真实图标文件，不能把这些请求重写成首页 HTML。首页和四个互动页共用带内容版本号的图标链接。旧收藏可能需要重新访问原网址后才更新。
+
+`portal-dev/icons.mjs` 负责图标链接及清单。构建时直接复用 `portal-dev/art/`，单文件离线版保留内嵌图标。更换品牌时，使用已安装 sharp 和 ImageMagick 7 的环境运行 `node portal-dev/render-icons.cjs`，从首页标志生成图标，并同步更新各独立页的内嵌图标。
+
 ## 从源码重建和交接
 
-GitHub 仓库的 `_source` 目录保存可编辑源码和测试。根目录的 18 个前端文件可以直接发布。构建使用 Node.js 24、npm 和 Bash。在仓库根目录执行以下命令。
+GitHub 仓库的 `_source` 目录保存可编辑源码和测试。根目录的 26 个前端文件可以直接发布。构建使用 Node.js 24、npm 和 Bash。在仓库根目录执行以下命令。
 
 ```sh
 cd _source
@@ -83,7 +89,7 @@ node sites/partwise-ideas-neo-icc/test/community.js
 (cd heart && npm test)
 ```
 
-生成的 `partwise-3d/` 是网页版本，`Partwise-3D.html` 是单文件离线版。更新 GitHub Pages 前先验证生成的页面，再将 `partwise-3d/` 的 18 个文件同步回仓库根目录。编辑新主题时请改 `_source/portal-dev/topics.js` 和构建脚本中的资源清单，使下次构建保留改动。
+生成的 `partwise-3d/` 是网页版本，`Partwise-3D.html` 是单文件离线版。更新 GitHub Pages 前先验证生成的页面，再将 `partwise-3d/` 的 26 个文件同步回仓库根目录。编辑新主题时请改 `_source/portal-dev/topics.js` 和构建脚本中的资源清单，使下次构建保留改动。
 
 | 位置（相对于 `_source`） | 用途 |
 | --- | --- |

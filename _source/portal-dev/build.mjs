@@ -1,4 +1,5 @@
 import {onlineAudio} from '../voice/pack.mjs'
+import {writeIcons,onlineIcons} from './icons.mjs'
 import * as icons from 'lucide'
 import {readFileSync,writeFileSync} from 'node:fs'
 const site='../partwise-3d/'
@@ -10,7 +11,8 @@ const license='<script type="text/plain" id="icon-license">'+text('../node_modul
 const home=text('index.tpl').replace(/@@(\w+)@@/g,(_,k)=>/^(bike|heart)\d$/.test(k)?art(k):svg(k)).replace('</body>',()=>license+'</body>').replace('</style>',`.card[aria-busy="true"] .open svg{display:none}.card[aria-busy="true"] .open:after{content:'';width:14px;height:14px;border-radius:50%;border:2px solid #fff5;border-top-color:#fff;animation:load .7s linear infinite}@keyframes load{to{transform:rotate(360deg)}}@media(prefers-reduced-motion:reduce){.card[aria-busy="true"] .open:after{animation:none}}</style>`)
 const metrics=text('metrics.tpl')
 const community=text('community.tpl').replace(/@@(\w+)@@/g,(_,name)=>svg(name))
-const liveDoc=(doc,extra='')=>doc.replace('</body>',()=>metrics+extra+'</body>')
+writeIcons(site)
+const liveDoc=(doc,extra='')=>onlineIcons(doc).replace('</body>',()=>metrics+extra+'</body>')
 writeFileSync(site+'index.html',liveDoc(home,community))
 const apps={}
 for(const [id,file,key] of [['bicycle','portal-dev/built-bike/index.html','separate'],['heart','portal-dev/built-heart/index.html','cut']]){
