@@ -1,4 +1,5 @@
 import './style.css'
+import {installVoice} from '../voice/player.js'
 import {createIcons,createElement,List,CircleQuestionMark,Maximize,Minimize,Plus,Minus,RotateCcw,ScanEye,Box,Layers,Play,Pause,Rotate3d,Mouse,MousePointer2,ArrowLeft,ChevronLeft,ChevronRight,X,Focus,ArrowRight,Info,ArrowUpRight,Scan,MapPin,Tags,ChevronDown,Move,Disc3,Bike,MoveHorizontal,Check} from 'lucide'
 import {parts} from './bicycle.js'
 import {createStudio} from './studio.js'
@@ -21,6 +22,7 @@ const pressed=(el,value)=>el.setAttribute('aria-pressed',String(value))
 const hint=(el,label)=>{el.title=label;el.setAttribute('aria-label',label)}
 const pins=new Map(),rows=new Map()
 const selection=new Set(),inner=new Set()
+let voice,spoken
 let active=null,focus=null,lang=0,markers=true,labels=false,slideFrame,studio
 let xray=true,solo=false,detailXray=true,detailSolo=false
 const t=key=>copy[key][lang]
@@ -94,24 +96,46 @@ function updatePins(nodes,progress){
   if(!markers||focus)return
   const placed=[],shown=new Set()
   const chosen=selection.size>0
-  const bounds=labels&&app.dataset.phone?$('usable').getBoundingClientRect():null
-  const candidates=nodes.filter(p=>selection.has(p.id)||labels||p.main||progress>.47||['chain','pedals'].includes(p.id))
+  const bounds=labels&&(spoken||app.dataset.phone)?$('usable').getBoundingClientRect():null
+  const candidates=nodes.filter(p=>spoken?spoken.includes(p.id):selection.has(p.id)||labels||p.main||progress>.47||['chain','pedals'].includes(p.id))
   candidates.sort((a,b)=>Number(selection.has(b.id))-Number(selection.has(a.id))||Number(!!b.main)-Number(!!a.main))
   for(const {id,sx,sy} of candidates){
     if(sx<11||sx>innerWidth-11||sy<50||sy>innerHeight-24)continue
-    if(solo&&chosen&&!selection.has(id))continue
-    if(placed.some(([x,y])=>Math.hypot((sx-x)/(labels?76:29),(sy-y)/(labels?30:29))<1))continue
+    if(!spoken&&solo&&chosen&&!selection.has(id))continue
     const pin=pins.get(id)
-    if(bounds){
+    if(spoken){
+      // Float the name clear of the mechanism. A fine line ends at its anchor.
+      const small=bounds.width<490||bounds.height<315
+      const half=Math.min(58,Math.max(24,name(id).length*(lang?3.4:6)+10))
+      const dir=id==='crank'?1:id==='pedals'?-1:sx<bounds.left+bounds.width/2?-1:1
+      const dx=small?44:77,dy=small?37:60
+      let pos
+      for(const sign of [-1,1])for(const side of [dir,-dir]){
+        const x=Math.max(bounds.left+half,Math.min(bounds.right-half,sx+side*dx))
+        const y=sy+sign*dy
+        if(y<bounds.top+13||y>bounds.bottom-13)continue
+        if(placed.some(([a,b,w])=>Math.abs(x-a)<half+w+5&&Math.abs(y-b)<29))continue
+        if(candidates.some(p=>Math.abs(x-p.sx)<half+4&&Math.abs(y-p.sy)<20))continue
+        pos??=[x,y,half]
+      }
+      if(!pos)continue
+      const x=pos[0]-sx,y=pos[1]-sy
+      pin.style.setProperty('--vx',x+'px')
+      pin.style.setProperty('--vy',y+'px')
+      pin.style.setProperty('--length',Math.hypot(x,y)+'px')
+      pin.style.setProperty('--angle',Math.atan2(y,x)+'rad')
+      placed.push(pos)
+    }else if(placed.some(([x,y])=>Math.hypot((sx-x)/(labels?76:29),(sy-y)/(labels?30:29))<1))continue
+    else if(bounds){
       const margin=Math.min(54,bounds.width*.22)
       const center=Math.max(bounds.left+margin,Math.min(bounds.right-margin,sx))
       pin.style.setProperty('--nudge',Math.round(center-sx)+'px')
     }
-    pin.classList.toggle('muted',chosen&&!selection.has(id)&&xray)
-    pin.classList.toggle('on',selection.has(id))
+    pin.classList.toggle('muted',!spoken&&chosen&&!selection.has(id)&&xray)
+    pin.classList.toggle('on',!!spoken||selection.has(id))
     pin.style.transform='translate('+sx.toFixed(2)+'px,'+sy.toFixed(2)+'px)'
     shown.add(id)
-    placed.push([sx,sy])
+    if(!spoken)placed.push([sx,sy])
   }
   for(const [id,pin] of pins)pin.hidden=!shown.has(id)
 }
@@ -226,7 +250,7 @@ function showMotion(){
   $('mode-box').hidden=!!focus
   $('mode').value=studio.mode
   $('speed').value=studio.speed===.25?'.25':studio.speed===.5?'.5':String(studio.speed)
-  const isFixed=focus&&!byId[focus].action
+  const isFixed=focus&&!byId[focus].action&&!spoken
   document.querySelector('.player').hidden=!!isFixed
   document.querySelector('.controls').classList.toggle('fixed-view',!!isFixed)
   $('motion').title=focus&&byId[focus].action?(lang?byId[focus].action:t('play')+title(focus)):t('play')
@@ -246,6 +270,7 @@ function updateScreen(){
   slideUI(studio.progress*100)
 }
 function toggle(key){
+  voice?.stop()
   const set=pickSet()
   if(set.has(key))set.delete(key)
   else set.add(key)
@@ -431,12 +456,44 @@ function listen(){
   new ResizeObserver(layoutRail).observe($('rail'))
   new ResizeObserver(()=>studio.resize()).observe($('usable'))
 }
+function voiceContext(){
+  const ids=[...pickSet()]
+  const demo=demos[studio.mode]
+  const matches=!focus&&demo&&ids.length===demo.ids.length&&demo.ids.every(id=>selection.has(id))
+  return {ids,focus,demo:matches?studio.mode:null}
+}
+function narrateBike({ids,demo}){
+  cancelAnimationFrame(slideFrame)
+  const before={markers,labels},guide=studio.guide()
+  markers=labels=true
+  $('pins').hidden=!!focus
+  $('pins').classList.add('named')
+  slideUI(0)
+  return {
+    cue(step,manual){
+      spoken=step.ids
+      guide.cue(step,manual)
+      const target=focus?ids:ids.length?(demo?[...ids,...spoken]:ids):spoken
+      studio.highlight(target,true,focus?detailSolo:solo)
+      for(const b of $('subitems').children)b.classList.toggle('voiced',spoken.includes(b.dataset.detail))
+      showMotion()
+    },
+    frame:guide.frame,
+    play(v){studio.play(v);showMotion()},
+    finish(manual){
+      guide.end(manual)
+      spoken=null;markers=before.markers;labels=before.labels
+      updateScreen()
+    }
+  }
+}
 async function init(){
   buildUI()
   await document.fonts.load('900 24px "Inter Variable"')
   studio=createStudio(view,$('usable'),toggle,hover,updatePins,frame)
   translate()
   listen()
+  voice=installVoice({context:voiceContext,begin:narrateBike})
   requestAnimationFrame(()=>$('loading').hidden=true)
 }
 init().catch(error=>{

@@ -1,4 +1,5 @@
 import './style.css'
+import {installVoice} from '../../voice/player.js'
 import {createElement,Box,Layers,Repeat2,List,RotateCcw,CircleHelp,Maximize,Minimize,HeartPulse,PanelsTopLeft,ArrowRightLeft,Play,Pause,ArrowLeft,ScanEye,Focus,ChevronLeft,ChevronRight,Info,ArrowUpRight,Palette,Plus,Minus,Scan,Tags,Droplets,ChevronDown,Rotate3d,Mouse,MousePointer2,Activity,X,Check} from 'lucide'
 import {studio} from './studio.js'
 import {sample,starts} from './cycle.js'
@@ -20,6 +21,7 @@ const words={
 let lang=0,sim,playing=false,clock=.07,speed=.25,last=0,requested=0,saved=null,active=null,lastPhase=-1,shownValve=false
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches
 const o={view:'outer',cut:0,sel:new Set(),focus:null,vision:'xray',streams:true,labels:true,real:false}
+let voice,spoken,lastDemo=null
 const t=k=>words[k][lang],name=i=>parts[i][lang]
 const vis=(id,b)=>$(id).hidden=!b
 const pressed=(el,b)=>el.setAttribute('aria-pressed',String(b))
@@ -56,6 +58,7 @@ function refreshLabels(){
  if(narrow)ids=loop?[14,15,6,5]:cut?[0,1,2,3]:[5,8,1,3]
  if(o.sel.size)ids=[...o.sel].reverse().concat(o.vision==='solo'||shownValve?[]:ids)
  ids=[...new Set(ids)].filter(id=>(loop||id<14)&&(o.sel.has(id)||cut||loop||!([4,9,10,11,12].includes(id)))&&!(cut&&id===13&&!o.sel.has(13)))
+ if(spoken)ids=spoken
  const mid=b.x+b.width/2,tools=$('tools')
  const maxX=innerWidth-(tools.offsetWidth<100?tools.offsetWidth+parseFloat(getComputedStyle(tools).right)+9:8)
  const lower=tools.offsetWidth>100?6:$('rail').getBoundingClientRect().right+8
@@ -192,7 +195,7 @@ function sync(){
 }
 function draw(now){
  requested=0
- if(playing&&last)clock+=Math.min(.16,Math.max(0,(now-last)*.001))*speed
+ if(playing&&last&&!spoken)clock+=Math.min(.16,Math.max(0,(now-last)*.001))*speed
  last=now
  const s=sample(clock)
  const points=sim.render(s)
@@ -216,18 +219,21 @@ function draw(now){
  }
  const front=Math.cos(sim.state.yaw)
  $('orientation').textContent=t(o.view==='loop'?'tip':Math.abs(sim.state.pitch)>.8?'tilt':front>.64?'front':front<-.64?'rear':'side')
- if(playing)request()
+ if(playing&&!spoken)request()
 }
 function request(){if(!requested)requested=requestAnimationFrame(draw)}
 function play(v){playing=v;last=0;updatePlayer();request()}
 function seek(t){clock=t;play(false)}
 function view(v){
+ lastDemo=null
  o.view=v;o.cut=v==='cut'?1:0
  if(v!=='loop'){o.sel.delete(14);o.sel.delete(15);if(!o.sel.has(active))active=[...o.sel].at(-1)??null}
  if(!o.sel.size)o.vision='xray'
  sim.home(v);sync()
 }
 function toggle(i){
+ voice?.stop()
+ lastDemo=null
  if(o.sel.has(i))o.sel.delete(i)
  else{
    o.sel.add(i)
@@ -237,7 +243,7 @@ function toggle(i){
  if(!o.sel.size)o.vision='xray'
  sync()
 }
-function clear(){o.sel.clear();active=null;shownValve=false;o.vision='xray';sync()}
+function clear(){lastDemo=null;o.sel.clear();active=null;shownValve=false;o.vision='xray';sync()}
 function inspect(id){
  if(o.focus===null)saved={clock,playing,speed,camera:{...sim.state},cut:o.cut,view:o.view,streams:o.streams}
  o.focus=id;o.cut=0;o.view='outer';o.streams=false
@@ -252,6 +258,7 @@ function back(){
  saved=null;last=0;sync()
 }
 function reset(){
+ lastDemo=null
  saved=null;o.focus=null;playing=false;speed=.25;clock=.07;last=0
  Object.assign(o,{sel:new Set(),vision:'xray',cut:0,streams:true,labels:true,real:false,view:'outer'})
  active=null;shownValve=false;sim.mode(o);sim.home();sync()
@@ -262,6 +269,51 @@ function demo(v){
  o.streams=true;o.labels=true;o.vision='xray'
  clock=0;speed=.25;last=0;playing=true
  view(v==='exchange'?'loop':'cut')
+ lastDemo=v
+}
+function narrateHeart({ids,demo}){
+ const before={...o},camera={...sim.state},wasPlaying=playing,at=clock
+ let from
+ playing=true
+ return {
+  cue(step){
+   spoken=step.ids.map(Number)
+   const loop=step.mode==='loop'
+   const exterior=o.focus!==null||step.mode==='outer'
+   o.view=loop?'loop':exterior?'outer':'cut'
+   o.streams=o.focus===null
+   o.cut=o.view==='cut'?1:0
+   if(loop)o.real=false
+   const targets=ids.length&&!demo&&o.focus===null?ids:spoken
+   const selected=new Set(targets)
+   from={...sim.state}
+   sync()
+   sim.mode({...o,sel:selected,vision:before.vision==='solo'?'solo':'xray'})
+   tags.forEach(({b},i)=>{
+    b.classList.toggle('voiced',spoken.includes(i))
+    b.classList.toggle('faint',!selected.has(i))
+   })
+  },
+  frame(step,p,dt,manual){
+   const [a,b]=step.range
+   clock=a+(b-a)*p
+   if(!manual){
+    const u=reduce?1:Math.min(1,p*7)
+    const k=u*u*(3-2*u)
+    const [yaw,pitch]=step.view
+    for(const [key,v] of Object.entries({yaw,pitch,zoom:.96,x:0,y:0}))sim.state[key]=from[key]+(v-from[key])*k
+   }
+   request()
+  },
+  play,
+  finish(manual){
+   spoken=null
+   tags.forEach(({b})=>b.classList.remove('voiced'))
+   Object.assign(o,before)
+   if(!manual)Object.assign(sim.state,camera)
+   clock=at;last=0;playing=wasPlaying;sync()
+  }
+ }
 }
 
 function article(info){
@@ -360,6 +412,10 @@ async function start(){
  events()
  playing=!reduce
  translate()
+ voice=installVoice({
+  context:()=>({ids:o.focus===null?[...o.sel]:[],focus:o.focus,demo:o.focus!==null?null:lastDemo||(!o.sel.size&&o.view==='loop'?'exchange':null)}),
+  begin:narrateHeart
+ })
  requestAnimationFrame(()=>{$('loading').hidden=true;resize()})
 }
 start().catch(e=>{console.error(e);$('loading').textContent='请在支持 WebGL 2 的现代浏览器中打开。 / WebGL 2 is required.'})

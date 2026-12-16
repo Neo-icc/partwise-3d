@@ -1,3 +1,4 @@
+import {onlineAudio} from '../voice/pack.mjs'
 import * as icons from 'lucide'
 import {readFileSync,writeFileSync} from 'node:fs'
 const site='../partwise-3d/'
@@ -18,12 +19,12 @@ for(const [id,file,key] of [['bicycle','portal-dev/built-bike/index.html','separ
  .replace('</body>',()=>nav.replace('@@inside@@',key)+'</body>')
  if(!doc.includes('id="to-library"')||doc.includes('@@inside@@'))throw Error(id)
  apps[id]=doc
- writeFileSync(site+id+'.html',liveDoc(doc))
+ writeFileSync(site+id+'.html',liveDoc(onlineAudio(doc,site)))
 }
 for(const id of ['motor','turbo']){
  const raw=text('built-'+id+'/index.html')
  apps[id]=raw
- writeFileSync(site+id+'.html',liveDoc(raw))
+ writeFileSync(site+id+'.html',liveDoc(onlineAudio(raw,site)))
  writeFileSync(site+id+'.webp',readFileSync('art/'+id+'0.webp'))
 }
 const embedded=JSON.stringify(apps).replace(/</g,'\\u003c')

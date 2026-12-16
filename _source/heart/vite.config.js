@@ -1,3 +1,4 @@
+import {narrate} from '../voice/pack.mjs'
 import { readFileSync } from 'node:fs'
 import { defineConfig } from 'vite'
 import { viteSingleFile } from 'vite-plugin-singlefile'
@@ -20,7 +21,7 @@ function includeLicenses() {
 export default defineConfig({
   plugins:[{name:'cardiac-data',enforce:'pre',load(id){
     if(id.endsWith('.bin?cast'))return 'export default '+JSON.stringify('data:application/octet-stream;base64,'+readFileSync(id.slice(0,-5)).toString('base64'))
-  }},viteSingleFile(),includeLicenses()],
+  }},viteSingleFile(),narrate('heart'),includeLicenses()],
   build:{target:'es2022'},
   server:{allowedHosts:['.chatgpt.site']},
   preview:{allowedHosts:['.chatgpt.site']}

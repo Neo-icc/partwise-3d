@@ -1,0 +1,19 @@
+supply|两根橙色高压线连着动力电池，把直流电送进逆变器。|The orange cables carry direct current from the battery to the inverter.
+inverter|逆变器快速切换电路，把电池的直流电变成可调的三相交流电。|The inverter rapidly switches the battery supply to produce three phases of alternating current.
+phases|这三根铜排连接逆变器和电机，每根负责一相电流。|These three copper bars connect the inverter to the motor. Each carries one phase of current.
+windings|铜线圈固定不动。三相电流依次变化，合成一个旋转的磁场。|The copper coils stay still. Three alternating currents work together to produce a rotating magnetic field.
+stator|定子铁芯引导磁场。薄钢片一层层叠起来，可以减少涡流发热。|The stator core guides the magnetic field. Thin steel layers reduce heating from circulating currents.
+rotor|转子上的永磁体跟随定子的旋转磁场，把扭矩传给输入轴。|Permanent magnets on the rotor follow the spinning field, turning the input shaft.
+input|输入小齿轮跟电机同速。十八个齿带动五十四个齿，转速降到三分之一。|The input gear turns with the motor. Its eighteen teeth drive fifty four, reducing speed to one third.
+counter|中间轴上的两个齿轮一起转。小齿轮再带动大齿轮，完成第二级减速。|Both gears on the middle shaft turn together. Its smaller gear drives the large final gear for a second reduction.
+diff|主减速齿轮带动差速器。转弯时，差速器允许外侧车轮转得更快。|The final gear drives the differential. In a bend, it lets the outside wheel turn faster.
+output|两根半轴把扭矩传给车轮。这里模拟直行，两侧转速相同。|The two axle shafts deliver torque to the wheels. In this straight line example, both turn at the same speed.
+body|电机外壳固定定子，支撑轴承，还把绕组产生的热量带走。|The motor housing holds the stator and supports the bearings. It also carries heat away from the windings.
+case|减速器壳体支撑各根轴，让齿轮在正确的距离上啮合。|The gearbox housing keeps the shafts the right distance apart so their teeth mesh smoothly.
+feed|能量来自电池。逆变器把直流电变成三相交流电，送到铜线圈。|Energy comes from the battery. The inverter supplies three alternating currents to the copper coils.
+magnet|线圈产生旋转磁场，牵引转子，电能就变成了机械能。|The coils create a rotating field that pulls the rotor around, converting electrical energy into motion.
+ratio|经过两级减速，电机转九圈，半轴转一圈，输出扭矩随之增加。|Two gear stages trade speed for torque. For every nine turns of the motor, the axles turn once.
+second|再看第二级。二十齿带动六十齿，转速又降到三分之一。|Now look at the second stage. Twenty teeth drive sixty, cutting speed by another factor of three.
+coast|制动时，车轮仍然向前转。现在是车轮通过半轴和齿轮反过来带动电机。|During braking, the wheels still turn forward. Now they drive the motor through the axles and gears.
+generate|转子继续旋转，在绕组里感应出电压。电机发电，同时产生制动力矩。|The spinning rotor induces a voltage in the coils. The motor generates electricity and resists the motion.
+return|看光点的方向。逆变器把交流电变回直流电，给电池充电。|Follow the dots back. The inverter converts the current back to direct current to recharge the battery.

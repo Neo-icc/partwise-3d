@@ -1,0 +1,80 @@
+/* The same control lives in the model tools, including enlarged view. */
+#app #explain {
+ --size:max(44px,var(--tool,43px));--arc:0deg;
+ position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
+ width:var(--size);height:var(--size);min-height:0;min-width:0;flex:none;
+ border:1px solid #f0b9ab;border-radius:50%;background:#fff4ef;color:#bf3923;
+ padding:0;margin:0 auto 3px;font:620 10px/1.1 'Inter Variable',Arial,sans-serif;
+ box-shadow:0 2px 7px #2c190a0c;cursor:pointer;touch-action:manipulation;
+}
+#app #explain:lang(en){font-size:9px}
+#app #explain svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+#app #explain:hover{background:#ffebe1;border-color:#ef846e}
+#app #explain:focus-visible{outline:3px solid #1a6daa;outline-offset:2px}
+#app #explain[aria-pressed=true]{border-color:transparent;background:#20242b;color:#fff}
+#app #explain[aria-pressed=true]::after{
+ content:"";position:absolute;inset:-2px;border-radius:inherit;pointer-events:none;
+ background:conic-gradient(#ee4327 var(--arc),transparent 0);
+ mask:radial-gradient(farthest-side,transparent calc(100% - 2.5px),#000 calc(100% - 2px))
+}
+#app #explain[data-state=paused]{background:#5a606a}
+#app #explain[data-state=loading]{--arc:95deg}
+@media(prefers-reduced-motion:no-preference){
+ #app #explain[data-state=loading]::after{animation:voice-load 1s linear infinite}
+ @keyframes voice-load{to{transform:rotate(360deg)}}
+}
+#app #voice-caption{
+ position:fixed;z-index:6;transform:translate(-50%,-100%);padding:7px 15px;border-radius:11px;
+ color:#fff;background:#191d25ed;box-shadow:0 2px 9px #22293914;
+ font-size:15px;font-weight:500;line-height:1.5;letter-spacing:.005em;
+ text-align:center;text-wrap:balance;pointer-events:none;user-select:none;width:max-content
+}
+#app #voice-caption.small{font-size:12px;line-height:1.4;padding:5px 9px;border-radius:9px}
+#app #voice-caption[hidden]{display:none}
+#app.speaking :is(#subitems,.chip) .voiced,#app.speaking #subitems .voiced{color:#ac3019;background:#fff0e8}
+#app.speaking #labels button.voiced{background:#bf3721;color:#fff;border-color:#bf3721}
+#app.speaking #tags button.voiced{background:#bf3721;color:white;border-color:#bf3721}
+@media(max-width:960px),(max-height:600px){
+ #app #explain{--size:var(--tool,36px);margin:0;align-self:center;gap:0}
+ #app #explain svg{width:18px;height:18px}
+ #app #explain span{display:none}
+}
+@media(orientation:portrait) and (max-width:960px){
+ #app #explain{--size:var(--tool,36px)}
+ #app[data-large] :is(#tools,.tools),#app.large #tools{gap:4px}
+}
+@media(orientation:portrait) and (max-width:370px){
+ #app :is(#tools,.tools){gap:3px!important;--tool:32px}
+ #app:is([data-large],.large) :is(#big-view,#large) span{display:none}
+}
+@media(orientation:landscape) and (max-height:540px){
+ #app:is([data-phone], [data-topic]) :is(#tools,.tools){
+ --tool:clamp(23px,calc((100dvh - 151px)/7),36px);gap:3px
+ }
+ #app:is([data-large],.large) :is(#tools,.tools){--tool:clamp(24px,10dvh,38px);gap:3px}
+ #app #explain svg{width:16px;height:16px}
+}
+@media(orientation:landscape) and (max-height:360px){
+ #app #voice-caption.small{font-size:11px;padding:3px 7px}
+}
+/* Reserve the subtitle line inside the model viewport, clear of the toolbar. */
+#app.speaking :is(#usable,#stage,#area){margin-bottom:36px}
+#app.speaking #area{margin-bottom:42px}
+#app.speaking #pins.named .pin.on:before{
+ display:block;position:absolute;top:50%;left:50%;height:1px;width:var(--length);border:0;
+ border-radius:0;box-shadow:none;opacity:1;background:#aa3e2abf;pointer-events:none;
+ transform-origin:0 50%;transform:rotate(var(--angle));transition:none
+}
+#app.speaking #pins.named .pin.on:after{
+ top:50%;transform:translate(calc(var(--vx) - 50%),calc(var(--vy) - 50%));
+ background:#be3721;border-color:#be3721;transition:none
+}
+@media(max-height:500px){
+ #app.speaking :is(#usable,#stage,#area){margin-bottom:30px}
+}
+@media(max-width:475px){
+ #app.speaking :is(#usable,#stage,#area){margin-bottom:42px}
+}
+@media(max-height:360px),(max-width:350px){
+ #app.speaking #pins.named .pin.on:after{font-size:10px;padding:3px 5px}
+}

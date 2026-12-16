@@ -1,0 +1,61 @@
+pedals|脚踏让双脚把力传给曲柄。踏面能绕自己的轴旋转，让脚掌保持舒适的角度。|The pedals transfer force from your feet to the cranks. Each platform turns on its own axle to follow your foot.
+crank|曲柄像一根杠杆。脚踩下去，前面的牙盘跟着旋转，拉动链条。|The crank acts as a lever. A push from your foot turns the front chainring and pulls the chain.
+chain|跟着金色链节看。链条上方被牙盘拉紧，把力传给后飞轮。|Follow the gold link. The chainring pulls the upper run of the chain tight, turning the rear sprocket.
+cassette|后飞轮把链条的拉力传给后轮。换到更大的后齿片，爬坡就更省力。|The cassette transfers the pull of the chain to the rear wheel. A larger rear sprocket makes climbing easier.
+rearWheel|后轮受到驱动力，轮胎向后推地面，地面给车轮向前的摩擦力。|The driven rear tire pushes backward on the road. Friction from the road pushes the bicycle forward.
+derailleur|后拨链器的上导轮引导链条换挡，下导轮收紧下方的链条。|The upper pulley guides the chain across the rear gears. The lower pulley takes up the slack.
+bars|双手转动车把，把立就带着前叉转动。握紧刹把，还能控制刹车。|Turn the handlebars and the stem turns the fork. Squeeze the levers to operate the brakes.
+fork|前叉穿过车架的头管。它左右转动时，前轮跟着改变方向。|The fork pivots inside the head tube. As the fork turns, the front wheel changes direction.
+frontWheel|前轮沿着前叉指向的方向滚动。轮胎和路面之间的摩擦力使车辆转弯。|The front wheel rolls in the direction set by the fork. Grip between the tire and the road helps the bicycle turn.
+frontBrake|前刹车的卡钳夹紧碟片，让前轮减速。制动时，前轮承受的载荷会增加。|The front caliper squeezes the disc, slowing the front wheel. More weight shifts onto this wheel during braking.
+rearBrake|后刹车片从两侧夹住碟片，用摩擦力减慢后轮的转动。|The rear brake pads squeeze both sides of the disc. Friction slows the rear wheel.
+saddle|车座后部托住坐骨，通过下方的座弓，把骑手的重量传给座杆。|The back of the saddle supports your sitting bones. The rails underneath pass your weight to the seat post.
+post|座杆把车座和车架连接起来。它伸出的长度决定车座的高度。|The seat post connects the saddle to the frame. How far it extends sets the saddle height.
+frame|车架用三角形结构连接前后轮。它支撑骑手，也承受踩踏和转向时的力。|The frame uses triangles to join the two wheels. It supports the rider and resists forces from pedaling and steering.
+push|先看脚踏。每踩一下，曲柄就带动前面的牙盘旋转。|Start at the pedals. Each push turns the crank and the chainring at the front.
+pull|牙盘上的齿拉着链条，链条再带动后飞轮。|The teeth pull the chain, and the chain turns the rear sprocket.
+roll|后飞轮带动后轮。在这个挡位，脚踏转一圈，后轮转两圈多。|The sprocket drives the rear wheel. In this gear, one turn of the pedals gives just over two turns of the wheel.
+lever|握紧刹车手柄，液压系统把压力传到前后卡钳。|Squeeze the brake levers. Hydraulic pressure travels to the calipers at the wheels.
+grip|刹车片夹紧旋转的碟片。摩擦把一部分动能转化为热量。|The pads grip the spinning discs. Friction turns some of the bicycle's motion into heat.
+slow|车轮慢下来。松开刹把，刹车片离开碟片，车轮又能自由滚动。|The wheels slow down. Release the levers and the pads move apart, letting the wheels roll freely.
+turn|转动车把，把立把这个动作传给前叉的舵管。|Turn the handlebars. The stem transfers that movement to the steering tube of the fork.
+frame.body|下管连接头管和五通，承受前轮和踩踏传来的力。|The down tube carries forces between the head tube and the bottom bracket.
+frame.top|上管把头管和座管连在一起，形成稳固的三角形。|The top tube connects the head tube to the seat tube, forming a stiff triangle.
+frame.head|头管内的轴承让前叉绕着固定的轴线转动。|Bearings in the head tube let the fork turn about a fixed axis.
+frame.seat|座管夹住座杆，把骑手的重量传给车架。|The seat tube holds the seat post and transfers the rider's weight to the frame.
+frame.bearing|五通里的中轴轴承，支撑着旋转的曲柄轴。|Bearings in the bottom bracket support the rotating crank spindle.
+frame.rear|后上叉和后下叉一起支撑后轮，固定后轴的位置。|The seat stays and chain stays hold the rear axle in place.
+fork.body|舵管穿过头管，接收把立传来的转向力矩。|The steering tube passes through the frame and receives torque from the stem.
+fork.blades|叉肩连接两侧的叉腿，把车轮受到的力传给舵管。|The crown joins the two fork blades, carrying forces up from the axle.
+fork.axle|两侧叉端固定前轮轴，让车轮保持对正。|The two dropouts hold the front axle in alignment.
+bars.body|把立夹紧车把和舵管，让它们一起转动。|The stem clamps the bars to the steering tube so they turn together.
+bars.grips|弯把提供不同的握持位置，手变套为手掌提供支撑。|The curved bars offer several hand positions. The hoods support your palms.
+bars.lever|手柄绕上方的小轴转动，把握力传给液压系统。|Each lever pivots at the top and turns your grip into hydraulic pressure.
+saddle.body|鞍面后部支撑坐骨，中间的凹槽减轻局部压力。|The wide rear supports your sitting bones. The central channel relieves pressure.
+saddle.rails|座弓连接底壳和座杆，还能用来调整车座的前后位置。|The rails attach the shell to the post and allow the saddle to slide forward or back.
+post.body|杆身插入座管，外侧刻度帮助记住车座高度。|The post slides into the seat tube. The markings help you repeat a height setting.
+post.clamp|夹头锁住两根座弓，保持车座的位置和角度。|The clamp grips both saddle rails to hold the position and tilt.
+wheel.hub|花鼓位于轮心，轴承让车轮绕着固定的车轴旋转。|Bearings in the central hub let the wheel spin around a fixed axle.
+wheel.spokes|拉紧的辐条连接花鼓和轮圈，把力传到轮圈上。|Spokes held in tension transmit forces between the hub and the rim.
+wheel.body|轮圈固定轮胎，把路面传来的力分散到各根辐条。|The rim holds the tire and spreads loads across the spokes.
+wheel.tire|轮胎接触地面，提供抓地力。里面的空气能缓冲颠簸。|The tire grips the road, and the air inside cushions bumps.
+brake.caliper|卡钳固定在车架或前叉上。里面的活塞推动两侧刹车片。|The caliper stays fixed. Pistons inside push the pads inward.
+brake.pad|刹车片从两侧靠近碟片，通过摩擦减慢转动。|The pads squeeze the disc from both sides, slowing it through friction.
+brake.body|碟片和花鼓一起旋转。刹车片夹住外圈时，车轮减速。|The disc turns with the hub. Gripping its outer track slows the wheel.
+crank.arms|曲柄臂提供力臂，把踩踏的力转化为扭矩。|The crank arm gives your foot leverage, creating torque around the spindle.
+crank.body|曲柄轴穿过中轴轴承，连接两侧的曲柄臂。|The spindle runs through the bearings and links the two crank arms.
+crank.spider|盘爪把曲柄的扭矩传到牙盘的各个固定点。|The spider distributes torque from the crank to the chainring bolts.
+crank.ring|牙盘有四十六个齿。转一圈，就拉动四十六节链条。|This chainring has forty six teeth. One turn pulls forty six links of chain.
+pedals.platform|踏面绕踏板轴转动，让脚掌可以保持水平。|The platform pivots around its spindle so your foot can stay level.
+pedals.body|踏板轴旋入曲柄臂，承受每一次踩踏的力。|The pedal spindle threads into the crank and carries the force from your foot.
+chain.body|内链板连接相邻的滚子，传递链条的拉力。|The inner plates connect neighboring rollers and carry the tension in the chain.
+chain.roller|滚子依次进入齿槽，帮助链条绕过齿轮。|Each roller settles between teeth as the chain wraps around a sprocket.
+chain.outer|外链板和销轴把内链节连起来，让链条可以弯曲。|Outer plates and pins join the inner links, allowing the chain to bend.
+cassette.large|后齿片越大，爬坡越省力，但每次踩踏前进的距离更短。|A larger rear sprocket makes climbing easier but covers less ground per pedal turn.
+cassette.body|链条带动这片十九齿的齿轮。每通过十九节链条，它就转一圈。|This sprocket turns once for every nineteen links that pass over it.
+cassette.small|换到较小的后齿片，保持相同踏频，车速就会提高。|A smaller rear sprocket gives you more speed at the same pedaling rate.
+cassette.lock|锁环压紧整组齿片，防止齿片沿轴向松动。|The lock ring holds the sprockets tightly together along the axle.
+derailleur.body|连杆控制导轮的横向位置，弹簧帮助保持链条张力。|The linkage moves the pulleys sideways. The spring keeps the chain under tension.
+derailleur.cage|导板把两个导轮连在一起，让它们保持固定的间距。|The cage holds the two pulleys a fixed distance apart.
+derailleur.upper|上导轮靠近飞轮，引导链条进入选中的齿片。|The upper pulley guides the chain onto the chosen rear sprocket.
+derailleur.lower|下导轮跟随导板摆动，收紧回程的链条。|The lower pulley swings with the cage to take up slack in the returning chain.

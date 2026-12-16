@@ -22,6 +22,16 @@
 - 「工况」调整示例转速，播放倍率单独控制观察速度。1× 时曲轴放慢 112.5 倍，增压器放慢 1,000 倍，涡轮与压气机始终同速。教学模型简化了喷油、气门重叠和增压调节，管路及中冷器布局为观察内部结构作了调整。
 - 「外观」与「剖面」可随时切换。拖动拆解滑块时隐藏流向光点，重新组装后恢复。手机端可以点「查看说明」阅读部件说明和当前演示原理。
 
+## 听讲解
+
+点击模型工具栏的扬声器「讲解」。英文界面显示 Explain。手机上用同一个扬声器图标。
+
+- 直接点「讲解」可以跟着镜头看整个系统。先选「废气驱动」，再点「讲解」，就能顺着排气门、涡轮和共轴压气机观察动力如何传递。
+- 单选可听当前部件的作用。多选时按机构或血液流经的顺序讲述，保留所选组合。各部件按实际功能讲解，任意两件之间未必直接相连。
+- 讲解中可以拖动模型改变观察角度，或使用原来的播放键暂停和继续。点击方形停止按钮或按 Esc 退出。切换选择、语言或页面会结束讲解。
+- 中英文都使用预先合成的成熟男声。打开页面不会自动播放。在线版本首次点讲解时只下载当前主题和语言的音轨。单文件离线版内含全部音轨。音频不可用时会保留字幕和动态演示。
+- 讲解按段落配合运动。为方便观察，心动周期、曲轴角度和其他动作按教学节奏展示。字幕按语句估算出现时刻。
+
 ## 在手机上观察
 
 横屏适合看踩踏传动、心脏剖面、两级减速和四冲程，竖屏适合读说明和跟踪双循环。页面会根据可用空间重排，转屏后保留选择、拆解位置及播放状态。点方向提示可关闭它。选中零件后点「大图」可以收起周围面板，继续旋转、缩放和播放，再点「退出大图」返回。小屏可用「展开面板」阅读说明和操作其余控件。
@@ -57,11 +67,11 @@
 
 ## 部署
 
-此目录是纯静态站点，无需构建。将 `index.html`、`topics.js`、四个 HTML 互动页面和四个 WebP 封面放在相同目录中。GitHub Pages 可以从主分支根目录发布。站点使用相对路径，可以放到仓库对应的子目录下。
+此目录是纯静态站点，无需构建。将 `index.html`、`topics.js`、四个 HTML 互动页面、四个 WebP 封面和八个 `voice-*.mp3` 音轨放在相同目录中。GitHub Pages 可以从主分支根目录发布。站点使用相对路径，可以放到仓库对应的子目录下。
 
 ## 从源码重建和交接
 
-GitHub 仓库的 `_source` 目录保存可编辑源码和测试。根目录的十个前端文件可以直接发布。构建使用 Node.js 24、npm 和 Bash。在仓库根目录执行以下命令。
+GitHub 仓库的 `_source` 目录保存可编辑源码和测试。根目录的 18 个前端文件可以直接发布。构建使用 Node.js 24、npm 和 Bash。在仓库根目录执行以下命令。
 
 ```sh
 cd _source
@@ -73,17 +83,35 @@ node sites/partwise-ideas-neo-icc/test/community.js
 (cd heart && npm test)
 ```
 
-生成的 `partwise-3d/` 是网页版本，`Partwise-3D.html` 是单文件离线版。更新 GitHub Pages 前先验证生成的页面，再将 `partwise-3d/` 的十个文件同步回仓库根目录。编辑新主题时请改 `_source/portal-dev/topics.js` 和构建脚本中的资源清单，使下次构建保留改动。
+生成的 `partwise-3d/` 是网页版本，`Partwise-3D.html` 是单文件离线版。更新 GitHub Pages 前先验证生成的页面，再将 `partwise-3d/` 的 18 个文件同步回仓库根目录。编辑新主题时请改 `_source/portal-dev/topics.js` 和构建脚本中的资源清单，使下次构建保留改动。
 
 | 位置（相对于 `_source`） | 用途 |
 | --- | --- |
 | `src/`、`heart/src/`、`heart/anatomy/` | 自行车、心脏、三维模型与运动计算 |
+| `voice/` | 双语讲稿、音轨时间表、讲解顺序、字幕和播放控制 |
 | `engines/` | 电驱和增压发动机的结构、运动计算、中英文说明、交互与测试 |
 | `portal-dev/index.tpl`、`nav.tpl`、`mobile.tpl` | 首页、返回导航、方向提示与大小图切换 |
 | `portal-dev/community.tpl`、`metrics.tpl` | 访问统计、署名、匿名提议和投票 |
 | `sites/partwise-ideas-neo-icc/` | 服务端代码、数据库迁移、测试与示例配置 |
 
-在有 Chromium 的 Linux 环境中，进入 `_source/portal-dev/` 后可运行 `node phone-test.mjs`、`node community-check.mjs`、`node power-check.mjs` 和 `node power-layout.mjs`。通过 `CPU_RENDER=1 node power-check.mjs` 可验证软件渲染与离线版。默认使用本地页面和内存数据库，不向公开排行榜写入测试内容。
+### 更新讲解
+
+日常构建直接复用仓库根目录的 MP3 文件和 `voice/media/` 的采样位置表。讲稿按“标识符 | 中文 | 英文”存储于四个主题的 TXT 文件。修改讲稿后应重新合成对应音轨和位置表，再执行构建。使用 `node voice/check.mjs` 可以用 FFmpeg 逐段验证音频时长、信号电平及部件覆盖。四个主题共有 130 段讲稿，每段配有两种语言。
+
+合成使用 [Kokoro v1.0 多语言模型](https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/kokoro-multi-lang-v1_0.tar.bz2)，普通话使用 zm_yunjian，英语使用 am_onyx。模型无需随网站部署。只有重新合成才需要 Python、`sherpa-onnx==1.13.8`、`numpy==2.2.6` 和支持 libmp3lame 的 FFmpeg。在 `_source` 内解压模型，确认存在 `kokoro-multi-lang-v1_0/model.onnx`，再执行下列命令。请勿提交模型或生成的 wav 缓存目录。
+
+```sh
+python3 voice/record.py zh bicycle heart motor turbo
+python3 voice/record.py en bicycle heart motor turbo
+node voice/check.mjs
+bash portal-dev/rebuild.sh
+```
+
+更新时一同提交讲稿、位置表、生成的主题 HTML 和根目录的对应 MP3。音轨文件名后的版本号来自音频内容。浏览器不调用在线语音服务，也不会请求麦克风权限。
+
+### 交互测试
+
+在有 Chromium 的 Linux 环境中，进入 `_source/portal-dev/` 后可运行 `node phone-test.mjs`、`node community-check.mjs`、`node power-check.mjs`、`node power-layout.mjs`、`node voice-check.mjs` 和 `node voice-layout.mjs`。通过 `CPU_RENDER=1 node power-check.mjs` 可验证软件渲染与离线版。默认使用本地页面和内存数据库，不向公开排行榜写入测试内容。
 
 **迁移到其他网址时**，三维页面可直接复用。共享投票及统计需要单独运行 Worker 和数据库。GitHub Pages 只托管静态文件。请同步配置 `metrics.tpl` 的网页来源、路径和接口地址，以及 `worker/index.js` 的准确来源和首页地址。不要使用通配符。服务端在托管平台绑定 `DB`、设置机密 `IP_PEPPER`，新库应用 `drizzle/` 中的 SQL 迁移。沿用历史记录需保留原数据库和原密钥。仓库不包含线上记录、密钥和账号凭据。
 
@@ -94,6 +122,7 @@ node sites/partwise-ideas-neo-icc/test/community.js
 - 在未登录 GitHub 的浏览器中访问首页。确认第一行是自行车和心脏，第二行是电驱和涡轮增压发动机，点击卡片或按钮只打开相应主题。
 - 逐一直接打开四个互动页地址并刷新，检查返回首页、切换主题、语言、模型显示和控制器。
 - 测试手机竖屏和横屏。依次触发各个联动演示、调速和暂停，验证多选、透视、独立查看、清空和复原。
+- 开启讲解，检查暂停、继续、停止、语言切换和字幕。检查全部音轨能以音频类型正常加载，断网后验证单文件离线版。
 - 若服务对象位于中国大陆，请从目标网络实测。GitHub Pages 的连通性会受地区、运营商和时段影响。
 
 ## 适用范围

@@ -1,0 +1,25 @@
+5|上、下腔静脉把来自全身的低氧血，送回右心房。|The two great veins return oxygen-poor blood from the body to the right atrium.
+0|右心房接收全身回流的血液。三尖瓣打开时，血液流进右心室。|The right atrium receives blood from the body. Blood passes through the tricuspid valve into the right ventricle.
+9|三尖瓣位于右心房和右心室之间。心室收缩时，它关闭，防止血液倒流。|The tricuspid valve lets blood enter the right ventricle. It closes as the ventricle contracts, preventing backflow.
+1|右心室收缩，把低氧血送进肺动脉。血液要去肺里吸收氧气。|The right ventricle contracts, pumping oxygen-poor blood into the pulmonary arteries on its way to the lungs.
+10|右心室压力升高，推开肺动脉瓣。心室舒张时，瓣膜关闭，阻止血液回流。|Pressure from the right ventricle opens the pulmonary valve. As the ventricle relaxes, the valve closes to prevent backflow.
+6|肺动脉从右心室出发，分成左右两支，把低氧血分别送往两肺。|The pulmonary artery divides in two, carrying oxygen-poor blood from the right ventricle to both lungs.
+14|在肺部，血液释放二氧化碳，吸收氧气。图中的颜色从蓝色逐渐变成红色。|In the lungs, blood releases carbon dioxide and picks up oxygen. The tracer changes from blue to red.
+7|肺静脉把富氧血从肺送回左心房。判断静脉的关键，是血流方向朝向心脏。|The pulmonary veins carry oxygen-rich blood back to the left atrium. They are veins because blood flows toward the heart.
+2|左心房接收来自肺部的富氧血，再通过二尖瓣送到左心室。|The left atrium receives oxygen-rich blood from the lungs. It passes through the mitral valve into the left ventricle.
+11|二尖瓣的两片瓣叶在心室充盈时打开。左心室收缩时，两片瓣叶合拢。|The two leaflets of the mitral valve open as the left ventricle fills. They meet when it contracts.
+3|左心室的肌肉壁更厚。它收缩产生足够的压力，把血液送往全身。|The left ventricle has a thicker muscular wall. Its powerful contraction sends blood around the body.
+12|当左心室的压力超过主动脉压力，主动脉瓣就打开。压差反转时，它随即关闭。|The aortic valve opens when pressure in the left ventricle exceeds pressure in the aorta. It closes when that difference reverses.
+8|主动脉接收左心室泵出的血液。弹性的管壁先扩张，再回弹，让血流更平稳。|The aorta receives blood from the left ventricle. Its elastic wall stretches and recoils, smoothing the flow between beats.
+15|全身组织从血液中获取氧气。含氧量降低的血液，沿静脉回到右心房。|Body tissues take up oxygen. Blood carrying less oxygen returns through the veins to the right atrium.
+4|室间隔是一道肌肉壁，把左右心室分开，让两侧维持不同的压力。|The septum is a muscular wall between the ventricles. It keeps the two sides separate so they can work at different pressures.
+13|心肌自己也需要氧气。冠状动脉从主动脉根部引出，沿着心脏表面为心肌供血。|Heart muscle needs oxygen too. Coronary arteries branch from the base of the aorta and deliver blood to the muscle.
+right|看心脏的右侧。低氧血从右心房流入右心室，再被送往肺部。|Follow the right side. Oxygen-poor blood flows from the right atrium into the right ventricle, then out to the lungs.
+left|血液带着氧气回到左心房，流进左心室。左心室收缩，把血液泵入主动脉。|Blood returns with oxygen to the left atrium and fills the left ventricle. A squeeze sends it into the aorta.
+fill|心室舒张，房室瓣打开。血液从上方的心房流入心室。|The ventricles relax. The valves below the atria open, letting blood fill the ventricles.
+topup|心房收缩，再把一小部分血液推入心室。|Now the atria squeeze, topping up the ventricles.
+close|心室开始收缩，房室瓣合拢。四组瓣膜短暂地同时关闭，压力迅速升高。|The ventricles begin to squeeze. All four valves are briefly closed, and pressure rises.
+eject|出口的瓣膜打开。两个心室同时射血，一边送往肺部，另一边送往全身。|The outlet valves open. Both ventricles pump together, one toward the lungs, the other toward the body.
+relax|出口的瓣膜关闭，心室舒张，压力下降。下一次充盈就要开始了。|The outlet valves close. The ventricles relax, and pressure drops before the next filling phase.
+loop|跟着带圈的光点走。蓝色代表含氧量较低，真实的低氧血是暗红色。|Follow the ringed tracer. Blue represents lower oxygen levels. Real oxygen-poor blood is dark red.
+pair|右边的泵把血送到肺，左边的泵把血送到全身。两边在同一次心跳中一起工作。|The right pump sends blood to the lungs. The left sends it to the body. Both work together on every heartbeat.

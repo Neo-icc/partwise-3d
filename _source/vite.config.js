@@ -1,3 +1,4 @@
+import {narrate} from './voice/pack.mjs'
 import { readFileSync } from 'node:fs'
 import { defineConfig } from 'vite'
 import { viteSingleFile } from 'vite-plugin-singlefile'
@@ -18,7 +19,7 @@ function includeLicenses() {
 }
 
 export default defineConfig({
-  plugins:[viteSingleFile(),includeLicenses()],
+  plugins:[viteSingleFile(),narrate('bicycle'),includeLicenses()],
   build:{target:'es2022'},
   server:{allowedHosts:['.chatgpt.site']},
   preview:{allowedHosts:['.chatgpt.site']}

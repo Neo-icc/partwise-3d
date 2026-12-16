@@ -168,7 +168,7 @@ export function createStudio(canvas,usable,pick,onHover,updatePins,onFrame){
   ray.params.Line.threshold=2
   let width,height,focus=null,progress=0,playing=false,elapsed=0
   let pose,assembled,exploded,lastTime=0,transition=null,animationFrame=null
-  let inMotion=false
+  let inMotion=false,guided=false
   let hoverPoint=null,hoverFrame=null,area
   const v=new T.Vector3()
 
@@ -323,7 +323,7 @@ export function createStudio(canvas,usable,pick,onHover,updatePins,onFrame){
     animationFrame=null
     const dt=lastTime?clamp((now-lastTime)/1000,0,.20):0
     lastTime=now
-    if(playing){
+    if(playing&&!guided){
       elapsed+=dt*speed
       metrics=animate(elapsed,focus,mode)
     }
@@ -353,7 +353,7 @@ export function createStudio(canvas,usable,pick,onHover,updatePins,onFrame){
     }
     v.set(...metrics.link).applyMatrix4(nodes.chain.root.matrixWorld).project(camera)
     onFrame(metrics,(v.x+1)*width/2,(1-v.y)*height/2)
-    if(playing||transition)requestDraw()
+    if(playing&&!guided||transition)requestDraw()
   }
   function requestDraw(){
     if(!animationFrame) animationFrame=requestAnimationFrame(draw)
@@ -435,7 +435,46 @@ export function createStudio(canvas,usable,pick,onHover,updatePins,onFrame){
     pose=home()
     requestDraw()
   }
-  return {inspect,highlight,explode,zoom,pan,reset,resetAll,turn,resize,motion,
+  function guide(){
+    const {yaw,elev,zoom}=transition?.target??pose
+    const before={elapsed,mode,progress,playing,panX,panY,yaw,elev,zoom}
+    guided=true
+    playing=true
+    explode(0)
+    return {
+      cue(step,manual){
+        const next=step.mode||'drive'
+        if(mode!==next)elapsed=0
+        mode=next
+        if(!manual){
+          panX=panY=0
+          const target=home()
+          if(step.view)[target.yaw,target.elev]=step.view
+          target.zoom=.95
+          tween(target,570)
+        }
+      },
+      frame(step,p,dt){
+        if(step.range)elapsed=mix(step.range[0],step.range[1],p)
+        else elapsed+=dt*speed
+        metrics=animate(elapsed,focus,mode)
+        requestDraw()
+      },
+      end(manual){
+        guided=false
+        ;({elapsed,mode,playing}=before)
+        metrics=animate(elapsed,focus,mode)
+        explode(before.progress)
+        if(!manual){
+          panX=before.panX;panY=before.panY
+          pose=Object.assign(home(),{yaw:before.yaw,elev:before.elev,zoom:before.zoom})
+        }
+        lastTime=performance.now()
+        requestDraw()
+      }
+    }
+  }
+  return {inspect,highlight,explode,zoom,pan,reset,resetAll,turn,resize,motion,guide,
     setSpeed(value){speed=value},
     get speed(){return speed},
     get mode(){return mode},

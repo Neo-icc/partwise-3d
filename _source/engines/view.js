@@ -3,7 +3,7 @@ import {createRenderer} from '../src/canvas-renderer.js'
 import {lightStudio} from './light.js'
 import {create} from '$machine'
 import {V} from './kit.js'
-import {shaftDelta} from './physics.js'
+import {shaftDelta,initial} from './physics.js'
 
 export function studio(id,ui,select,update){
  const turbo=id==='turbo',canvas=document.getElementById('view'),stage=canvas.parentElement
@@ -126,7 +126,7 @@ export function studio(id,ui,select,update){
    yaw=lerp(pose.old[0],pose.view[0],q);pitch=lerp(pose.old[1],pose.view[1],q);zoom=lerp(pose.old[2],pose.view[2],q)
    if(f>=1)pose=null
   }
-  if(ui.playing&&!document.hidden){
+  if(ui.playing&&!ui.guided&&!document.hidden){
    const seconds=dt*ui.speed
    t+=seconds*(turbo?(ui.load+30)/90:ui.load/60)
    spin+=shaftDelta(seconds,ui.load)
@@ -144,7 +144,7 @@ export function studio(id,ui,select,update){
   renderer.render(scene,camera)
   if(hover&&!drag)hoverAt(hover)
   update({t,progress,angle,spin,anchor,w,h,active})
-  if(ui.playing||transition||pose)request()
+  if((ui.playing&&!ui.guided)||transition||pose)request()
   else then=0
  }
  function view(y=defaults[0],p=defaults[1],mag=1,animate=true){
@@ -163,6 +163,39 @@ export function studio(id,ui,select,update){
  }
  function seek(time=0){
   t=time;spin=0;then=0;request()
+ }
+ function guide(){
+  const before={t,spin,yaw,pitch,zoom,panX,panY,progress:dest}
+  const old={...ui}
+  ui.guided=true
+  ui.playing=true
+  ui.energy=true
+  if(ui.visibility!=='solo')ui.visibility='ghost'
+  separate(0)
+  return {
+   scene(step,manual){
+    ui.mode=step.mode??old.mode
+    ui.section=!(step.ids.length===1&&['case','body','block','head'].includes(step.key))
+    if(!manual)view(...step.view)
+    refresh()
+   },
+   frame(step,p,dt){
+    const elapsed=dt*ui.speed
+    if(turbo&&step.range){
+     const [a,b]=step.range
+     t=((a+(b-a)*p)*Math.PI/180-initial)/(.8*Math.PI)
+    }else t+=elapsed*(turbo?(ui.load+30)/90:ui.load/60)
+    spin+=shaftDelta(elapsed,ui.load)
+    request()
+   },
+   end(manual){
+    Object.assign(ui,old,{guided:false})
+    t=before.t;spin=before.spin;then=0;pose=null
+    if(!manual)({yaw,pitch,zoom,panX,panY}=before)
+    separate(before.progress)
+    refresh()
+   }
+  }
  }
  function magnify(f){pose=null;zoom=Math.max(.5,Math.min(6,zoom*f));request()}
  function pick(pt){
@@ -237,5 +270,5 @@ export function studio(id,ui,select,update){
  }
  document.addEventListener('visibilitychange',()=>{then=0;request()})
  adjust();refresh()
- return {view,refresh,separate,magnify,seek,request,adjust,parts,defaults,software:renderer.software}
+ return {view,refresh,separate,magnify,seek,request,adjust,parts,defaults,guide,software:renderer.software}
 }

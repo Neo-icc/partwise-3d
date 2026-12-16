@@ -1,4 +1,5 @@
 import './style.css'
+import {installVoice} from '../voice/player.js'
 import {createElement,ArrowLeft,ArrowRight,List,RotateCcw,CircleHelp,Maximize,Minimize,RectangleHorizontal,X,ChevronDown,Box,MousePointerClick,Plus,Minus,Scan,Tags,Route,Play,Pause,Expand,Shrink,Check,Magnet,Settings,Activity,Wind,RefreshCw,BatteryCharging,Rotate3d,CircleGauge} from 'lucide'
 import {LESSONS} from './copy.js'
 import {studio} from './view.js'
@@ -26,13 +27,14 @@ const stageNotes=[
  ['活塞下行，进气门打开。','Piston descends. Intake valve open.'],
  ['活塞上行压缩混合气，两阀关闭。','Piston rises and compresses the charge. Both valves shut.']]
 const demoNames=turbo?['RefreshCw','Activity','Wind']:['Magnet','Settings','BatteryCharging']
-let engine
+let engine,voice,spoken
 function labelsUI(){
  const sel=Array.from(qs)
- const desired=sel.length?[active,...sel.filter(k=>k!==active)].filter(Boolean):lesson.views
+ const desired=spoken?[...spoken,...sel.filter(k=>!spoken.includes(k)&&ui.chosen.has(k))]:sel.length?[active,...sel.filter(k=>k!==active)].filter(Boolean):lesson.views
  const nodes=desired.map(id=>{
   const b=btn(name(id),()=>toggle(id));b.dataset.part=id
-  if(qs.has(id))b.className='on'
+  if(spoken?.includes(id))b.className='voiced'
+  else if(!spoken&&qs.has(id))b.className='on'
   return b
  })
  $('labels').replaceChildren(...nodes)
@@ -194,6 +196,7 @@ function clear(){
  qs.clear();focusBack=null;active='';ui.mode=-1;ui.visibility='ghost';sync()
 }
 function toggle(id){
+ voice?.stop()
  if(focusBack){focusBack=null;ui.visibility='ghost'}
  if(qs.has(id))qs.delete(id)
  else{qs.add(id);active=id}
@@ -315,6 +318,26 @@ window.addEventListener('keydown',e=>{
 localize()
 try{
  engine=studio(ID,ui,toggle,update)
+ voice=installVoice({
+  context:()=>({ids:[...qs],demo:ui.mode>=0?ui.mode:null}),
+  begin({ids,demo}){
+   const guide=engine.guide()
+   return {
+    cue(step,manual){
+     spoken=step.ids
+     ui.chosen=new Set(ids.length&&demo==null?ids:step.ids)
+     guide.scene(step,manual)
+     on($('section'),ui.section);on($('outside'),!ui.section);on($('flow'),true)
+     labelsUI();playback()
+    },
+    frame:guide.frame,
+    play,
+    finish(manual){
+     spoken=null;guide.end(manual);sync()
+    }
+   }
+  }
+ })
  $('loading').hidden=true
 }catch(e){
  console.error(e)
