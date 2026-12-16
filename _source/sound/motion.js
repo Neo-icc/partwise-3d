@@ -11,6 +11,7 @@ export function installMotionSound(topic){
  const app=document.getElementById('app'),btn=document.createElement('button')
  const tools=document.getElementById('tools')||document.querySelector('.tools')
  let enabled=true,ctx,mixer,previous=null,lastTouch=-Infinity,failed=false
+ const gain=({bicycle:1.4,heart:1.5,motor:2.2,turbo:1.5,camera:2.3})[topic]||1.5
  try{enabled=localStorage.getItem(preference)!=='off'}catch{}
  btn.id='sfx';btn.type='button';btn.disabled=!C
  btn.innerHTML='<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 10v4m4.5-8v12M12 3v18m4.5-14v10M21 9v6"/><path class="slash" d="M3 3l18 18"/></svg><span></span>'
@@ -66,7 +67,7 @@ export function installMotionSound(topic){
   if(!enabled||!mixer||ctx.state!=='running'||document.hidden)return
   const last=previous
   previous=data
-  mixer.frame(app.classList.contains('speaking'))
+  mixer.frame(app.classList.contains('speaking'),gain)
   return last
  }
  function bike(m,speed,teeth){
@@ -148,7 +149,7 @@ export function installMotionSound(topic){
   const now=performance.now()
   if(now-lastTouch<38)return
   lastTouch=now
-  mixer.frame(false)
+  mixer.frame(false,gain)
   if(kind==='q')mixer.hit('focus',.103,.92+Math.random()*.15)
   else mixer.hit('dial',.135)
  }

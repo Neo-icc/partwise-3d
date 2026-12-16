@@ -47,14 +47,14 @@ export function makeMixer(ctx){
   voices.add(node)
   node.onended=()=>{voices.delete(node);node.disconnect();target.disconnect()}
  }
- function frame(quiet){
+ function frame(quiet,scale=1){
   if(!bus){
    bus=ctx.createGain()
    bus.gain.value=0
    bus.connect(ctx.destination)
   }
   // Leave headroom for voice. Never change the narration gain or its clock.
-  const level=quiet?.19:.78
+  const level=(quiet?.19:.78)*(scale||1)
   if(level!==volume){
    volume=level
    bus.gain.setTargetAtTime(level,ctx.currentTime,.006)

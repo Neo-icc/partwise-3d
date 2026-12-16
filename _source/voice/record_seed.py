@@ -135,7 +135,7 @@ def normalize(raw: np.ndarray):
     # Target active RMS ~0.225 (about +5.6 dB vs before, ~2x amplitude), then soft-knee limit peaks near full scale
     gain = 0.225 / max(rms, 0.001)
     x = x * gain
-    limit, knee = 0.91, 0.68
+    limit, knee = 0.78, 0.62
     ab = np.abs(x)
     over = ab > knee
     if over.any():
@@ -204,7 +204,7 @@ def build_track(topic: str, lang_idx: int, lang_code: str, lines, api_key: str, 
     mp3_path = out_dir / (out_name + ".mp3")
     subprocess.run(
         ["ffmpeg", "-v", "error", "-y", "-f", "s16le", "-ar", str(RATE), "-ac", "1", "-i", "pipe:0",
-         "-codec:a", "libmp3lame", "-b:a", "80k", "-map_metadata", "-1", str(mp3_path)],
+         "-codec:a", "libmp3lame", "-b:a", "48k", "-map_metadata", "-1", str(mp3_path)],
         input=bytes(data), check=True,
     )
     (out_dir / (out_name + ".json")).write_text(json.dumps(records, indent=1) + "\n", encoding="utf-8")

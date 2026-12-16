@@ -257,6 +257,7 @@ const $=s=>document.getElementById(s), all=s=>Array.from(document.querySelectorA
 const manual=$('manual'), close=manual.querySelector('button')
 const topics=window.PARTWISE_TOPICS||[]
 const news=$('new-topic')
+const lazyImgs=[]
 for(const [i,topic] of topics.entries()){
  const card=$('card-template').content.firstElementChild.cloneNode(true)
  card.id=topic.id
@@ -265,11 +266,17 @@ for(const [i,topic] of topics.entries()){
  const at=q=>card.querySelector(q)
  at('.id b').textContent=String(i+1).padStart(2,'0')
  const image=at('img')
- image.src=topic.cover
- if(topic.coverSm){image.srcset=topic.coverSm+' 600w, '+topic.cover+' '+topic.coverW+'w';image.sizes='(max-width:760px) 46vw, 420px'}
- image.loading=i<1?'eager':'lazy'
  image.decoding='async'
- if('fetchPriority' in image)image.fetchPriority=i<1?'high':'low'
+ if(i===0){
+  image.src=topic.cover
+  if(topic.coverSm){image.srcset=topic.coverSm+' 600w, '+topic.cover+' '+topic.coverW+'w';image.sizes='(max-width:760px) 46vw, 420px'}
+  image.loading='eager'
+  if('fetchPriority' in image)image.fetchPriority='high'
+ }else{
+  image.loading='lazy'
+  if('fetchPriority' in image)image.fetchPriority='low'
+  lazyImgs.push([image,topic])
+ }
  for(const [selector,k] of [['.category span','category'],['h2','title'],['p','summary'],['.open span','enter']]){
    const [cn,english=cn]=topic[k]
    at(selector).textContent=cn;at(selector).dataset.en=english
@@ -282,6 +289,26 @@ for(const [i,topic] of topics.entries()){
    at('.category').append(news.querySelector('.fresh').cloneNode(true))
  }
  $('topics').append(card)
+}
+if(lazyImgs.length){
+ const reveal=function(pair){
+  const image=pair[0],topic=pair[1]
+  if(image.dataset.coverDone)return
+  image.dataset.coverDone='1'
+  if(topic.coverSm){image.srcset=topic.coverSm+' 600w, '+topic.cover+' '+topic.coverW+'w';image.sizes='(max-width:760px) 46vw, 420px'}
+  image.src=topic.cover
+ }
+ if('IntersectionObserver' in window){
+  const pairs=new Map(lazyImgs.map(function(p){return [p[0],p]}))
+  const io=new IntersectionObserver(function(entries){
+   for(const entry of entries){
+    if(!entry.isIntersecting)continue
+    const pair=pairs.get(entry.target)
+    if(pair){reveal(pair);pairs.delete(entry.target);io.unobserve(entry.target)}
+   }
+  },{rootMargin:'360px 0px'})
+  for(const pair of lazyImgs)io.observe(pair[0])
+ }else for(const pair of lazyImgs)reveal(pair)
 }
 if(!topics.length){
  const a=document.createElement('a')
