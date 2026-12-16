@@ -2,7 +2,7 @@
 (()=>{
 'use strict'
 if(location.origin!=='https://alevelplan.com'&&location.origin!=='https://neo-icc.github.io'&&location.origin!=='https://www.alevelplan.com')return
-const api=(location.hostname==='alevelplan.com'||location.hostname==='www.alevelplan.com')?'/api/':'https://api.alevelplan.com/'
+const api=location.hostname==='alevelplan.com'?'/api/':'https://api.alevelplan.com/'
 async function request(path,body,tries=1){
  let last
  for(let attempt=0;attempt<tries;attempt++){
