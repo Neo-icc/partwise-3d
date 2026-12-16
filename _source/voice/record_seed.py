@@ -1,0 +1,204 @@
+"""Generate Partwise narration with Volcengine Seed-TTS 3.0 (cloned voice).
+Usage:
+  python record_seed.py --out <dir> --config <keyfile> topic [topic...]
+
+Reads _source/voice/<topic>.txt lines: key|zh|en
+Outputs <dir>/<topic>-zh.mp3/.json and <dir>/<topic>-en.mp3/.json
+Timeline: 24kHz mono PCM, 100ms lead + 400ms tail silence per clip, same as record.py.
+"""
+from __future__ import annotations
+
+import argparse
+import os
+import base64
+import hashlib
+import json
+import subprocess
+import sys
+import time
+from concurrent.futures import ThreadPoolExecutor, as_completed
+from pathlib import Path
+
+import numpy as np
+
+VOICE_DIR = Path(__file__).resolve().parent
+
+RATE = 24000
+LEAD = 2400
+TAIL = 9600
+ENDPOINT = "https://voice.cn-beijing.volces.com/api/v3/text-to-speech/{voice}/streaming"
+
+INSTRUCTIONS = {
+    "zh": ["自然、清晰、亲切的科普讲解语气，像老师在展厅里现场讲解；语速适中，重点词稍作停顿，不要播音腔，不要夸张。"],
+    "en": ["Warm, clear, natural museum-educator narration; conversational but precise; moderate pace; slight pauses around key terms."],
+}
+
+
+def read_config(path: Path):
+    lines = [x.strip() for x in path.read_text(encoding="utf-8").splitlines() if x.strip()]
+    if len(lines) < 2:
+        raise SystemExit("config file must contain API key and voice id")
+    return lines[0], lines[1]
+
+
+def synth_one(api_key: str, voice: str, text: str, lang: str) -> bytes:
+    body = {
+        "text": text,
+        "model_id": "doubao-seed-tts-3.0",
+        "language_code": lang,
+        "output_format": {"format": "mp3", "sample_rate": 48000, "bit_rate": 160000},
+        "voice_settings": {
+            "speed": 1.0,
+            "volume": 1.0,
+            "pitch": 0,
+            "instructions": INSTRUCTIONS[lang],
+            "similarity_boost": True,
+            "fidelity_boost": True,
+        },
+        "enable_subtitle": False,
+    }
+    import urllib.request
+    import urllib.error
+    import urllib.parse
+
+    url = ENDPOINT.format(voice=urllib.parse.quote(voice, safe=""))
+    data = json.dumps(body, ensure_ascii=False).encode("utf-8")
+    last_err = None
+    for attempt in range(4):
+        try:
+            req = urllib.request.Request(
+                url, data=data,
+                headers={"X-Api-Key": api_key, "Content-Type": "application/json", "X-Request-Id": hashlib.md5(text.encode()).hexdigest()},
+                method="POST",
+            )
+            with urllib.request.urlopen(req, timeout=120) as resp:
+                raw = resp.read().decode("utf-8", "replace")
+            audio_parts = []
+            err = None
+            for line in raw.splitlines():
+                line = line.strip()
+                if not line:
+                    continue
+                try:
+                    ev = json.loads(line)
+                except Exception:
+                    continue
+                if ev.get("event") == "audio" and ev.get("audio"):
+                    audio_parts.append(ev["audio"])
+                elif ev.get("event") == "error":
+                    err = ev.get("error") or ev
+            if err:
+                raise RuntimeError("Seed-TTS error: " + json.dumps(err, ensure_ascii=False)[:400])
+            if not audio_parts:
+                raise RuntimeError("Seed-TTS returned no audio")
+            return base64.b64decode("".join(audio_parts))
+        except Exception as e:
+            last_err = e
+            if attempt < 3:
+                time.sleep(1.5 * (attempt + 1))
+    raise RuntimeError(f"TTS failed after retries: {last_err}")
+
+
+def decode_24k(mp3: bytes) -> np.ndarray:
+    proc = subprocess.run(
+        ["ffmpeg", "-v", "error", "-i", "pipe:0", "-f", "s16le", "-ar", str(RATE), "-ac", "1", "pipe:1"],
+        input=mp3, stdout=subprocess.PIPE, stderr=subprocess.PIPE, check=True,
+    )
+    x = np.frombuffer(proc.stdout, dtype="<i2").astype(np.float32) / 32768.0
+    return x
+
+
+def normalize(raw: np.ndarray) -> bytes:
+    x = raw.astype(np.float32)
+    assert np.isfinite(x).all()
+    n = len(x)
+    assert 0.25 < n / RATE < 40, f"unexpected clip length {n / RATE:.2f}s"
+    edges = np.nonzero(np.abs(x) > 0.004)[0]
+    if len(edges) == 0:
+        raise ValueError("silent clip")
+    x = x[max(0, edges[0] - 1500): min(len(x), edges[-1] + 4000)]
+    active = x[np.abs(x) > 0.008]
+    rms = float(np.sqrt((active ** 2).mean())) if len(active) else 0.0
+    peak = float(np.max(np.abs(x))) or 1e-6
+    gain = min(0.118 / max(rms, 0.001), 0.94 / peak)
+    x = x * gain
+    fade = np.linspace(0, 1, 240, dtype=np.float32)
+    if len(x) > 480:
+        x[:240] *= fade
+        x[-240:] *= fade[::-1]
+    return (np.clip(x, -1, 1) * 32767).astype("<i2").tobytes()
+
+
+def build_track(topic: str, lang_idx: int, lang_code: str, lines, api_key: str, voice: str, out_dir: Path, workers: int):
+    out_name = f"{topic}-{lang_code}"
+    cache = out_dir / ".cache"
+    cache.mkdir(parents=True, exist_ok=True)
+
+    tasks = []
+    for line in lines:
+        key, zh, en = line.split("|", 2)
+        text = zh if lang_idx == 0 else en
+        token = hashlib.sha256(f"seed-tts-3.0|{voice}|{lang_code}|{'|'.join(INSTRUCTIONS[lang_code])}|{text}".encode("utf-8")).hexdigest()[:16]
+        tasks.append((key, text, token))
+
+    def work(item):
+        key, text, token = item
+        cache_file = cache / f"{token}.mp3"
+        if cache_file.exists() and cache_file.stat().st_size > 500:
+            return key, text, cache_file.read_bytes()
+        audio = synth_one(api_key, voice, text, lang_code)
+        cache_file.write_bytes(audio)
+        return key, text, audio
+
+    results = {}
+    done = 0
+    with ThreadPoolExecutor(max_workers=workers) as ex:
+        futs = [ex.submit(work, t) for t in tasks]
+        for fut in as_completed(futs):
+            key, text, audio = fut.result()
+            pcm = normalize(decode_24k(audio))
+            results[key] = pcm
+            done += 1
+            print(f"{out_name} {done}/{len(tasks)} {key} {len(pcm) / 2 / RATE:.2f}s", flush=True)
+
+    data = bytearray()
+    records = {}
+    for line in lines:
+        key = line.split("|", 2)[0]
+        pcm = results[key]
+        data.extend(bytes(LEAD))
+        records[key] = [len(data) // 2, len(pcm) // 2]
+        data.extend(pcm)
+        data.extend(bytes(TAIL))
+
+    mp3_path = out_dir / (out_name + ".mp3")
+    subprocess.run(
+        ["ffmpeg", "-v", "error", "-y", "-f", "s16le", "-ar", str(RATE), "-ac", "1", "-i", "pipe:0",
+         "-codec:a", "libmp3lame", "-b:a", "80k", "-map_metadata", "-1", str(mp3_path)],
+        input=bytes(data), check=True,
+    )
+    (out_dir / (out_name + ".json")).write_text(json.dumps(records, indent=1) + "\n", encoding="utf-8")
+    print(f"built {mp3_path} ({mp3_path.stat().st_size // 1024}KB, {len(data) / 2 / RATE:.1f}s)")
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--out", required=True)
+    ap.add_argument("--config", default=os.environ.get("VOLC_TTS_CONFIG", str(Path(__file__).resolve().parents[2] / "volc-tts-key.txt")))
+    ap.add_argument("--workers", type=int, default=4)
+    ap.add_argument("topics", nargs="+")
+    args = ap.parse_args()
+    api_key, voice = read_config(Path(args.config))
+    out_dir = Path(args.out)
+    out_dir.mkdir(parents=True, exist_ok=True)
+    for topic in args.topics:
+        src = VOICE_DIR / (topic + ".txt")
+        if not src.exists():
+            raise SystemExit(f"missing topic file: {src}")
+        lines = [l for l in src.read_text(encoding="utf-8").splitlines() if l.strip()]
+        for idx, code in enumerate(["zh", "en"]):
+            build_track(topic, idx, code, lines, api_key, voice, out_dir, args.workers)
+
+
+if __name__ == "__main__":
+    main()
