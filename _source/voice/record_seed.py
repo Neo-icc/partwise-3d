@@ -32,6 +32,9 @@ INSTRUCTIONS = {
     "zh": ["自然、清晰、亲切的科普讲解语气，像老师在展厅里现场讲解；语速适中，重点词稍作停顿，不要播音腔，不要夸张。"],
     "en": ["Warm, clear, natural museum-educator narration; conversational but precise; moderate pace; slight pauses around key terms."],
 }
+SPEED = 1.0
+VOLUME = 1.0
+PITCH = 0
 
 
 def read_config(path: Path):
@@ -48,9 +51,9 @@ def synth_one(api_key: str, voice: str, text: str, lang: str) -> bytes:
         "language_code": lang,
         "output_format": {"format": "mp3", "sample_rate": 48000, "bit_rate": 160000},
         "voice_settings": {
-            "speed": 1.0,
-            "volume": 1.0,
-            "pitch": 0,
+            "speed": SPEED,
+            "volume": VOLUME,
+            "pitch": PITCH,
             "instructions": INSTRUCTIONS[lang],
             "similarity_boost": True,
             "fidelity_boost": True,
@@ -119,9 +122,14 @@ def normalize(raw: np.ndarray) -> bytes:
     x = x[max(0, edges[0] - 1500): min(len(x), edges[-1] + 4000)]
     active = x[np.abs(x) > 0.008]
     rms = float(np.sqrt((active ** 2).mean())) if len(active) else 0.0
-    peak = float(np.max(np.abs(x))) or 1e-6
-    gain = min(0.118 / max(rms, 0.001), 0.94 / peak)
+    # Target active RMS ~0.225 (about +5.6 dB vs before, ~2x amplitude), then soft-knee limit peaks near full scale
+    gain = 0.225 / max(rms, 0.001)
     x = x * gain
+    limit, knee = 0.91, 0.68
+    ab = np.abs(x)
+    over = ab > knee
+    if over.any():
+        x[over] = np.sign(x[over]) * (knee + (limit - knee) * np.tanh((ab[over] - knee) / (limit - knee)))
     fade = np.linspace(0, 1, 240, dtype=np.float32)
     if len(x) > 480:
         x[:240] *= fade
