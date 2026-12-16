@@ -10,7 +10,7 @@ const browser=await chromium.launch({executablePath:process.env.CHROME_PATH||'/u
 const out='checks/camera/'+(gl?'gl':'cpu');mkdirSync(out,{recursive:true})
 try{
  const p=await browser.newPage({locale:'zh-CN',reducedMotion:'reduce',viewport:{width:1440,height:900}})
- p.setDefaultTimeout(30000)
+ p.setDefaultTimeout(gl?120000:30000)
  const errors=[]
  p.on('pageerror',e=>errors.push(e.message))
  p.on('console',m=>{if(m.type()==='error'&&!m.text().includes('ERR_FAILED'))errors.push(m.text().slice(0,120))})
@@ -45,6 +45,38 @@ try{
  await p.mouse.move(r.x+r.width*.8,r.y+r.height*.47,{steps:5});await p.mouse.up()
  assert.equal(await value('badge'),'19')
  await click('fit')
+ // Look exactly across the optical axis. A detached barrel shows up as
+ // background between the front rim and the body, even at a single stop.
+ await p.mouse.move(r.x+r.width*.55,r.y+r.height*.52);await p.mouse.down()
+ await p.mouse.move(r.x+r.width*.55-129,r.y+r.height*.52-26)
+ await p.mouse.up();await p.mouse.move(2,2)
+ for(const q of [1430,1000,500,125,0,1430]){
+  const scan=await p.evaluate(q=>new Promise(resolve=>{
+   const slider=document.getElementById('focusDist')
+   slider.value=q;slider.dispatchEvent(new Event('input',{bubbles:true}))
+   requestAnimationFrame(()=>{
+    const v=document.getElementById('view'),w=v.width,h=v.height
+    const probe=document.createElement('canvas');probe.width=w;probe.height=h
+    const c=probe.getContext('2d')
+    c.drawImage(v,0,0)
+    const lines=[.46,.53,.60].map(y=>{
+     const row=c.getImageData(0,Math.round(y*h),w,1).data
+     const start=row.findIndex((a,i)=>i%4===3&&a>224)>>2
+     let blanks=0
+     for(let i=start;i<w/2;i++)if(row[4*i+3]<32)blanks++
+     return {start,blanks}
+    })
+    resolve(lines)
+   })
+  }),q)
+  for(const {start,blanks} of scan){
+   assert.ok(start>0,'Missing rendered silhouette at '+q)
+   assert.equal(blanks,0,'Light leak across the lens at '+q)
+  }
+  if(q===0||q===1430)await shot('barrel-'+q)
+ }
+ console.log('PASS close focus to infinity and back, continuous lens silhouette')
+ await click('restore')
  await p.mouse.click(r.x+r.width*.47,r.y+r.height*.50)
  await p.locator('#current:not([hidden])').waitFor()
  console.log('PASS direct hit',await value('name'),'drag, assembly and explosion')

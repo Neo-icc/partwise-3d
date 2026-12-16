@@ -89,6 +89,42 @@ function body(p){
  cyl(p,chrome,-46,-39.12,0,4.7,.56,'y')
  cyl(p,rubber,-46,-39.47,0,3,.23,'y')
 }
+// Local z=0 is the flange. The reference scale is fixed, the knurled ring
+// rotates in place, and only the optical cell and diaphragm translate.
+const focusTurn=.2215
+export function lensBarrel(group,irisGroup,focusGroup){
+ const seat=grp(focusGroup,X,Y,flange),foc=grp(seat)
+ const lens=grp(group,X,Y,flange),ir=grp(irisGroup,X,Y,flange)
+ ring(seat,ink,0,0,1.25,25,17.2,2.5)
+ ring(seat,chrome,0,0,2.78,24.4,17.4,.57)
+ ring(seat,ink,0,0,5.1,24.65,17.15,4.1)
+ ring(seat,edge,0,0,7.2,24.6,18.1,.32)
+ // Stationary guide inside the rotating ring. The moving sleeve runs
+ // inside its 21.90 mm radius bore, still engaged at 0.7 m (+3.85 mm).
+ const guide=ring(seat,dark,0,0,12.74,22.55,21.90,11.6)
+ ring(foc,dark,0,0,13,26,22.75,11.05)
+ ribs(foc,edge,26.12,15,6.65,165,.44,.64)
+ ring(foc,edge,0,0,18.37,26.4,22.75,.5)
+ ring(foc,edge,0,0,11.54,26.42,22.75,.34)
+ const rear=ring(lens,ink,0,0,6.72,16.91,14.48,12.4)
+ const sleeve=ring(lens,ink,0,0,15.74,21.7,14.48,6.32)
+ ring(lens,ink,0,0,21.35,22.8,14.6,5.3)
+ ring(lens,chrome,0,0,23.96,22.7,18,.35)
+ // The aperture control turns around a continuous optical barrel.
+ ring(lens,dark,0,0,27.92,15.96,14.6,8.4)
+ ring(ir,dark,0,0,28,23.5,16.2,7.6)
+ ribs(ir,edge,23.52,29.85,3.68,126,.6,.63)
+ ring(lens,ink,0,0,33.1,22.38,14.6,2.68)
+ ring(lens,edge,0,0,34.47,22.85,18,.5)
+ ring(lens,ink,0,0,38.8,23.15,19.6,8.6)
+ ring(lens,edge,0,0,43.15,23.1,19.5,.7)
+ for(let k=0;k<6;k++)ring(lens,dark,0,0,41.3-1.06*k,19.65-k*.48,18.9-k*.51,1.08)
+ function focus(q){
+  lens.position.z=ir.position.z=flange+extension(q)
+  foc.rotation.z=q*TAU*focusTurn
+ }
+ return {seat,foc,lens,ir,guide,rear,sleeve,focus}
+}
 function optics(group,irisGroup,focusGroup,mount){
  const base=grp(mount,X,Y,0)
  ring(base,dark,0,0,17.85,26.25,18.55,3.25)
@@ -96,11 +132,7 @@ function optics(group,irisGroup,focusGroup,mount){
  for(let i=0;i<6;i++)screw(base,23.3*Math.cos(i*pi/3),23.3*Math.sin(i*pi/3),20.52,.98)
  bevel(mount,ink,-20.75,-6.4,17.5,5.14,3.5);bevel(mount,chrome,-20.75,-6.4,19.85,3.92,1.45)
  cyl(mount,red,-20.75,-6.4,20.84,1.76,.52)
- const lens=grp(group,X,Y,flange),foc=grp(focusGroup,X,Y,flange),ir=grp(irisGroup,X,Y,flange)
- ring(lens,ink,0,0,1.25,25,17.2,2.5)
- ring(lens,chrome,0,0,2.78,24.4,17.4,.57)
- ring(lens,ink,0,0,5.1,24.65,17.15,4.1)
- ring(lens,edge,0,0,7.2,24.6,18.1,.32)
+ const {seat,lens,foc,ir,focus}=lensBarrel(group,irisGroup,focusGroup)
  const engraved=texture(1536,56,(g,w,h)=>{
   g.fillStyle='#222228';g.fillRect(0,0,w,h)
   g.translate(w/2,0)
@@ -109,13 +141,8 @@ function optics(group,irisGroup,focusGroup,mount){
    g.fillRect(j*43,34,2,19)
   }
  })
- stripe(lens,engraved,24.74,5.2,3.49)
- ring(foc,dark,0,0,13,26,17,11.05)
- ribs(foc,edge,26.12,15,6.65,165,.44,.64)
- ring(foc,edge,0,0,18.37,26.4,18.1,.5)
- ring(foc,edge,0,0,11.54,26.42,18,.34)
+ stripe(seat,engraved,24.74,5.2,3.49)
  // Inverse metres drive both the focus helicoid and its engraved scale.
- const focusTurn=.2215
  const dist=texture(2048,59,(g,w,h)=>{
   g.fillStyle='#171719';g.fillRect(0,0,w,h)
   for(const m of [Infinity,7,3.5,2,1.6,1.25,1.05,.9,.8,.7])
@@ -124,20 +151,11 @@ function optics(group,irisGroup,focusGroup,mount){
    text(g,ft===Infinity?'∞':ft,w/2-w*focusTurn/(ft*.3048),44,23,'#ffae37')
  })
  stripe(foc,dist,26.04,9.5,3.75)
- ring(lens,ink,0,0,21.3,22.8,17.5,5.4)
- ring(lens,chrome,0,0,23.96,22.7,18,.35)
- ring(ir,dark,0,0,28,23.5,16.2,7.6)
- ribs(ir,edge,23.52,29.85,3.68,126,.6,.63)
  const aperture=texture(1900,55,(g,w,h)=>{
   g.fillStyle='#17191b';g.fillRect(0,0,w,h)
   for(const [i,n] of [2,2.8,4,5.6,8,11,16].entries())text(g,n,w/2-i*87,30,31)
  })
  stripe(ir,aperture,23.54,26.1,3.48)
- ring(lens,ink,0,0,33.1,22.38,17.6,2.68)
- ring(lens,edge,0,0,34.47,22.85,18,.5)
- ring(lens,ink,0,0,38.8,23.15,19.6,8.6)
- ring(lens,edge,0,0,43.15,23.1,19.5,.7)
- for(let k=0;k<6;k++)ring(lens,dark,0,0,41.3-1.06*k,19.65-k*.48,18.9-k*.51,1.08)
  const engrave=texture(768,768,(g,w,h)=>{
   g.translate(w/2,h/2);g.rotate(-1.29)
   for(const c of 'SUMMICRON-M   1:2/50   E39    LEICA   ·   MADE IN GERMANY   ·    '){
@@ -171,9 +189,7 @@ function optics(group,irisGroup,focusGroup,mount){
  })
  disc(lens,new T.MeshBasicMaterial({map:coat,transparent:true,depthWrite:false}),0,0,37.84,13.88)
  return ({q,N})=>{
-  const ext=extension(q)
-  lens.position.z=ir.position.z=flange+ext
-  foc.rotation.z=q*TAU*focusTurn
+  focus(q)
   ir.rotation.z=Math.round(Math.log2(N/2)*2)*TAU*87/1900
   const r=pupil(N)/2
   for(let j=0;j<10;j++){

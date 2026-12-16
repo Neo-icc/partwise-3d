@@ -174,3 +174,42 @@ for(const t of [0,.4,1,1.5,2.5,3,3.75,4.99,5]){
 animate(0)
 compare(snapshot(),initial)
 console.log('Multi-selection, ghost masking, counters, marker, steering and braking passed')
+
+// The two instanced plate sets must form a single continuous loop. Check
+// the physical pins, including the wrap from link 108 back to link 1.
+const plates=['body','outer'].map(name=>nodes.chain.root.children.find(o=>o.isInstancedMesh&&o.userData.detail===name))
+const plateMatrix=new T.Matrix4(),nextPin=new T.Vector3(),startPin=new T.Vector3(),join=new T.Vector3()
+for(let i=0;i<=96;i++){
+  animate(i/96*chainPath.count/(teeth.ring*.34))
+  for(let j=0;j<chainPath.count;j++){
+    plates[j%2].getMatrixAt(j>>1,plateMatrix)
+    join.set(0,0,0).applyMatrix4(plateMatrix)
+    close(join.z,chainLine)
+    if(j===0)startPin.copy(join)
+    else close(join.distanceTo(nextPin),0,.0001)
+    nextPin.set(pitch,0,0).applyMatrix4(plateMatrix)
+  }
+  close(nextPin.distanceTo(startPin),0,.0001)
+}
+// A steer check at zero yaw alone cannot reveal a wheel striking the frame.
+// Work in the steered wheel frame, undoing the actual hinge transformation.
+const frontInv=new T.Matrix4()
+let minSteerGap=Infinity
+for(let i=-30;i<=30;i++){
+  animate(i*Math.PI/(60*1.6),null,'steer')
+  bike.updateMatrixWorld(true)
+  frontInv.copy(nodes.frontWheel.root.matrixWorld).invert()
+  nodes.frame.root.traverse(o=>{
+    if(!o.isMesh)return
+    const pos=o.geometry.attributes.position
+    for(let j=0;j<pos.count;j++){
+      point.fromBufferAttribute(pos,j).applyMatrix4(o.matrixWorld).applyMatrix4(frontInv)
+      const r=Math.hypot(point.x-front[0],point.y-front[1])
+      minSteerGap=Math.min(minSteerGap,Math.hypot(r-radius+14.5,point.z)-14.5)
+    }
+  })
+}
+assert.ok(minSteerGap>0,'Front tyre intersects the frame')
+animate(0)
+compare(snapshot(),initial)
+console.log('PASS chain closure and steering extremes, minimum sampled frame clearance',minSteerGap.toFixed(2),'mm')

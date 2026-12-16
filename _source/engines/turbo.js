@@ -1,6 +1,6 @@
 import * as T from 'three'
 import {C,box,cyl,wheel,bolts,ring,lathe,pipe,torus,group,paint,obj,cut,kit,tau,curve,between} from './kit.js'
-import {state,offsets,crank,R} from './physics.js'
+import {state,offsets,crank,R,L,valveLift} from './physics.js'
 const {PI,cos,sin}=Math
 const steel=C.steel
 const cold=0x1786be,hot=0xc36739
@@ -72,12 +72,19 @@ function scroll(parent,metal,isHot){
   cyl(cover,C.silver,.26,.4,4.48*cos(a),4.48*sin(a),.65,'z',6)
  }
 }
+const baseCircle=1.3,followerRadius=.36,camHeight=31
+const followerY=camHeight-baseCircle-followerRadius,springLength=2.76
 function lobe(p,x,angle){
  const q=group(p,x,0,0);q.rotation.x=angle
  const path=new T.Shape()
- for(let i=0;i<=40;i++){
-  const a=(i/40-.5)*tau,r=1.3+(Math.abs(a)<PI/4?.84*cos(a*2)**2:0)
-  path[i?'lineTo':'moveTo'](r*sin(a),-r*cos(a))
+ // The lift law defines the centre of the round follower. Offset that
+ // pitch curve along its normal so the cam touches it even on the flanks.
+ for(let i=0;i<=160;i++){
+  const a=(i/160-.5)*tau,active=Math.abs(a)<PI/4
+  const r=baseCircle+followerRadius+(active?valveLift*cos(2*a)**2:0)
+  const dr=active?-2*valveLift*sin(4*a):0
+  const k=followerRadius/Math.hypot(r,dr)
+  path[i?'lineTo':'moveTo'](r*(1-k)*sin(a)+k*dr*cos(a),-r*(1-k)*cos(a)+k*dr*sin(a))
  }
  const g=new T.ExtrudeGeometry(path,{depth:1.34,bevelEnabled:false})
  g.translate(0,0,-.67);g.rotateY(PI/2);obj(q,g,0xb8c4ce)
@@ -169,7 +176,7 @@ export function create(scene){
  // Two end sprockets have twice as many teeth as the crank sprocket.
  sprocket(bottom,12,1.08,0)
  for(const s of [-1,1]){
-  const g=group(cams,0,31,2.49*s)
+  const g=group(cams,0,camHeight,2.49*s)
   cyl(g,C.iron,.81,44.31,-.91,0,0)
   const gear=group(chain,-22.75,31,s*2.49);sprocket(gear,24,2.16,0)
   camsRot.push(g,gear)
@@ -204,11 +211,13 @@ export function create(scene){
   const p=group(pistons,x,0,0),rod=group(rods,x,0,0)
   lathe(p,C.silver,[[3.69,-2.25],[4.22,-2.25],[4.25,3.13],[4,3.35],[2.86,3.35],[2.4,3.09],[.01,3.09],[.01,2.52],[3.69,2.52]],0,0,0,'y',0,tau,36)
   for(const y of [1.37,2.02,2.64])ring(p,C.iron,4.28,4.19,.245,0,y,0,'y',0,tau,36)
-  for(const s of [-1,1])cyl(p,C.iron,.93,.29,0,0,s*4.23,'z',16)
-  cyl(p,0x99abba,.81,8.81,0,0,0,'z')
+  // Recess both pin ends into the skirt; their outer corners, not just
+  // their centres, must clear the bore throughout the stroke.
+  for(const s of [-1,1])cyl(p,C.iron,.93,.29,0,0,s*3.91,'z',16)
+  cyl(p,0x99abba,.81,7.84,0,0,0,'z')
   // The pin axis follows the crank axis. Small and big ends are on a single rigid rod.
   p.rotation.y=PI/2
-  ring(rod,C.steel,1.43,.84,2.14,0,14.3,0)
+  ring(rod,C.steel,1.43,.84,2.14,0,L,0)
   box(rod,0x8997a4,1.57,12.48,1.86,0,7.43,0,.24)
   for(const s of [-1,1])box(rod,C.lip,.28,11.28,.39,s*.74,7.57,.79,.07)
   ring(rod,0xb8c5cd,2.24,1.62,2.74,0,0,0)
@@ -228,9 +237,11 @@ export function create(scene){
   for(const s of [-1,1]){
    const lift=group(valves,x,0,2.49*s)
    cyl(lift,C.silver,1.46,.48,0,23.08,0,'y',20,.81)
-   cyl(lift,C.steel,.29,6.17,0,26.28,0,'y',12)
-   cyl(lift,C.iron,1.04,.54,0,29.43,0,'y',16)
-   const turns=Array.from({length:50},(_,n)=>[cos(n*.81)*.78,n/49*3.57,sin(n*.81)*.78])
+   cyl(lift,C.steel,.29,5.87,0,26.13,0,'y',12)
+   cyl(lift,C.iron,1.04,.4,0,28.43,0,'y',16)
+   cyl(lift,C.silver,followerRadius,1.17,0,followerY,0,'x',36).name='cam-follower'
+   cyl(lift,C.iron,.12,1.23,0,followerY,0,'x',16)
+   const turns=Array.from({length:50},(_,n)=>[cos(n*.81)*.78,n/49*springLength,sin(n*.81)*.78])
    const spring=pipe(valves,0xad995e,.122,turns,53,5);spring.position.set(x,25.52,s*2.49)
    cyl(head,C.iron,1.05,.4,x,25.28,s*2.49,'y',16)
    followers.push({lift,spring,i,s})
@@ -303,7 +314,7 @@ export function create(scene){
   })
   for(const {lift,spring,i,s} of followers){
    const u=s>0?states[i].inlet:states[i].exhaust
-   lift.position.y=-u;spring.scale.y=1-u/3.57
+   lift.position.y=-u;spring.scale.y=1-u/springLength
   }
   return a
  }}

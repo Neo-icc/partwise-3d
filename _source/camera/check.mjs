@@ -35,3 +35,53 @@ for(let j=0;j<=1000;j++){
 }
 near(lever(1),0);near(wind(1),1)
 console.log('PASS 12 × 1001 shutter samples, slit and open gate, closed when winding, monotonic advance with lever return')
+
+// Check assembled metal, not just the thin-lens equation. Lathed parts
+// are axisymmetric, so a radial/axial section describes their full sweep.
+import * as T from 'three'
+import {lensBarrel} from './model.js'
+const cell=lensBarrel(new T.Group(),new T.Group(),new T.Group())
+function section(mesh){
+ const p=mesh.geometry.getAttribute('position'),v=new T.Vector3()
+ let lo=Infinity,hi=-Infinity,bore=Infinity,rim=0
+ for(let i=0;i<p.count;i++){
+  v.fromBufferAttribute(p,i).applyQuaternion(mesh.quaternion).add(mesh.position)
+  lo=Math.min(lo,v.z);hi=Math.max(hi,v.z)
+  const r=Math.hypot(v.x,v.y)
+  bore=Math.min(bore,r);rim=Math.max(rim,r)
+ }
+ return {lo,hi,rim,bore}
+}
+const fixed=section(cell.guide),slider=section(cell.sleeve),back=section(cell.rear)
+const metal=[cell.seat,cell.foc,cell.lens,cell.ir].flatMap(parent=>parent.children
+ .filter(o=>o.geometry?.type==='LatheGeometry').map(o=>({parent,...section(o)})))
+const nearest=1/.7,origin=new T.Vector3(),tip=new T.Vector3()
+assert.ok(slider.rim<fixed.bore)
+assert.ok(metal.filter(o=>o.parent===cell.foc).every(o=>o.bore>fixed.rim))
+assert.ok(metal.filter(o=>o.parent===cell.seat).every(o=>o.bore>back.rim))
+assert.ok(metal.every(o=>o.bore>pupil(2)/2),'Barrel blocks the wide-open pupil')
+let minEngaged=Infinity
+for(let step=0;step<=2860;step++){
+ const q=Math.min(nearest,Math.abs(step-1430)/1000),travel=extension(q)
+ cell.focus(q)
+ for(const part of [cell.seat,cell.foc,cell.ir,cell.lens]){
+  const pos=part.getWorldPosition(origin)
+  near(pos.x,9);near(pos.y,-6)
+  near(pos.z,flange+([cell.ir,cell.lens].includes(part)?travel:0))
+ }
+ near(cell.seat.rotation.z,0)
+ near(cell.foc.rotation.z,q*2*Math.PI*.2215)
+ const spans=metal.map(({lo,hi,parent})=>{
+  const start=parent.getWorldPosition(tip).z
+  return [lo+start,hi+start]
+ }).sort((a,b)=>a[0]-b[0])
+ let end=flange
+ for(const [lo,hi] of spans){
+  assert.ok(lo<=end+1e-5,'Open barrel at '+q+' inverse metres, z='+end)
+  end=Math.max(end,hi)
+ }
+ near(end-flange,43.5+travel,1e-5)
+ minEngaged=Math.min(minEngaged,fixed.hi-slider.lo-travel)
+}
+assert.ok(minEngaged>1,'Sleeve leaves the guide at close focus')
+console.log('PASS all 1,431 focus settings both ways, fixed seat, connected shell, minimum sleeve engagement',minEngaged.toFixed(2),'mm')

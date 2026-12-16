@@ -1,3 +1,4 @@
+import {checkJoints} from "./joints.mjs"
 import assert from 'node:assert/strict'
 import * as T from 'three'
 import {state,L,R,train,cycle,offsets} from './physics.js'
@@ -34,6 +35,7 @@ console.log('PASS 720 crank samples, piston motion, 86 mm stroke, valve clearanc
 for(const id of ['motor','turbo']){
  const {create}=await import('./'+id+'.js')
  const scene=new T.Scene(),model=create(scene),list=LESSONS[id].list
+ checkJoints(id,model,scene)
  if(id==='turbo'){
   // Look down both ports with the covers cut away. Check that the wheel is
   // visible and that the impellers turn together in world space.

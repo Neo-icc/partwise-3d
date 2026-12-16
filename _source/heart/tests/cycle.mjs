@@ -1,3 +1,4 @@
+import './joints.mjs'
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import * as T from 'three'
@@ -55,7 +56,7 @@ for(let k=0;k<2;k++){
 }
 const ray=new T.Raycaster()
 const collisions=[]
-for(const t of [.01,.35,.56,.70]){
+for(const t of [.01,.14,.30,.35,.39,.425,.46,.56,.63,.70,.72,.765]){
  const s=sample(t)
  const meshes=halves.map(({a,idx})=>{
    const g=new T.BufferGeometry(),b=new Float32Array(a.length)
@@ -76,4 +77,3 @@ for(const t of [.01,.35,.56,.70]){
 }
 console.log('Wall crossings at sampled phases:',collisions.length,collisions.slice(0,12))
 assert.equal(collisions.length,0)
-

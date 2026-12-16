@@ -453,7 +453,7 @@ function bind(){
   en=1-en;localize()
   if(!offline)try{history.replaceState(null,'',location.pathname+location.search+(en?'#en':''))}catch{}
  }
- $('to-library').onclick=e=>{if(!offline&&location.protocol==='file:'){e.preventDefault();location.href='https://neo-icc.github.io/partwise-3d/'+(en?'#en':'');return}if(offline){e.preventDefault();parent.postMessage({kind:'library',en:!!en},'*')}}
+ $('to-library').onclick=e=>{if(!offline&&location.protocol==='file:'){e.preventDefault();location.href='https://alevelplan.com/'+(en?'#en':'');return}if(offline){e.preventDefault();parent.postMessage({kind:'library',en:!!en},'*')}}
  $('result').onclick=showProofs
  function saveProof(canvas,shot){
   const a=document.createElement('a');a.download='Partwise-M6-'+shot.frame+'.jpg'
