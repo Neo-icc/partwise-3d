@@ -203,7 +203,7 @@ export function installVoice({context, begin}) {
 
   button.onclick = () => { if (run) stop(); else start().catch((e) => { stop(); console.error(e) }) }
   document.addEventListener('click', (e) => {
-    if (!run || button.contains(e.target)) return
+    if (!run || button.contains(e.target) || e.target.closest('#sfx')) return
     if (e.target.closest(playKeys)) { e.preventDefault(); e.stopImmediatePropagation(); pause() }
     else if (e.target.closest(cameraKeys) && !(book.topic === 'heart' && e.target.closest('#reset'))) { run.manual = true }
     else if (e.target.closest('button,a,input,select')) stop()

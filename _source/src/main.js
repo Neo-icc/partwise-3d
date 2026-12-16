@@ -1,11 +1,14 @@
 import './style.css'
 import {installVoice} from '../voice/player.js'
+import {installMotionSound} from '../sound/motion.js'
 import {createIcons,createElement,List,CircleQuestionMark,Maximize,Minimize,Plus,Minus,RotateCcw,ScanEye,Box,Layers,Play,Pause,Rotate3d,Mouse,MousePointer2,ArrowLeft,ChevronLeft,ChevronRight,X,Focus,ArrowRight,Info,ArrowUpRight,Scan,MapPin,Tags,ChevronDown,Move,Disc3,Bike,MoveHorizontal,Check} from 'lucide'
 import {parts} from './bicycle.js'
+import {teeth} from './dimensions.js'
 import {createStudio} from './studio.js'
 import {details,demos,notes} from './guide.js'
 import {copy,helpRows} from './text.js'
 
+const sfx=installMotionSound('bicycle')
 const $=id=>document.getElementById(id)
 const app=$('app'),view=$('view'),slider=$('explosion'),list=$('part-list')
 const byId=Object.fromEntries(parts.map(p=>[p.id,p]))
@@ -150,6 +153,8 @@ function hover(id,x,y){
   }
 }
 function frame(metrics,x,y){
+  if(studio?.playing)sfx.bike(metrics,studio.speed,teeth.ring)
+  else sfx.stop()
   if(!$('relation').hidden){
     $('pedal-count').textContent=metrics.turns.toFixed(2)
     $('wheel-count').textContent=metrics.wheels.toFixed(2)
@@ -244,6 +249,7 @@ function renderPanel(){
 function showMotion(){
   const b=$('motion')
   const play=studio.playing
+  if(!play)sfx.stop()
   b.querySelector('svg').replaceWith(icon(play?'Pause':'Play'))
   b.querySelector('span').textContent=play?t('pause'):t('play')
   pressed(b,play)

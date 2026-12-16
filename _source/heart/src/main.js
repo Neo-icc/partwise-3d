@@ -1,9 +1,11 @@
 import './style.css'
 import {installVoice} from '../../voice/player.js'
+import {installMotionSound} from '../../sound/motion.js'
 import {createElement,Box,Layers,Repeat2,List,RotateCcw,CircleHelp,Maximize,Minimize,HeartPulse,PanelsTopLeft,ArrowRightLeft,Play,Pause,ArrowLeft,ScanEye,Focus,ChevronLeft,ChevronRight,Info,ArrowUpRight,Palette,Plus,Minus,Scan,Tags,Droplets,ChevronDown,Rotate3d,Mouse,MousePointer2,Activity,X,Check} from 'lucide'
 import {studio} from './studio.js'
-import {sample,starts} from './cycle.js'
+import {sample,starts,period} from './cycle.js'
 import {parts,guides,stages} from './content.js'
+const sfx=installMotionSound('heart')
 const icons={Box,Layers,Repeat2,List,RotateCcw,CircleHelp,Maximize,Minimize,HeartPulse,PanelsTopLeft,ArrowRightLeft,Play,Pause,ArrowLeft,ScanEye,Focus,ChevronLeft,ChevronRight,Info,ArrowUpRight,Palette,Plus,Minus,Scan,Tags,Droplets,ChevronDown,Rotate3d,Mouse,MousePointer2,Activity,X,Check}
 const $=k=>document.getElementById(k)
 const icon=k=>createElement(icons[k])
@@ -134,6 +136,7 @@ function translate(){
  sync()
 }
 function updatePlayer(){
+ if(!playing)sfx.stop()
  const b=$('play')
  b.replaceChildren(icon(playing?'Pause':'Play'));pressed(b,playing);hint(b,t(playing?'pause':'play'))
  $('speed').value=String(speed)
@@ -198,6 +201,8 @@ function draw(now){
  if(playing&&last&&!spoken)clock+=Math.min(.16,Math.max(0,(now-last)*.001))*speed
  last=now
  const s=sample(clock)
+ if(playing)sfx.heart(s,period,starts[2],starts[4])
+ else sfx.stop()
  const points=sim.render(s)
  for(const [id,{progress,color}] of Object.entries(points)){
    $(id).style.left=progress*100+'%';$(id).style.backgroundColor=color

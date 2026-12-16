@@ -30,6 +30,7 @@ async function run(id,offline=false){
   window.clips=[]
   const start=AudioBufferSourceNode.prototype.start
   AudioBufferSourceNode.prototype.start=function(when,o,d){
+   if(this.loop||!Number.isFinite(d))return start.apply(this,arguments) // synthesized SFX
    const pcm=this.buffer.getChannelData(0),rate=this.buffer.sampleRate
    let n=0,s=0
    for(let i=Math.round(o*rate);i<Math.floor((o+d)*rate);i+=13){n++;s+=pcm[i]**2}
@@ -72,6 +73,11 @@ async function run(id,offline=false){
   assert.equal(downloads.length,0)
   assert.equal(await btn.getAttribute('aria-label'),offline?'Explain':'讲解')
   await start(first)
+  for(const enabled of ['false','true']){
+   await click('sfx')
+   assert.equal(await n('sfx').getAttribute('aria-pressed'),enabled)
+   assert.equal(await attr('state'),'playing','Sound toggle interrupted speech')
+  }
   await click(play);await state('paused')
   const before=await btn.evaluate(e=>[e.style.getPropertyValue('--arc'),window.ctx.currentTime])
   await shot('pause')

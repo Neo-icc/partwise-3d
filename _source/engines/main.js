@@ -1,9 +1,11 @@
 import './style.css'
 import {installVoice} from '../voice/player.js'
+import {installMotionSound} from '../sound/motion.js'
 import {createElement,ArrowLeft,ArrowRight,List,RotateCcw,CircleHelp,Maximize,Minimize,RectangleHorizontal,X,ChevronDown,Box,MousePointerClick,Plus,Minus,Scan,Tags,Route,Play,Pause,Expand,Shrink,Check,Magnet,Settings,Activity,Wind,RefreshCw,BatteryCharging,Rotate3d,CircleGauge} from 'lucide'
 import {LESSONS} from './copy.js'
 import {studio} from './view.js'
 import {state,initial,exampleRPM,shaftRPM} from './physics.js'
+const sfx=installMotionSound(__LESSON__)
 const ID=__LESSON__,turbo=ID==='turbo',lesson=LESSONS[ID],icons={ArrowLeft,ArrowRight,List,RotateCcw,CircleHelp,Maximize,Minimize,RectangleHorizontal,X,ChevronDown,Box,MousePointerClick,Plus,Minus,Scan,Tags,Route,Play,Pause,Expand,Shrink,Check,Magnet,Settings,Activity,Wind,RefreshCw,BatteryCharging,Rotate3d,CircleGauge}
 const $=id=>document.getElementById(id),all=selector=>Array.from(document.querySelectorAll(selector))
 const app=$('app'),qs=new Set(),byId=Object.fromEntries(lesson.list.map(item=>[item[0],item]))
@@ -79,6 +81,8 @@ function layoutTags({anchor,w,h}){
  }
 }
 function update(o){
+ if(ui.playing)sfx.power(o,ui.speed,turbo?exampleRPM(ui.load):ui.load*45,turbo?shaftRPM(ui.load):0,ui.mode)
+ else sfx.stop()
  amount=o.progress
  const v=Math.round(o.progress*100)
  if(Number($('explosion').value)!==v)$('explosion').value=v
@@ -111,6 +115,7 @@ function update(o){
  }
 }
 function playback(){
+ if(!ui.playing)sfx.stop()
  for(const id of ['play','quick']){
   const s=ui.playing?tr('暂停','Pause'):tr('播放','Play')
   const n=$(id);n.replaceChildren(icon(ui.playing?'Pause':'Play'))

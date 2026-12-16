@@ -1,11 +1,13 @@
 import './style.css'
 import {installVoice} from '../voice/player.js'
+import {installMotionSound} from '../sound/motion.js'
 import {createElement,ArrowLeft,List,RotateCcw,CircleHelp,Maximize,Minimize,Scan,Box,Plus,Minus,Tags,Expand,Shrink,Play,Pause,Camera,RefreshCw,Images,X,Check,Focus,Aperture,Film,ChevronRight} from 'lucide'
 import {studio} from './studio.js'
 import {finder} from './finder.js'
 import {redDot} from './badge.js'
 import {parts,demos} from './copy.js'
 import {pose,meter,stops,speeds,displayDistance,mismatch,clip,ramp} from './physics.js'
+const sfx=installMotionSound('camera')
 const $=s=>document.getElementById(s),all=s=>Array.from(document.querySelectorAll(s)),app=$('app')
 const icons={ArrowLeft,List,RotateCcw,CircleHelp,Maximize,Minimize,Scan,Box,Plus,Minus,Tags,Expand,Shrink,Play,Pause,Camera,RefreshCw,Images,X,Check,Focus,Aperture,Film,ChevronRight}
 const icon=k=>createElement(icons[k])
@@ -240,7 +242,8 @@ function separate(n,smooth=false){
  if(mode==='eye')mode='outside'
  sync()
 }
-function settle(){
+function settle(keepSound=false){
+ if(!keepSound)sfx.stop()
  cancelAnimationFrame(af);playing=false;previous=0;phase=clock=0;anim=null
  ui.pose=pose(camera.spent?'spent':'idle',0,camera.q,camera.N,camera.speed)
  ui.frame=camera.frame;ui.beam=null
@@ -264,9 +267,11 @@ function frameAt(p){
  const N=key==='iris'?stops[Math.round(ramp(f)*6)]:camera.N
  const speed=key==='dial'?speeds[Math.round(ramp(f)*(speeds.length-1))]:camera.speed
  ui.pose=pose(key,f,anim.key==='all'?.5:camera.q,N,speed)
+ if(playing)sfx.camera(key,f,ui.pose)
  render()
 }
 function pause(){
+ sfx.stop()
  if(playing){cancelAnimationFrame(af);playing=false;previous=0;transport()}
 }
 function tick(now){
@@ -333,7 +338,8 @@ function adjustSetting(prop,n){
   camera.q=live.q;camera[prop]=n
   if(prop==='q'&&Math.abs(n-.5)<.011)camera.q=.5
   const old=anim?.key,portion=phase
-  settle()
+  settle(true)
+  if(live[prop]!==n)sfx.setting(prop)
   if(['shoot','wind'].includes(old)&&prop!=='q'){
    begin(old);clock=portion*anim.duration;frameAt(portion)
   }
@@ -361,10 +367,12 @@ function narrate(){
    const n=step.key==='iris'?stops[Math.round(ramp(p)*6)]:camera.N
    const speed=step.key==='travel'?1000:step.key==='exposing'?30:step.key==='dial'?(p<.5?125:250):camera.speed
    ui.pose=pose(action,p,camera.q,n,speed)
+   if(playing)sfx.camera(action,p,ui.pose)
    render()
   },
-  play(v){playing=v;transport()},
+  play(v){playing=v;if(!v)sfx.stop();transport()},
   finish(manual){
+   sfx.stop()
    guided=playing=false;rayMode=oldRays;speaking=[];mode=before.mode;phase=before.phase;anim=before.anim;clock=before.clock
    amount=before.amount;active=before.active;preset=before.preset
    Object.assign(ui,{chosen:before.selected,visibility:before.vis,pose:before.pose,beam:before.beam})

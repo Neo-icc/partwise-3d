@@ -1,0 +1,37 @@
+/* Motion sound has an independent toggle beside the spoken explanation. */
+#app #sfx{
+ --size:max(44px,var(--tool,43px));flex:none;align-self:center;
+ width:var(--size);height:var(--size);min-width:0;min-height:0;
+ display:flex;align-items:center;justify-content:center;flex-direction:column;gap:1px;
+ margin:0 auto;padding:0;border-radius:50%;border:1px solid #dadde2;
+ color:#20242b;background:#fff;font:620 10px/1.1 'Inter Variable',Arial,sans-serif;
+ box-shadow:0 2px 7px #2c190a0c;cursor:pointer;touch-action:manipulation
+}
+#app #sfx:lang(en){font-size:9px}
+#app #sfx svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-linecap:round;stroke-width:2;flex:none}
+#app #sfx[aria-pressed=true]{color:#be3823;background:#fff4ef;border-color:#efbeaf}
+#app #sfx[aria-pressed=true] .slash{display:none}
+#app #sfx[aria-pressed=false]{color:#626770}
+#app #sfx:focus-visible{outline:3px solid #1a6daa;outline-offset:2px}
+#app #sfx:disabled{opacity:.55;cursor:default}
+@media (max-width:960px),(max-height:600px){
+ #app #sfx{--size:var(--tool,36px);margin:0}
+ #app #sfx span{display:none}
+ #app #sfx svg{width:17px;height:17px}
+}
+@media (orientation:portrait) and (max-width:415px){
+ #app :is(#tools,.tools) :is(#large,#big-view) span{display:none}
+ #app :is(#tools,.tools){gap:4px!important}
+}
+@media (orientation:portrait) and (max-width:360px){
+ #app :is(#tools,.tools){--tool:30px;gap:3px!important}
+}
+@media (orientation:landscape) and (max-height:540px){
+ #app:not(.large):not([data-large]) :is(#tools,.tools){
+   --tool:clamp(22px,calc((100dvh - 161px)/8),34px);gap:3px!important
+ }
+ #app #sfx svg{width:15px;height:15px}
+}
+@media (orientation:landscape) and (max-height:360px){
+ #app :is(#tools,.tools){gap:2px!important}
+}
