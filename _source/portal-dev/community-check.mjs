@@ -4,7 +4,7 @@ import assert from 'node:assert/strict'
 import worker from '../sites/partwise-ideas-neo-icc/worker/index.js'
 import {environment} from '../sites/partwise-ideas-neo-icc/test/db.js'
 const env=environment()
-const home='https://neo-icc.github.io/partwise-3d/',api='https://partwise-ideas-neo-icc.boiledkoala128.chatgpt.site/'
+const home='https://neo-icc.github.io/partwise-3d/',api='https://api.alevelplan.com/'
 const preview=process.argv.includes('--preview-api'),live=process.argv.includes('--live')
 const out='checks/'+(live?'live':'community')
 mkdirSync(out,{recursive:true})
@@ -16,9 +16,10 @@ async function visit(ip,width=1280,height=830,context=null) {
  p.setDefaultTimeout(13500)
  p.on('pageerror',e=>errors.push(e.message.slice(0,180)))
  p.on('response',r=>{if(r.url().startsWith(api)&&r.status()>=400)console.log('response',r.url().split('?')[0],r.status())})
+ if(!preview&&!live)await p.route(api+'**',r=>r.abort())
  if(!live)await p.route(home+'**',async route=>{
   const path=new URL(route.request().url()).pathname.split('/').at(-1)||'index.html'
-  if(!['index.html','topics.js','bicycle.html','bicycle.webp','heart.html','heart.webp','motor.html','turbo.html','motor.webp','turbo.webp'].includes(path))return route.abort()
+  if(!['index.html','topics.js','bicycle.html','bicycle.webp','heart.html','heart.webp','motor.html','turbo.html','motor.webp','turbo.webp','camera.html','camera.webp'].includes(path))return route.abort()
   if(path.endsWith('.html')&&!preview)return route.fulfill({contentType:'text/html; charset=utf-8',body:readFileSync('../partwise-3d/'+path,'utf8').replaceAll(api,'https://partwise.invalid/')})
   await route.fulfill({path:'../partwise-3d/'+path})
  })
@@ -47,7 +48,7 @@ try{
  await p.click('#openStats');await ready(p)
  await shot(p,'community-stats')
  console.log('Initial overview',await p.locator('.metrics').innerText(),'region totals',await p.locator('.regions').innerText(),'this IP rows',await p.locator('tr.mine').count())
- assert(await p.locator('tr.mine').isVisible())
+ assert.equal(await p.locator('tr.mine').count(),0)
  assert(!/192\.0\.2\./.test(await p.locator('#statsPanel').innerText()))
  await p.keyboard.press('Escape')
  await p.click('#openIdeas')
@@ -123,8 +124,8 @@ try{
   await p.waitForFunction(()=>document.querySelector('#openStats bdi')?.textContent==='2')
   await p.click('#openStats')
   await ready(p)
-  assert.equal(await p.locator('tr.mine td:nth-child(2)').innerText(),'2')
-  assert(Number(await p.locator('tr.mine td:nth-child(3)').innerText())>2)
+  assert(Number(await p.locator('.metric:nth-child(2) b').innerText())>=2)
+  assert(Number(await p.locator('.metric:nth-child(3) b').innerText())>2)
   await close(p)
   await p.route('https://partwise.invalid/**',r=>r.abort())
   await p.click('#openIdeas')
@@ -137,7 +138,7 @@ try{
   await p.setViewportSize({width:390,height:844})
   await p.click('#openStats');await ready(p)
   await shot(p,'stats-phone')
-  console.log('Current IP counts',await p.locator('tr.mine td:not(:first-child)').allInnerTexts())
+  console.log('Aggregate counts',await p.locator('.metric b').allInnerTexts())
  }
  assert.deepEqual(errors,[])
  console.log('PASS. Library links, live CORS or isolated service, stats, privacy, bilingual dialogs, keyboard and small viewport.',{live,preview})

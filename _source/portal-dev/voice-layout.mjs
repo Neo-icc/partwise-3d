@@ -9,8 +9,8 @@ try{
  const p=await browser.newPage({locale:'zh-CN',viewport:{width:390,height:844},hasTouch:true,isMobile:true,reducedMotion:'reduce'})
  p.setDefaultTimeout(10000)
  p.on('pageerror',err=>errors.push(err.message))
- for(const topic of ['bicycle','heart','motor','turbo']){
-  const car=['motor','turbo'].includes(topic)
+ for(const topic of ['bicycle','heart','motor','turbo','camera']){
+  const car=['motor','turbo','camera'].includes(topic)
   const n=k=>p.locator('#'+k),click=k=>n(k).tap()
   await p.goto(url+topic+'.html')
   await n('loading').waitFor({state:'hidden'})

@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f8f9fb">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns%3D'http://www.w3.org/2000/svg' viewBox%3D'0 0 36 36'%3E%3Cpath d%3D'M18 1 35 10 18 19 1 10ZM1 14 18 23 35 14 35 20 18 29 1 20ZM1 24 18 33 35 24 35 27 18 36 1 27Z' fill%3D'%23e83f2d'/%3E%3C/svg%3E">
+<title>徕卡 M6 · Partwise</title>
+</head>
+<body>
+<main id="app">
+ <header>
+  <a id="to-library" href="index.html"><span class="brand"><svg viewBox="0 0 36 36"><path d="M18 1 35 10 18 19 1 10ZM1 14 18 23 35 14 35 20 18 29 1 20ZM1 24 18 33 35 24 35 27 18 36 1 27Z"/></svg>Partwise</span><span class="go-library"><i data-symbol="ArrowLeft"></i><span id="library-name" data-en="Home">返回首页</span></span></a>
+  <div class="tabs" id="views"><button id="outside" data-en="Exterior">外观</button><button id="section" data-en="Cutaway">透视</button><button id="eye"><i data-symbol="Scan"></i><span data-en="Finder">取景器</span></button></div>
+  <nav>
+   <button id="catalog"><i data-symbol="List"></i><span data-en="Parts">部件目录</span><b id="badge">19</b></button>
+   <button id="restore" data-tip="全部复原|Reset all"><i data-symbol="RotateCcw"></i><span data-en="Reset">全部复原</span></button>
+   <button id="lang">EN</button><button id="help" data-tip="使用与模型说明|Guide and limits"><i data-symbol="CircleHelp"></i></button>
+   <button id="full" data-tip="全屏|Full screen"><i data-symbol="Maximize"></i></button>
+  </nav>
+ </header>
+ <div id="main">
+  <aside id="rail">
+    <div id="eyebrow">TOPIC 05 <i></i> <span data-en="Photography">摄影光学</span></div>
+    <div id="headline"><h1 data-en="Leica M6">徕卡 M6</h1><button id="details" data-en="Details">详情</button></div>
+    <p id="sub" data-en="35 mm rangefinder · 50 mm f/2">旁轴胶片相机 · 50 mm f/2</p>
+    <div id="demos"></div>
+    <div id="story"><strong id="lesson"></strong><p id="note"></p></div>
+    <section id="current" hidden>
+      <div class="row"><b id="amount"></b><button id="clear" data-en="Clear">清空选择</button></div>
+      <div id="chips"></div>
+      <div class="tabs" id="modes"><button id="ghost" data-en="X-ray">原位透视</button><button id="solo" data-en="Isolate">仅看所选</button><button id="solid" data-en="Solid">实体</button></div>
+      <div class="row"><strong id="name"></strong><button id="inspect"><i data-symbol="Box"></i><span data-en="Inspect">独立查看</span></button></div>
+      <p id="caption"></p>
+    </section>
+    <div id="fallback"></div>
+  </aside>
+  <section id="viewer">
+   <div id="stage">
+    <canvas id="view" tabindex="0" aria-label="Leica M6 3D"></canvas>
+    <svg id="leaders"></svg><div id="labels"></div>
+    <span id="tooltip" hidden></span>
+    <div id="viewfinder" hidden><canvas id="scene" width="1200" height="800"></canvas><div id="match"></div></div>
+    <div id="loading" data-en="Preparing model">正在准备三维模型</div>
+   </div>
+   <div id="tools">
+    <button id="in" data-tip="放大|Zoom in"><i data-symbol="Plus"></i></button>
+    <button id="out" data-tip="缩小|Zoom out"><i data-symbol="Minus"></i></button>
+    <button id="fit" data-tip="复位视角|Fit view"><i data-symbol="Scan"></i></button>
+    <button id="label-switch" data-tip="部件标注|Labels"><i data-symbol="Tags"></i></button>
+    <button id="large" data-tip="大图模式|Enlarge"><i data-symbol="Expand"></i></button>
+    <button id="quick" data-tip="播放或暂停|Play or pause"><i data-symbol="Play"></i></button>
+   </div>
+   <div id="observer"><button id="rays" hidden></button><span id="readout"></span><span id="ev"></span><button id="result" hidden><i data-symbol="Images"></i><span data-en="Prints">看样片</span></button></div>
+  </section>
+ </div>
+ <footer id="deck">
+  <div id="strip">
+   <button id="play"><i data-symbol="Play"></i><span data-en="Play">演示</span></button>
+   <div id="progressBlock"><div class="row"><span id="stageText"></span><strong id="progressText"></strong></div><input id="timeline" type="range" min="0" max="1000" value="0" data-tip="演示进度|Demo position"></div>
+   <div id="explodeBlock"><div class="row"><button id="assemble" data-en="Assemble">组装</button><button id="separate" data-en="Explode">拆解</button></div><input id="explosion" type="range" min="0" max="100" value="0" data-tip="拆解程度|Separation"></div>
+   <select id="rate" data-tip="演示倍速|Demo speed"><option value=".25">0.25×</option><option value=".5">0.5×</option><option selected value="1">1×</option><option value="2">2×</option></select>
+  </div>
+  <div id="bench">
+   <div class="field" id="focusing"><div class="row"><label for="focusDist" data-en="Focus">对焦环</label><b id="focusValue"></b></div><input id="focusDist" type="range" min="0" max="1430" step="1" value="125" dir="rtl"></div>
+   <label class="field"><span data-en="Aperture">光圈</span><select id="aperture"></select></label>
+   <label class="field"><span data-en="Shutter">快门</span><select id="speed"></select></label>
+   <div id="filmState"><span id="count"></span><b id="status"></b></div>
+   <div id="buttons">
+    <button id="fire"><i data-symbol="Camera"></i><span data-en="Shoot">按快门</span></button>
+    <button id="wind"><i data-symbol="RefreshCw"></i><span data-en="Wind">过片</span></button>
+   </div>
+  </div>
+ </footer>
+ <dialog id="catalogDialog"><div class="row"><h2 data-en="Parts">部件目录</h2><button id="clearList" data-en="Clear">清空选择</button><button class="close" data-tip="关闭|Close"><i data-symbol="X"></i></button></div><div id="items"></div><button id="done" class="primary" data-en="Done">完成</button></dialog>
+ <dialog id="info"><div class="row"><h2></h2><button class="close" data-tip="关闭|Close"><i data-symbol="X"></i></button></div><article></article></dialog>
+ <dialog id="emblem" aria-labelledby="dot-title">
+  <div class="row"><h2 id="dot-title" data-en="Why Leitz?">红标为什么写 Leitz？</h2><button class="close" data-tip="关闭|Close"><i data-symbol="X"></i></button></div>
+  <canvas id="signature" width="552" height="552" aria-label="Leitz"></canvas>
+  <p data-en="This model follows the 2022 Leica M6. Its red badge bears the historic Leitz signature. The engraving beside the rangefinder window reads LEICA M6.">这台模型参照 2022 年重新推出的徕卡 M6。红色圆标沿用了早期的 Leitz 手写标识，测距窗旁的机身刻字则是 LEICA M6。</p>
+  <a href="https://leica-camera.com/en-int/photography/cameras/m/m6" target="_blank" rel="noopener noreferrer" data-en="See the camera on Leica’s website ↗">对照徕卡官方实机图 ↗</a>
+ </dialog>
+ <dialog id="prints" aria-labelledby="proof-title"><div class="row"><h2 id="proof-title" data-en="Simulated prints">模拟冲洗样片</h2><button class="close" data-tip="关闭|Close"><i data-symbol="X"></i></button></div>
+ <div id="proofs">
+  <div id="previousProof" hidden><canvas id="previousSample" width="1200" height="800"></canvas><div id="previousInfo"></div><button id="savePrevious" data-en="Save previous" class="primary">保存上一张</button></div>
+  <div><canvas id="sample" width="1200" height="800"></canvas><div id="printInfo"></div><button id="download" class="primary" data-en="Save latest">保存本张</button></div>
+ </div>
+ <p id="comparison"></p>
+ <p data-en="These are simulated prints. Real film must be developed before you can see the image.">这里只模拟冲洗效果。真实胶片上留下的是潜影，冲洗后才能看见。</p>
+ </dialog>
+ <span id="toast" role="status" hidden></span>
+</main><script type="module" src="./main.js"></script></body></html>

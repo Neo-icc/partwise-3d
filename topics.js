@@ -40,5 +40,16 @@ window.PARTWISE_TOPICS = [
     title: ["涡轮增压发动机", "Turbo engine"],
     summary: ["跟随活塞做功，看废气怎样驱动涡轮。", "Track four strokes and see exhaust spin the turbo."],
     enter: ["进入发动机", "Explore engine"]
+  },
+  {
+    id: "camera",
+    featured: ["徕卡 M6", "Leica M6"],
+    page: "camera.html",
+    cover: "camera.webp",
+    icon: "camera",
+    category: ["摄影光学", "Photography"],
+    title: ["徕卡 M6 旁轴胶片相机", "Leica M6 rangefinder"],
+    summary: ["重影合一，按下快门，看光怎样落在胶片上。", "Line up the images, release the shutter and expose a frame."],
+    enter: ["进入相机", "Explore camera"]
   }
 ]

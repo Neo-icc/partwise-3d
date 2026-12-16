@@ -1,0 +1,26 @@
+compare|先看机身上方的两扇窗。它们从略有差别的角度，观察同一件东西。|Look at the two windows near the top. They see the same subject from slightly different angles.
+match|转动对焦环，看看取景器中央。灯塔模型的两道轮廓重合时，焦点就落在了灯塔上。|Turn the focus ring. When the two outlines of the model lighthouse line up in the central patch, the lens is focused on it.
+through|取景时，眼睛从上方的小窗看出去。拍照时，光线却要通过下面的摄影镜头，才能抵达胶片。|You look through the small window at the top. The light that makes the photograph passes through the lens below it.
+reading|轻按快门，测光表开始工作。感光元件读取快门帘上白色圆斑反射的光。|A light press switches on the meter. Its sensor reads light reflected by the white spot on the front shutter curtain.
+exposing|按下快门。第一道帘让光线通过，第二道帘随后遮住胶片。每一点接收光的时间，就是快门时间。|Press the release. The first curtain lets light through, and the second covers the film. The delay is the exposure time at each point.
+travel|快门速度很高时，第二道帘在第一道帘到达终点之前就已经出发。你看到的是一条移动的窄缝。|At a fast speed, the second curtain starts before the first has finished its journey. A narrow slit moves across the frame.
+next|拨动过片扳手。齿轮牵引胶片走过八个齿孔，下一格胶片就位，快门也重新上弦。|Swing the advance lever. The sprocket moves the film eight perforations. A fresh frame is ready, and the shutter is cocked again.
+case|机身和后盖挡住杂光。镜头卡口与胶片平面的距离必须保持稳定。|The body and back keep stray light out and maintain a fixed distance from the lens mount to the film plane.
+finder|取景窗让你直接观察主体。转动对焦环时，明亮的取景框也会移动，补偿近距离拍摄的视差。|The finder gives a direct view of the subject. Its bright frame shifts as you focus to compensate for parallax at close distances.
+range|测距窗提供第二幅图像。镜头的测距凸轮带动联动机构，改变这幅图像在中央亮斑里的位置。|The rangefinder window provides a second image. A cam on the lens moves the linkage, shifting this image in the central patch.
+light|中间带纹路的窗口收集环境光，照亮取景框。用它来判断画面边界。|The ribbed middle window gathers ambient light to illuminate the bright lines that show the frame boundaries.
+lens|这枚五十毫米镜头把光线汇聚到胶片上，形成上下和左右都颠倒的实像。|This fifty millimeter lens forms a real image on the film. It is inverted both vertically and horizontally.
+focus|转动对焦环，镜组沿光轴移动。拍得越近，镜组就要离胶片越远。|Turning the focusing ring moves the optics along the axis. Focusing closer moves the optics farther from the film.
+iris|这枚镜头有十片光圈叶片。光圈数值变大，开口变小，到达胶片的光就变少。|Ten blades form the iris. A higher f number means a smaller opening and less light reaching the film.
+dial|快门盘设定两道帘的出发时间差。从一百二十五分之一秒变到二百五十分之一秒，进光量减半。|The dial sets the delay between the curtains. Going from one hundred and twenty fifth to one two hundred and fiftieth of a second halves the exposure.
+release|轻按快门启动测光，继续按下才释放快门。机械快门本身不依赖测光电池。|A light press activates the meter. Press farther to release the shutter. The mechanical shutter works without the meter batteries.
+meter|测光元件藏在卡口后面。它测量通过摄影镜头的光，读数随光圈而变化。|The metering cell sits behind the lens mount. It measures light through the taking lens, so its reading changes with the aperture.
+curtain|两道布帘沿水平方向移动。它们经过同一点的时间差，决定这一点的曝光时间。|Two cloth curtains travel horizontally. Their time difference at any point sets the exposure there.
+film|胶片上的一格画面宽三十六毫米，高二十四毫米。曝光只留下潜影，显影之后才能看到图像。|Each frame measures thirty six by twenty four millimeters. The latent image only becomes visible after development.
+cassette|暗盒保护未曝光的胶片。拍完整卷以后，需要把胶片倒回暗盒，才能打开机身。|The cassette protects unexposed film. After the roll is finished, rewind it into the cassette before opening the camera.
+sprocket|输片齿轮扣住胶片两边的齿孔。一次过片走八个孔，让画面之间留出间隔。|Sprocket teeth engage the holes along both edges. Eight perforations per advance leave a gap between pictures.
+spool|收片轴把拍过的胶片卷起来。每格走多远，主要由输片齿轮控制。|The take up spool gathers the exposed film. The sprocket controls how far each frame travels.
+advance|扳手带动输片机构，并给快门重新上弦。扳手弹回来，胶片却留在新的位置。|The lever winds the film and cocks the shutter. When the lever springs back, the film stays in its new position.
+rewind|拍完整卷后，先解除输片锁定，再用倒片摇柄把胶片卷回暗盒。|After the last frame, release the transport lock and use the rewind crank to return the film to the cassette.
+plate|后盖内侧的压片板让胶片贴近导轨，保持在镜头预定的成像平面。|The pressure plate on the inside of the back holds the film against its rails at the image plane.
+mount|银色的卡口把镜头固定在机身上。装好镜头后，对焦机构就能和测距机构联动。|The silver bayonet locks the lens to the camera body and lets its focusing cam engage the rangefinder.

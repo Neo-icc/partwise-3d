@@ -8,12 +8,13 @@ import {parts as heart} from '../heart/src/content.js'
 import {LESSONS} from '../engines/copy.js'
 import {plan,tours} from './tours.js'
 import {voiceBook} from './pack.mjs'
+import {parts as camera} from '../camera/copy.js'
 let total=0
 for(const topic of Object.keys(tours)){
  const html=voiceBook(topic)
  const read=id=>JSON.parse(html.match(new RegExp('id="'+id+'">([^<]+)</script>'))[1])
  const {tracks}=read('voice-book')
- const ids=topic==='bicycle'?bicycle.map(p=>p.id):topic==='heart'?heart.map((_,i)=>String(i)):LESSONS[topic].list.map(p=>p[0])
+ const ids=topic==='camera'?camera.map(row=>row[0]):topic==='bicycle'?bicycle.map(p=>p.id):topic==='heart'?heart.map((_,i)=>String(i)):LESSONS[topic].list.map(p=>p[0])
  const used=new Set()
  function check(input,allowed=ids){
   const steps=plan({topic,...input})

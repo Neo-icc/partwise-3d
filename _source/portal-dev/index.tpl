@@ -121,7 +121,8 @@ html:lang(en) h1{padding-left:0}
 @media(max-height:560px) and (max-width:590px) and (orientation:landscape){.open span{display:none}.cardbottom{margin:0 9px}.open{padding:0 7px;height:27px}h2{font-size:15px}}
 #motor{--tint:#f7f9fc;--tone:#d16c19}
 #turbo{--tint:#f0f7fa;--tone:#13708b}
-#motor img,#turbo img{filter:drop-shadow(0 11px 9px #20304817)}
+#camera{--tone:#d02e25}
+#camera img,#motor img,#turbo img{filter:drop-shadow(0 11px 9px #20304817)}
 #topics .open{flex-shrink:0}
 @media(min-width:761px){
  :root{--header:clamp(60px,7.35vh,78px);--page:min(90vw,1170px)}
@@ -172,6 +173,43 @@ html:lang(en) h1{padding-left:0}
  .art{height:clamp(121px,calc(50vh - 211px),180px);margin:1px 0 5px}
  .gallery{gap:13px}footer{margin-top:13px}
 }
+.heading{position:relative}
+#new-topic{display:inline-flex;align-items:center;gap:10px;border:1px solid #dfe3e8;border-radius:28px;background:#fff;box-shadow:0 2px 5px #1b203405;min-height:46px;padding:5px 16px 5px 11px;font-size:14px;font-weight:600}
+#new-topic img{width:48px;height:32px;object-fit:contain;filter:drop-shadow(0 3px 3px #12202e1a)}
+#new-topic svg{width:16px;transition:transform .2s}
+#new-topic:hover{border-color:#c7cbd1}
+#new-topic:hover svg{transform:translateX(3px)}
+.fresh{color:#bc321d;font-weight:700;font-size:11px;letter-spacing:.04em;background:#ffebe6;border-radius:5px;line-height:20px;padding:0 7px}
+@media(min-width:861px){
+ #new-topic{position:absolute;right:0;top:50%;transform:translateY(-50%)}
+}
+@media(max-width:860px){
+ .heading{flex-direction:column;align-items:center;gap:11px}
+ .heading:has(#new-topic:not([hidden])) p{display:none}
+ #new-topic{min-height:36px;gap:8px;padding:3px 12px 3px 9px;font-size:13px}
+ #new-topic img{width:37px;height:26px}
+}
+@media(max-height:560px) and (orientation:landscape){
+ .heading{flex-direction:row;justify-content:space-between}
+ #new-topic{min-height:30px;font-size:12px;gap:6px}
+ #new-topic img{display:none}
+}
+.card:last-child:nth-child(odd){grid-column:1/-1}
+@media(min-width:761px){
+ .card:last-child:nth-child(odd){display:grid;grid-template-columns:48% 1fr;grid-template-rows:auto auto;align-content:center}
+ .card:last-child:nth-child(odd) .art{grid-area:1/1/3/2;margin:24px 0}
+ .card:last-child:nth-child(odd) .art:before{inset:-10% -2%}
+ .card:last-child:nth-child(odd) .cardtop{align-self:end;padding:14px 6% 0 0}
+ .card:last-child:nth-child(odd) .cardbottom{align-self:start;flex-direction:column;align-items:flex-start;gap:17px;border:0;margin:0 6% 0 0}
+}
+@media(max-width:760px){
+ .card:last-child:nth-child(odd) .cardbottom{flex-direction:row;align-items:center}
+ .card:last-child:nth-child(odd) .open{width:auto;flex-shrink:0}
+ .card:last-child:nth-child(odd) .cardbottom p{min-height:0}
+ .card:last-child:nth-child(odd) .art{height:clamp(133px,45vw,245px)}
+}
+@media(max-width:420px){.card:last-child:nth-child(odd) .cardbottom{align-items:stretch;flex-direction:column}}
+@media(max-height:560px) and (orientation:landscape){.card:last-child:nth-child(odd) .art{height:115px}}
 </style></head>
 <body>
 <div id="library">
@@ -184,6 +222,7 @@ html:lang(en) h1{padding-left:0}
 <h1><span data-en="How things work">万物如何运作</span><b id="mark">？</b></h1>
 <p data-en="Choose a topic to start an interactive 3D lesson.">选择一个主题，进入对应的 3D 互动课堂。</p>
 </div>
+<a id="new-topic" hidden><img alt=""><span class="fresh" data-en="NEW">上新</span><span id="new-title"></span>@@ArrowRight@@</a>
 </div>
 <div class="gallery" id="topics"></div>
 <template id="card-template">
@@ -197,6 +236,7 @@ html:lang(en) h1{padding-left:0}
 <template id="icon-pulse">@@HeartPulse@@</template>
 <template id="icon-electric">@@Zap@@</template>
 <template id="icon-engine">@@Gauge@@</template>
+<template id="icon-camera">@@Camera@@</template>
 <template id="icon-box">@@Box@@</template>
 <noscript>请启用 JavaScript 后使用互动模型。</noscript>
 <footer><span>@@Rotate3d@@<span data-en="Orbit">旋转观察</span></span><span>@@Layers@@<span data-en="Layers">分层查看</span></span><span>@@ScanEye@@<span data-en="X-ray">多选透视</span></span><span>@@Play@@<span data-en="Playback">动态演示</span></span></footer>
@@ -205,16 +245,18 @@ html:lang(en) h1{padding-left:0}
 <h3 data-en="Choose a topic">选择主题</h3><p data-en="Open a topic to enter its own 3D lesson. Only the model you choose will load.">点击一张主题卡片，进入它的互动页面。首页只加载封面，选定主题后才加载对应的 3D 模型。</p>
 <h3 data-en="Inspect and compare">旋转与多选</h3><p data-en="Drag to orbit. Scroll or pinch to zoom. Select parts on the model or in the list. Tap again to deselect. Clear keeps the current view.">拖动旋转，滚轮或双指捏合缩放。点击模型、标签或目录可以多选，再点一次取消。「清空选择」保留当前视角。</p>
 <h3 data-en="Follow the motion">观察联动</h3><p data-en="Try Pedal drive, Valve motion, Gear reduction or Four strokes. Pause or change the playback speed to see a detail.">试试自行车的「踩踏传动」、心脏的「瓣膜开合」、电驱的「两级减速」和发动机的「四冲程」。使用播放和倍速控件暂停或慢放。</p>
+<h3 data-en="Shoot with the M6">用 M6 拍一张</h3><p data-en="In the finder, focus on the lighthouse until both images line up. Shoot, wind, then change aperture and shoot again. Open Prints to compare the two exposures.">在「取景器」里转动对焦环，让灯塔的重影合一。按快门、过片，换一个光圈再拍一次，点「看样片」对比两张照片。</p>
 <h3 data-en="Back to home">切换模型</h3><p data-en="Select Home at the top left to choose another topic. The software renderer runs automatically when WebGL 2 is unavailable. The heart is an educational illustration.">点左上角「返回首页」选择另一个主题。浏览器不支持 WebGL 2 时会自动切换至软件渲染。心脏为教学示意，不能用于诊断。</p>
 <small class="maker" data-en="Handcrafted by Stephen, husband to Michelle, father of Evelynn.">由 Stephen 校长手搓</small>
 </dialog>
 </div>
-<script src="topics.js?v=4"></script>
+<script src="topics.js?v=5"></script>
 <script>
 (()=>{
 const $=s=>document.getElementById(s), all=s=>Array.from(document.querySelectorAll(s))
 const manual=$('manual'), close=manual.querySelector('button')
 const topics=window.PARTWISE_TOPICS||[]
+const news=$('new-topic')
 for(const [i,topic] of topics.entries()){
  const card=$('card-template').content.firstElementChild.cloneNode(true)
  card.id=topic.id
@@ -230,6 +272,12 @@ for(const [i,topic] of topics.entries()){
    at(selector).textContent=cn;at(selector).dataset.en=english
  }
  at('.category').prepend(($('icon-'+topic.icon)||$('icon-box')).content.cloneNode(true))
+ if(topic.featured){
+   news.hidden=false;news.dataset.topic=topic.id
+   news.querySelector('img').src=topic.cover
+   $('new-title').textContent=topic.featured[0];$('new-title').dataset.en=topic.featured[1]
+   at('.category').append(news.querySelector('.fresh').cloneNode(true))
+ }
  $('topics').append(card)
 }
 if(!topics.length){
@@ -250,6 +298,7 @@ function refresh(update=false){
  close.setAttribute('aria-label',en?'Close':'关闭')
  const hash=en?'#en':''
  for(const link of all('.card'))link.href=single?'#'+link.id+(en?'-en':''):link.dataset.page+hash
+ if(!news.hidden)news.href=$(news.dataset.topic).href
  if(update&&location.hash!==hash)try{history.replaceState(null,'',location.pathname+location.search+hash)}catch{}
 }
 function locationChange(){

@@ -46,7 +46,17 @@ const t={
  boost:cue('boost','compressor cooler intake',[.38,.21]),
  more:cue('more','intake valves pistons rods crank plugs',[.12,.12],[360,900])
 }
+const m6={
+ compare:cue('compare','finder range light',[.2,.34]),
+ match:cue('match','finder range focus',[0,0]),
+ through:cue('through','finder range lens iris film',[-1.24,.21]),
+ reading:cue('reading','curtain meter',[.42,.12]),
+ exposing:cue('exposing','curtain film release',[-.13,.16]),
+ travel:cue('travel','curtain film',[.04,.03]),
+ next:cue('next','advance film cassette sprocket spool',[2.94,.35])
+}
 export const tours={
+ camera:{all:[m6.compare,m6.match,m6.through,m6.reading,m6.exposing,m6.next],0:[m6.compare,m6.match,m6.through],1:[m6.reading,m6.exposing,m6.travel],2:[m6.next]},
  bicycle:{all:[bike.push,bike.pull,bike.roll,bike.turn,bike.lever,bike.grip],drive:[bike.push,bike.pull,bike.roll],brake:[bike.lever,bike.grip,bike.slow],steer:[bike.turn,bike.fork,bike.front]},
  heart:{all:[h.right,h.lung,h.left,h.body],pump:[h.fill,h.topup,h.eject,h.pair],
   valve:[h.fill,h.close,h.eject,h.relax],exchange:[h.loop,h.lung,h.body]},
@@ -54,6 +64,7 @@ export const tours={
  turbo:{all:[t.fire,t.out,t.spin,t.link,t.boost,t.more],0:[t.draw,t.squeeze,t.fire,t.out],1:[t.out,t.spin,t.link],2:[t.boost,cue('cooler','cooler intake',[.64,.23]),t.more]}
 }
 const order={
+ camera:'case finder range light focus mount lens iris dial release meter curtain film advance sprocket spool cassette rewind plate',
  bicycle:'pedals crank chain cassette rearWheel derailleur bars fork frontWheel frontBrake rearBrake saddle post frame',
  motor:'supply inverter phases windings stator rotor input counter diff output body case',
  turbo:'intake valves plugs pistons rods crank flywheel timing cams manifold turbine shaft compressor cooler head block pan',
@@ -81,6 +92,10 @@ export function plan({topic,ids=[],demo,focus=null}){
  // actual connection, even if the user chose two parts that never touch.
  return set.map((id,i)=>{
   const key=detail?detailKey(focus,id):id
+  if(topic==='camera'){
+   const back=['plate','advance','sprocket','spool','cassette','film'].includes(id)
+   return cue(key,id,back?[2.92,.32]:['dial','release','rewind'].includes(id)?[.17,1.01]:[.27,.17])
+  }
   if(topic==='bicycle'){
    const part=focus||id
    const brake=part.endsWith('Brake')||key==='bars.lever'||(part==='bars'&&set.some(n=>n.endsWith('Brake')))

@@ -51,7 +51,7 @@ async function verify(topic){
    }
    await state('idle')
    assert(await n('voice-caption').isHidden())
-   assert.equal(await n(bike?'motion':'play').getAttribute('aria-pressed'),String(key!=='all'))
+   assert.equal(await n(bike?'motion':'play').getAttribute('aria-pressed'),String(key!=='all'&&(topic!=='camera'||await n('timeline').inputValue()!=='1000')))
    console.log('PASS',topic,key,steps.map(s=>s.key).join(' → '))
   }
  }finally{await p.close()}

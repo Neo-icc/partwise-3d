@@ -9,16 +9,17 @@ mkdirSync(out,{recursive:true})
 const gpu=!!process.env.GPU
 const browser=await chromium.launch({executablePath:'/usr/bin/chromium',args:[gpu?'--enable-unsafe-swiftshader':'--disable-webgl','--disable-dev-shm-usage']})
 const lessons={
+ camera:['compare','match','demo-1','finder','range','focus'],
  bicycle:['push','pull','demo-drive','chain','pedals','rearWheel'],
  heart:['right','14','valve','3','0','8'],
  motor:['feed','magnet','demo-2','rotor','input','counter'],
  turbo:['fire','out','demo-1','turbine','shaft','compressor']
 }
-const preset={bicycle:'push',heart:'fill',motor:'coast',turbo:'out'}
+const preset={camera:'reading',bicycle:'push',heart:'fill',motor:'coast',turbo:'out'}
 const errors=[]
 async function run(id,offline=false){
  const [first,second,demo,one,two,three]=lessons[id]
- const bike=id==='bicycle',engine=['motor','turbo'].includes(id)
+ const bike=id==='bicycle',engine=['motor','turbo','camera'].includes(id)
  const p=await browser.newPage({locale:'zh-CN',viewport:offline?{width:390,height:844}:{width:1300,height:830},isMobile:offline,hasTouch:offline,reducedMotion:offline?'reduce':'no-preference'})
  p.setDefaultTimeout(24000)
  await excludeStressTraffic(p)

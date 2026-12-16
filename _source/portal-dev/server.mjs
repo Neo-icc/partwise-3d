@@ -2,8 +2,8 @@ import {createServer} from 'node:http'
 import {readFileSync} from 'node:fs'
 import {iconFiles,iconTypes} from './icons.mjs'
 export async function local(){
- const files=Object.fromEntries(['index.html','bicycle.html','heart.html','topics.js','bicycle.webp','heart.webp','motor.html','turbo.html','motor.webp','turbo.webp'].map(n=>[n,readFileSync('../partwise-3d/'+n)]))
- for(const topic of ['bicycle','heart','motor','turbo'])for(const language of ['zh','en']){
+ const files=Object.fromEntries(['index.html','bicycle.html','heart.html','topics.js','bicycle.webp','heart.webp','motor.html','turbo.html','camera.html','motor.webp','turbo.webp','camera.webp'].map(n=>[n,readFileSync('../partwise-3d/'+n)]))
+ for(const topic of ['bicycle','heart','motor','turbo','camera'])for(const language of ['zh','en']){
   const name='voice-'+topic+'-'+language+'.mp3'
   files[name]=readFileSync('../partwise-3d/'+name)
  }

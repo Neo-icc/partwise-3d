@@ -22,11 +22,11 @@ try{
  await excludeStressTraffic(p)
  const errors=[]
  p.on('pageerror',e=>errors.push(e.message))
- for(const name of ['','index.html','bicycle.html','heart.html','motor.html','turbo.html']){
+ for(const name of ['','index.html','bicycle.html','heart.html','motor.html','turbo.html','camera.html']){
   const result=await p.goto(base+name)
   assert.equal(result.status(),200)
   if(name&&name!=='index.html')await p.locator('#explain[data-state="idle"]').waitFor()
-  else assert.equal(await p.locator('#topics a').count(),4)
+  else assert.equal(await p.locator('#topics a').count(),5)
   const findings=await p.evaluate(async()=>{
    const tags=Array.from(document.querySelectorAll('head link[rel~="icon"],head link[rel="apple-touch-icon"],head link[rel="manifest"]'))
    const manifest=tags.find(e=>e.rel==='manifest').href

@@ -17,9 +17,9 @@ async function verify(mobile,offline){
  await p.goto(offline?url+'all.html':base)
  const act=async n=>mobile?n.tap():n.click()
  const shot=async label=>p.screenshot({path:out+'/'+label+(mobile?'-phone':'')+(offline?'-offline':'')+'.jpg',quality:88})
- assert.deepEqual(await p.locator('#topics a').evaluateAll(ns=>ns.map(n=>n.id)),['bicycle','heart','motor','turbo'])
+ assert.deepEqual(await p.locator('#topics a').evaluateAll(ns=>ns.map(n=>n.id)),['bicycle','heart','motor','turbo','camera'])
  await p.waitForFunction(()=>[...document.images].every(i=>i.complete&&i.naturalWidth))
- assert(!files.some(s=>/^(bicycle|heart|motor|turbo)\.html$/.test(s)))
+ assert(!files.some(s=>/^(bicycle|heart|motor|turbo|camera)\.html$/.test(s)))
  await shot('home')
  if(offline)await act(p.locator('#lang'))
  for(const id of ['motor','turbo']){

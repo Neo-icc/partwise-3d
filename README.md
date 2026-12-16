@@ -4,7 +4,7 @@
 
 由 Stephen 校长手搓
 
-这是一个可扩展的 3D 互动主题目录。首页只显示主题入口。每次从目录选择一个主题后，浏览器才加载相应的互动内容。四个主题各有独立页面和分享地址。
+这是一个可扩展的 3D 互动主题目录。首页只显示主题入口。每次从目录选择一个主题后，浏览器才加载相应的互动内容。五个主题各有独立页面和分享地址。
 
 | 首页入口 | 页面 | 体验建议 |
 | --- | --- | --- |
@@ -12,6 +12,7 @@
 | 02「心脏与血流」 | [heart.html](https://neo-icc.github.io/partwise-3d/heart.html) | 先点「心腔舒缩」，试用慢放和阶段定位。再看「瓣膜开合」和「血氧变化」 |
 | 03「电动汽车电驱」 | [motor.html](https://neo-icc.github.io/partwise-3d/motor.html) | 点「磁场驱动」观察转子，再点「两级减速」比较输入和输出转速。切换「能量回收」看能量反向流动 |
 | 04「涡轮增压发动机」 | [turbo.html](https://neo-icc.github.io/partwise-3d/turbo.html) | 点「四冲程」看活塞做功，用底部按钮定格 1 缸。再点「废气驱动」和「增压进气」看涡轮与压气机的联动 |
+| 05「徕卡 M6 旁轴胶片相机」 | [camera.html](https://neo-icc.github.io/partwise-3d/camera.html) | 把灯塔模型的重影合一，按快门后看模拟冲洗样片，再过片上弦。 |
 
 在任意互动页点左上角「返回首页」可重新选择主题。点击模型、标注或目录支持追加选择，再点移除。使用滚轮或双指捏合缩放，拖动可以转动视角。「清空选择」保留当前观察状态，「全部复原」恢复初始展示。
 
@@ -21,6 +22,10 @@
 - 直列四缸汽油机有 17 组可选部件，缸径与行程均为 86 毫米，点火顺序为 1、3、4、2。以 1 缸做功开始为 0°。曲轴转两圈，凸轮轴转一圈。橙色光点表示废气，蓝色表示新鲜空气。两股气流分开，涡轮和压气机通过共轴传递扭矩。
 - 「工况」调整示例转速，播放倍率单独控制观察速度。1× 时曲轴放慢 112.5 倍，增压器放慢 1,000 倍，涡轮与压气机始终同速。教学模型简化了喷油、气门重叠和增压调节，管路及中冷器布局为观察内部结构作了调整。
 - 「外观」与「剖面」可随时切换。拖动拆解滑块时隐藏流向光点，重新组装后恢复。手机端可以点「查看说明」阅读部件说明和当前演示原理。
+
+## 05 · 旁轴测距与胶片曝光
+
+点「黄斑对焦」观察亮框和重影。按「测距光路」在模型上查看两个窗口。固定场景为 ISO 100、EV 12。比较 1/30 秒与 1/1000 秒的快门慢放。手动拍摄后需要过片。改变光圈再拍一张，点「看样片」即可对照并分别保存最近两次的模拟冲洗效果。点击模型红标可以放大查看 2022 款的 Leitz 签名。镜头内曲面、测距位移和帘幕横越时间等采用教学近似。参数与资料在 [相机课程说明](_source/camera/README.md)。
 
 ## 听讲解
 
@@ -40,7 +45,7 @@
 
 底部中间「下一期想看什么？」可匿名提出新主题、查看排行、搜索相似主题、点 +1 支持。留言是公开的，请勿填入个人资料。同一公网 IP 对每个主题只能投一票，提交提议自动计入本 IP 的一票。投票后按钮显示「已支持」，不能撤回。刷新、连点、换浏览器和提交相同提议都不会额外加票。每个 IP 每 24 小时最多创建 5 个主题。
 
-点右下角「访问」查看独立公网 IP 数、累计页面访问、点击次数、地区分布和匿名编号。一次打开或返回页面计一次访问。每个 IP 只计入一次独立访客，数值不等于实际人数。多人共用网络、移动网络换 IP、离线或者阻断请求都会影响统计。地区以网络服务提供的国家或地区信息为准。
+点右下角「访问」查看独立公网 IP 数、累计页面访问、点击次数和地区分布。一次打开或返回页面计一次访问。每个 IP 只计入一次独立访客，数值不等于实际人数。多人共用网络、移动网络换 IP、离线或者阻断请求都会影响统计。地区以网络服务提供的国家或地区信息为准。
 
 仅在官方线上地址启用共享服务。统计通过服务器使用带密钥的摘要区分 IP，应用数据库不保存完整 IP。页面只发送次数、随机请求编号和用户主动提交的提议或投票，不上传点击目标。页面会在当前标签内暂存未确认的计数以便补发。服务不可用时不影响模型。离线文件不连接这项服务。
 
@@ -63,21 +68,23 @@
 }
 ```
 
-这是新增主题的格式示例，当前目录包含自行车、心脏、电驱和涡轮增压发动机。添加新主题无需修改现有模型。更新已发布的模型时保留网页文件名，已有分享地址就可以继续使用。
+将上一项中的 `featured` 移到最新一课，填入中英文短标题即可切换首页「上新」入口。更新 topics.js 后同步递增首页与发布测试中的版本参数。
+
+这是新增主题的格式示例，当前目录包含自行车、心脏、电驱、涡轮增压发动机和徕卡 M6。添加新主题无需修改现有模型。更新已发布的模型时保留网页文件名，已有分享地址就可以继续使用。
 
 ## 部署
 
-此目录是纯静态站点，无需构建。将 `index.html`、`topics.js`、四个 HTML 互动页面、四个 WebP 封面和八个 `voice-*.mp3` 音轨放在相同目录中。GitHub Pages 可以从主分支根目录发布。站点使用相对路径，可以放到仓库对应的子目录下。
+此目录是纯静态站点，无需构建。将 `index.html`、`topics.js`、五个 HTML 互动页面、五个 WebP 封面和十个 `voice-*.mp3` 音轨放在相同目录中。GitHub Pages 可以从主分支根目录发布。站点使用相对路径，可以放到仓库对应的子目录下。
 
 ### 收藏夹和主屏幕图标
 
-发布时把 `favicon.ico`、`favicon.svg`、`partwise-16.png`、`partwise-32.png`、`apple-touch-icon.png`、`partwise-192.png`、`partwise-512.png` 和 `site.webmanifest` 一起放到页面所在目录。托管平台须优先返回真实图标文件，不能把这些请求重写成首页 HTML。首页和四个互动页共用带内容版本号的图标链接。旧收藏可能需要重新访问原网址后才更新。
+发布时把 `favicon.ico`、`favicon.svg`、`partwise-16.png`、`partwise-32.png`、`apple-touch-icon.png`、`partwise-192.png`、`partwise-512.png` 和 `site.webmanifest` 一起放到页面所在目录。托管平台须优先返回真实图标文件，不能把这些请求重写成首页 HTML。首页和五个互动页共用带内容版本号的图标链接。旧收藏可能需要重新访问原网址后才更新。
 
 `portal-dev/icons.mjs` 负责图标链接及清单。构建时直接复用 `portal-dev/art/`，单文件离线版保留内嵌图标。更换品牌时，使用已安装 sharp 和 ImageMagick 7 的环境运行 `node portal-dev/render-icons.cjs`，从首页标志生成图标，并同步更新各独立页的内嵌图标。
 
 ## 从源码重建和交接
 
-GitHub 仓库的 `_source` 目录保存可编辑源码和测试。根目录的 26 个前端文件可以直接发布。构建使用 Node.js 24、npm 和 Bash。在仓库根目录执行以下命令。
+GitHub 仓库的 `_source` 目录保存可编辑源码和测试。根目录的 30 个前端文件可以直接发布。构建使用 Node.js 24、npm 和 Bash。在仓库根目录执行以下命令。
 
 ```sh
 cd _source
@@ -85,15 +92,17 @@ npm ci
 (cd heart && npm ci)
 bash portal-dev/rebuild.sh
 node engines/check.mjs
+node camera/check.mjs
 node sites/partwise-ideas-neo-icc/test/community.js
 (cd heart && npm test)
 ```
 
-生成的 `partwise-3d/` 是网页版本，`Partwise-3D.html` 是单文件离线版。更新 GitHub Pages 前先验证生成的页面，再将 `partwise-3d/` 的 26 个文件同步回仓库根目录。编辑新主题时请改 `_source/portal-dev/topics.js` 和构建脚本中的资源清单，使下次构建保留改动。
+生成的 `partwise-3d/` 是网页版本，`Partwise-3D.html` 是单文件离线版。更新 GitHub Pages 前先验证生成的页面，再将 `partwise-3d/` 的 30 个文件同步回仓库根目录。编辑新主题时请改 `_source/portal-dev/topics.js` 和构建脚本中的资源清单，使下次构建保留改动。
 
 | 位置（相对于 `_source`） | 用途 |
 | --- | --- |
 | `src/`、`heart/src/`、`heart/anatomy/` | 自行车、心脏、三维模型与运动计算 |
+| `camera/` | 第五课三维机身、测距取景器、胶片输送和快门模型 |
 | `voice/` | 双语讲稿、音轨时间表、讲解顺序、字幕和播放控制 |
 | `engines/` | 电驱和增压发动机的结构、运动计算、中英文说明、交互与测试 |
 | `portal-dev/index.tpl`、`nav.tpl`、`mobile.tpl` | 首页、返回导航、方向提示与大小图切换 |
@@ -102,13 +111,13 @@ node sites/partwise-ideas-neo-icc/test/community.js
 
 ### 更新讲解
 
-日常构建直接复用仓库根目录的 MP3 文件和 `voice/media/` 的采样位置表。讲稿按“标识符 | 中文 | 英文”存储于四个主题的 TXT 文件。修改讲稿后应重新合成对应音轨和位置表，再执行构建。使用 `node voice/check.mjs` 可以用 FFmpeg 逐段验证音频时长、信号电平及部件覆盖。四个主题共有 130 段讲稿，每段配有两种语言。
+日常构建优先复用 `voice/media/` 里的 MP3，缺少时回退至仓库根目录。还需要对应的 `voice/media/` 的采样位置表。讲稿按“标识符 | 中文 | 英文”存储于五个主题的 TXT 文件。修改讲稿后应重新合成对应音轨和位置表，再执行构建。使用 `node voice/check.mjs` 可以用 FFmpeg 逐段验证音频时长、信号电平及部件覆盖。五个主题共有 156 段讲稿，每段配有两种语言。
 
-合成使用 [Kokoro v1.0 多语言模型](https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/kokoro-multi-lang-v1_0.tar.bz2)，普通话使用 zm_yunjian，英语使用 am_onyx。模型无需随网站部署。只有重新合成才需要 Python、`sherpa-onnx==1.13.8`、`numpy==2.2.6` 和支持 libmp3lame 的 FFmpeg。在 `_source` 内解压模型，确认存在 `kokoro-multi-lang-v1_0/model.onnx`，再执行下列命令。请勿提交模型或生成的 wav 缓存目录。
+前四课保留现有 Seed-TTS 音轨。相机课合成使用 [Kokoro v1.0 多语言模型](https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/kokoro-multi-lang-v1_0.tar.bz2)，普通话使用 zm_yunjian，英语使用 am_onyx。模型无需随网站部署。只有重新合成才需要 Python、`sherpa-onnx==1.13.8`、`numpy==2.2.6` 和支持 libmp3lame 的 FFmpeg。在 `_source` 内解压模型，确认存在 `kokoro-multi-lang-v1_0/model.onnx`，再执行下列命令。请勿提交模型或生成的 wav 缓存目录。
 
 ```sh
-python3 voice/record.py zh bicycle heart motor turbo
-python3 voice/record.py en bicycle heart motor turbo
+python3 voice/record.py zh camera
+python3 voice/record.py en camera
 node voice/check.mjs
 bash portal-dev/rebuild.sh
 ```
@@ -117,7 +126,7 @@ bash portal-dev/rebuild.sh
 
 ### 交互测试
 
-在有 Chromium 的 Linux 环境中，进入 `_source/portal-dev/` 后可运行 `node phone-test.mjs`、`node community-check.mjs`、`node power-check.mjs`、`node power-layout.mjs`、`node voice-check.mjs` 和 `node voice-layout.mjs`。通过 `CPU_RENDER=1 node power-check.mjs` 可验证软件渲染与离线版。默认使用本地页面和内存数据库，不向公开排行榜写入测试内容。
+在有 Chromium 的 Linux 环境中，进入 `_source/portal-dev/` 后可运行 `node camera-check.mjs`、`node phone-test.mjs`、`node community-check.mjs`、`node power-check.mjs`、`node power-layout.mjs`、`node voice-check.mjs` 和 `node voice-layout.mjs`。通过 `CPU_RENDER=1 node power-check.mjs` 可验证软件渲染与离线版。默认使用本地页面和内存数据库，不向公开排行榜写入测试内容。
 
 **迁移到其他网址时**，三维页面可直接复用。共享投票及统计需要单独运行 Worker 和数据库。GitHub Pages 只托管静态文件。请同步配置 `metrics.tpl` 的网页来源、路径和接口地址，以及 `worker/index.js` 的准确来源和首页地址。不要使用通配符。服务端在托管平台绑定 `DB`、设置机密 `IP_PEPPER`，新库应用 `drizzle/` 中的 SQL 迁移。沿用历史记录需保留原数据库和原密钥。仓库不包含线上记录、密钥和账号凭据。
 
@@ -125,12 +134,12 @@ bash portal-dev/rebuild.sh
 
 ## 发布后检查
 
-- 在未登录 GitHub 的浏览器中访问首页。确认第一行是自行车和心脏，第二行是电驱和涡轮增压发动机，点击卡片或按钮只打开相应主题。
-- 逐一直接打开四个互动页地址并刷新，检查返回首页、切换主题、语言、模型显示和控制器。
+- 在未登录 GitHub 的浏览器中访问首页。确认第一行是自行车和心脏，第二行是电驱和涡轮增压发动机，第三行是徕卡 M6，点击卡片或按钮只打开相应主题。
+- 逐一直接打开五个互动页地址并刷新，检查返回首页、切换主题、语言、模型显示和控制器。
 - 测试手机竖屏和横屏。依次触发各个联动演示、调速和暂停，验证多选、透视、独立查看、清空和复原。
 - 开启讲解，检查暂停、继续、停止、语言切换和字幕。检查全部音轨能以音频类型正常加载，断网后验证单文件离线版。
 - 若服务对象位于中国大陆，请从目标网络实测。GitHub Pages 的连通性会受地区、运营商和时段影响。
 
 ## 适用范围
 
-四套模型用于解释结构和原理。心脏运动、心室容积和循环输运时间采用教学示意，不用于临床诊断。自行车和汽车的部件与运动模型不用于生产加工。前端所用 Three.js、Lucide 和 Inter 的许可声明内嵌在相应页面中。
+五套模型用于解释结构和原理。心脏运动、心室容积和循环输运时间采用教学示意，不用于临床诊断。自行车和汽车的部件与运动模型不用于生产加工。前端所用 Three.js、Lucide 和 Inter 的许可声明内嵌在相应页面中。
