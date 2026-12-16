@@ -1,102 +1,387 @@
 {
  "pistons": [
   1200,
-  130176
+  130725,
+  [
+   [
+    "Expanding gas pushes the piston down.",
+    0.175,
+    2.535
+   ],
+   [
+    "The rings seal the gap along the cylinder wall.",
+    2.895,
+    5.355
+   ]
+  ]
  ],
  "rods": [
-  137376,
-  121900
+  137925,
+  123336,
+  [
+   [
+    "The top of the connecting rod follows the piston.",
+    0.002,
+    2.432
+   ],
+   [
+    "The other end turns the crankshaft.",
+    2.807,
+    4.982
+   ]
+  ]
  ],
  "crank": [
-  265276,
-  140544
+  267261,
+  122625,
+  [
+   [
+    "Notice the offset crank pin.",
+    0.105,
+    1.755
+   ],
+   [
+    "The connecting rod pushes here, turning the crankshaft.",
+    2.18,
+    5.109
+   ]
+  ]
  ],
  "flywheel": [
-  411820,
-  125568
+  395886,
+  122188,
+  [
+   [
+    "The flywheel stores energy as it spins, smoothing the interval between power strokes.",
+    0.145,
+    5.091
+   ]
+  ]
  ],
  "timing": [
-  543388,
-  133623
+  524074,
+  135360,
+  [
+   [
+    "The timing drive links the shafts.",
+    0.095,
+    2.095
+   ],
+   [
+    "The camshafts turn once for every two turns of the crankshaft.",
+    2.26,
+    5.515
+   ]
+  ]
  ],
  "cams": [
-  683011,
-  158976
+  665434,
+  157403,
+  [
+   [
+    "One camshaft controls intake, the other exhaust.",
+    0.005,
+    3.215
+   ],
+   [
+    "Each lobe presses a valve open as it turns.",
+    3.671,
+    6.185
+   ]
+  ]
  ],
  "valves": [
-  847987,
-  111115
+  828837,
+  126144,
+  [
+   [
+    "The cam opens the valve.",
+    0.115,
+    1.645
+   ],
+   [
+    "The spring returns it to its seat to seal the cylinder.",
+    2.08,
+    5.195
+   ]
+  ]
  ],
  "plugs": [
-  965102,
-  139182
+  960981,
+  149615,
+  [
+   [
+    "Near the end of compression, the spark plug ignites the mixture.",
+    0.105,
+    3.595
+   ],
+   [
+    "Pressure rises inside the cylinder.",
+    4.14,
+    6.205
+   ]
+  ]
  ],
  "manifold": [
-  1110284,
-  154368
+  1116596,
+  152449,
+  [
+   [
+    "The exhaust valve opens as the piston rises.",
+    0.025,
+    2.715
+   ],
+   [
+    "The manifold gathers the hot gases and feeds the turbine.",
+    2.98,
+    6.235
+   ]
+  ]
  ],
  "turbine": [
-  1270652,
-  139968
+  1275045,
+  154368,
+  [
+   [
+    "Hot exhaust expands through the turbine and spins its blades.",
+    0.065,
+    3.615
+   ],
+   [
+    "The gas then leaves through the exhaust pipe.",
+    3.88,
+    5.915
+   ]
+  ]
  ],
  "shaft": [
-  1416620,
-  173376
+  1435413,
+  154368,
+  [
+   [
+    "This shaft links the turbine to the compressor.",
+    0.0,
+    2.555
+   ],
+   [
+    "They spin at the same speed, but the gases stay separate.",
+    2.96,
+    6.025
+   ]
+  ]
  ],
  "compressor": [
-  1595996,
-  177837
+  1595781,
+  172051,
+  [
+   [
+    "The compressor draws in fresh air.",
+    0.125,
+    1.945
+   ],
+   [
+    "Its blades accelerate the air, then a widening passage turns speed into pressure.",
+    2.4,
+    7.035
+   ]
+  ]
  ],
  "cooler": [
-  1779833,
-  122739
+  1773832,
+  123986,
+  [
+   [
+    "Compression heats the air.",
+    0.105,
+    1.685
+   ],
+   [
+    "The intercooler removes heat, making the air denser.",
+    2.04,
+    5.166
+   ]
+  ]
  ],
  "intake": [
-  1908572,
-  128803
+  1903818,
+  120384,
+  [
+   [
+    "The intake manifold distributes cooled air to each cylinder as its inlet valve opens.",
+    0.105,
+    4.875
+   ]
+  ]
  ],
  "head": [
-  2043375,
-  118238
+  2030202,
+  125695,
+  [
+   [
+    "The cylinder head closes the top of each cylinder.",
+    0.055,
+    2.805
+   ],
+   [
+    "It holds the valves and spark plugs.",
+    3.18,
+    5.155
+   ]
+  ]
  ],
  "block": [
-  2167613,
-  152324
+  2161897,
+  159552,
+  [
+   [
+    "The engine block supports the crankshaft.",
+    0.195,
+    2.435
+   ],
+   [
+    "The liners give each piston a smooth surface to slide against.",
+    2.74,
+    6.235
+   ]
+  ]
  ],
  "pan": [
-  2325937,
-  117668
+  2327449,
+  113695,
+  [
+   [
+    "The oil pan collects returning oil so the pump can send it back to the moving parts.",
+    0.125,
+    4.675
+   ]
+  ]
  ],
  "draw": [
-  2449605,
-  116837
+  2447144,
+  129626,
+  [
+   [
+    "Watch cylinder one.",
+    0.135,
+    1.235
+   ],
+   [
+    "The inlet valve opens and the falling piston draws in fresh air.",
+    1.66,
+    5.255
+   ]
+  ]
  ],
  "squeeze": [
-  2572442,
-  100167
+  2582770,
+  106560,
+  [
+   [
+    "Both valves close.",
+    0.0,
+    1.355
+   ],
+   [
+    "The piston rises and compresses the mixture.",
+    1.825,
+    4.315
+   ]
+  ]
  ],
  "fire": [
-  2678609,
-  159552
+  2695330,
+  151970,
+  [
+   [
+    "A spark ignites the mixture.",
+    0.055,
+    1.655
+   ],
+   [
+    "Expanding gas drives the piston down, turning the crankshaft through the connecting rod.",
+    2.04,
+    6.255
+   ]
+  ]
  ],
  "out": [
-  2844161,
-  107221
+  2853300,
+  122356,
+  [
+   [
+    "The exhaust valve opens.",
+    0.075,
+    1.795
+   ],
+   [
+    "The rising piston pushes the spent gases out.",
+    2.225,
+    5.075
+   ]
+  ]
  ],
  "spin": [
-  2957382,
-  103603
+  2981656,
+  106715,
+  [
+   [
+    "Follow the orange dots.",
+    0.021,
+    1.321
+   ],
+   [
+    "Hot exhaust gas spins the turbine blades.",
+    1.846,
+    4.421
+   ]
+  ]
  ],
  "link": [
-  3066985,
-  124032
+  3094371,
+  120960,
+  [
+   [
+    "The turbine turns a shared shaft.",
+    0.205,
+    2.195
+   ],
+   [
+    "At the other end, the compressor spins with it.",
+    2.6,
+    4.955
+   ]
+  ]
  ],
  "boost": [
-  3197017,
-  135360
+  3221331,
+  139844,
+  [
+   [
+    "The blue dots are fresh air.",
+    0.024,
+    1.714
+   ],
+   [
+    "The compressor raises its pressure, and the intercooler cools it.",
+    2.204,
+    5.827
+   ]
+  ]
  ],
  "more": [
-  3338377,
-  130176
+  3367175,
+  134235,
+  [
+   [
+    "More oxygen can now enter each cylinder.",
+    0.008,
+    2.268
+   ],
+   [
+    "With more fuel, the engine can deliver more power.",
+    2.693,
+    5.388
+   ]
+  ]
  ]
 }

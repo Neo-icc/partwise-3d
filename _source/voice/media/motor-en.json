@@ -1,78 +1,281 @@
 {
  "supply": [
   1200,
-  94221
+  93970,
+  [
+   [
+    "The orange cables carry direct current from the battery to the inverter.",
+    0.155,
+    3.915
+   ]
+  ]
  ],
  "inverter": [
-  101421,
-  122189
+  101170,
+  120748,
+  [
+   [
+    "The inverter rapidly switches the battery supply to produce three phases of alternating current.",
+    0.0,
+    5.031
+   ]
+  ]
  ],
  "phases": [
-  229610,
-  132100
+  227918,
+  122384,
+  [
+   [
+    "These three copper bars connect the inverter to the motor.",
+    0.0,
+    2.995
+   ],
+   [
+    "Each carries one phase of current.",
+    3.425,
+    5.035
+   ]
+  ]
  ],
  "windings": [
-  367710,
-  149760
+  356302,
+  158976,
+  [
+   [
+    "The copper coils stay still.",
+    0.155,
+    1.835
+   ],
+   [
+    "Three alternating currents work together to produce a rotating magnetic field.",
+    2.34,
+    6.435
+   ]
+  ]
  ],
  "stator": [
-  523470,
-  164160
+  521278,
+  152645,
+  [
+   [
+    "The stator core guides the magnetic field.",
+    0.135,
+    2.535
+   ],
+   [
+    "Thin steel layers reduce heating from circulating currents.",
+    3.04,
+    6.36
+   ]
+  ]
  ],
  "rotor": [
-  693630,
-  114318
+  679923,
+  109933,
+  [
+   [
+    "Permanent magnets on the rotor follow the spinning field, turning the input shaft.",
+    0.0,
+    4.464
+   ]
+  ]
  ],
  "input": [
-  813948,
-  163541
+  795856,
+  149671,
+  [
+   [
+    "The input gear turns with the motor.",
+    0.0,
+    1.855
+   ],
+   [
+    "Its eighteen teeth drive fifty four, reducing speed to one third.",
+    2.34,
+    6.195
+   ]
+  ]
  ],
  "counter": [
-  983489,
-  154368
+  951527,
+  157794,
+  [
+   [
+    "Both gears on the middle shaft turn together.",
+    0.0,
+    2.372
+   ],
+   [
+    "Its smaller gear drives the large final gear for a second reduction.",
+    2.722,
+    6.402
+   ]
+  ]
  ],
  "diff": [
-  1143857,
-  131937
+  1115321,
+  123587,
+  [
+   [
+    "The final gear drives the differential.",
+    0.0,
+    2.324
+   ],
+   [
+    "In a bend, it lets the outside wheel turn faster.",
+    2.329,
+    5.149
+   ]
+  ]
  ],
  "output": [
-  1281794,
-  148245
+  1244908,
+  156058,
+  [
+   [
+    "The two axle shafts deliver torque to the wheels.",
+    0.095,
+    2.895
+   ],
+   [
+    "In this straight line example, both turn at the same speed.",
+    3.3,
+    6.475
+   ]
+  ]
  ],
  "body": [
-  1436039,
-  138529
+  1406966,
+  154191,
+  [
+   [
+    "The motor housing holds the stator and supports the bearings.",
+    0.088,
+    3.388
+   ],
+   [
+    "It also carries heat away from the windings.",
+    3.838,
+    6.068
+   ]
+  ]
  ],
  "case": [
-  1580568,
-  114415
+  1567157,
+  126463,
+  [
+   [
+    "The gearbox housing keeps the shafts the right distance apart so their teeth mesh smoothly.",
+    0.105,
+    5.269
+   ]
+  ]
  ],
  "feed": [
-  1700983,
-  139028
+  1699620,
+  128633,
+  [
+   [
+    "Energy comes from the battery.",
+    0.047,
+    1.457
+   ],
+   [
+    "The inverter supplies three alternating currents to the copper coils.",
+    1.792,
+    5.187
+   ]
+  ]
  ],
  "magnet": [
-  1846011,
-  143102
+  1834253,
+  149693,
+  [
+   [
+    "The coils create a rotating field that pulls the rotor around, converting electrical energy into motion.",
+    0.011,
+    6.141
+   ]
+  ]
  ],
  "ratio": [
-  1995113,
-  158283
+  1989946,
+  149760,
+  [
+   [
+    "Two gear stages trade speed for torque.",
+    0.115,
+    2.595
+   ],
+   [
+    "For every nine turns of the motor, the axles turn once.",
+    3.04,
+    6.035
+   ]
+  ]
  ],
  "second": [
-  2159396,
-  163584
+  2145706,
+  149184,
+  [
+   [
+    "Now look at the second stage.",
+    0.075,
+    1.605
+   ],
+   [
+    "Twenty teeth drive sixty, cutting speed by another factor of three.",
+    1.98,
+    5.915
+   ]
+  ]
  ],
  "coast": [
-  2328980,
-  142767
+  2300890,
+  149877,
+  [
+   [
+    "During braking, the wheels still turn forward.",
+    0.145,
+    2.895
+   ],
+   [
+    "Now they drive the motor through the axles and gears.",
+    3.205,
+    6.195
+   ]
+  ]
  ],
  "generate": [
-  2477747,
-  151152
+  2456767,
+  153488,
+  [
+   [
+    "The spinning rotor induces a voltage in the coils.",
+    0.015,
+    2.915
+   ],
+   [
+    "The motor generates electricity and resists the motion.",
+    3.335,
+    6.265
+   ]
+  ]
  ],
  "return": [
-  2634899,
-  139125
+  2616255,
+  144433,
+  [
+   [
+    "Follow the dots back.",
+    0.115,
+    1.435
+   ],
+   [
+    "The inverter converts the current back to direct current to recharge the battery.",
+    1.82,
+    6.018
+   ]
+  ]
  ]
 }

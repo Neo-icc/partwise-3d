@@ -13,9 +13,11 @@ export function voiceBook(topic){
   const sha=createHash('sha256').update(bytes).digest('hex').slice(0,12)
   const table=JSON.parse(read('media/'+id+'.json')),clips={}
   for(const row of lines){
-   const [offset,length]=table[row[0]]
+   const [offset,length,segs]=table[row[0]]
    if(!row[i+1]||length<=0||clips[row[0]])throw Error('Invalid narration '+id+' '+row[0])
-   clips[row[0]]=[row[i+1],offset/24000,length/24000]
+   const clip=[row[i+1],offset/24000,length/24000]
+   if(Array.isArray(segs)&&segs.length)clip.push(segs)
+   clips[row[0]]=clip
   }
   files.push(bytes.toString('base64'))
   book.tracks.push({name,sha,clips})

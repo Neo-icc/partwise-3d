@@ -58,7 +58,7 @@ def synth_one(api_key: str, voice: str, text: str, lang: str) -> bytes:
             "similarity_boost": True,
             "fidelity_boost": True,
         },
-        "enable_subtitle": False,
+        "enable_subtitle": True,
     }
     import urllib.request
     import urllib.error
@@ -77,6 +77,7 @@ def synth_one(api_key: str, voice: str, text: str, lang: str) -> bytes:
             with urllib.request.urlopen(req, timeout=120) as resp:
                 raw = resp.read().decode("utf-8", "replace")
             audio_parts = []
+            align = []
             err = None
             for line in raw.splitlines():
                 line = line.strip()
@@ -88,13 +89,20 @@ def synth_one(api_key: str, voice: str, text: str, lang: str) -> bytes:
                     continue
                 if ev.get("event") == "audio" and ev.get("audio"):
                     audio_parts.append(ev["audio"])
+                elif ev.get("event") == "alignment":
+                    words = [w for w in (ev.get("words") or []) if isinstance(w, dict)]
+                    starts = [float(w.get("startTime", 0)) for w in words if w.get("startTime") is not None]
+                    ends = [float(w.get("endTime", 0)) for w in words if w.get("endTime") is not None]
+                    if starts and ends:
+                        align.append({"text": (ev.get("text") or "").strip(), "start": min(starts), "end": max(ends)})
                 elif ev.get("event") == "error":
                     err = ev.get("error") or ev
             if err:
                 raise RuntimeError("Seed-TTS error: " + json.dumps(err, ensure_ascii=False)[:400])
             if not audio_parts:
                 raise RuntimeError("Seed-TTS returned no audio")
-            return base64.b64decode("".join(audio_parts))
+            align.sort(key=lambda a: a["start"])
+            return base64.b64decode("".join(audio_parts)), align
         except Exception as e:
             last_err = e
             if attempt < 3:
@@ -111,7 +119,7 @@ def decode_24k(mp3: bytes) -> np.ndarray:
     return x
 
 
-def normalize(raw: np.ndarray) -> bytes:
+def normalize(raw: np.ndarray):
     x = raw.astype(np.float32)
     assert np.isfinite(x).all()
     n = len(x)
@@ -119,7 +127,9 @@ def normalize(raw: np.ndarray) -> bytes:
     edges = np.nonzero(np.abs(x) > 0.004)[0]
     if len(edges) == 0:
         raise ValueError("silent clip")
-    x = x[max(0, edges[0] - 1500): min(len(x), edges[-1] + 4000)]
+    start_i = max(0, edges[0] - 1500)
+    end_i = min(len(x), edges[-1] + 4000)
+    x = x[start_i:end_i]
     active = x[np.abs(x) > 0.008]
     rms = float(np.sqrt((active ** 2).mean())) if len(active) else 0.0
     # Target active RMS ~0.225 (about +5.6 dB vs before, ~2x amplitude), then soft-knee limit peaks near full scale
@@ -134,7 +144,7 @@ def normalize(raw: np.ndarray) -> bytes:
     if len(x) > 480:
         x[:240] *= fade
         x[-240:] *= fade[::-1]
-    return (np.clip(x, -1, 1) * 32767).astype("<i2").tobytes()
+    return (np.clip(x, -1, 1) * 32767).astype("<i2").tobytes(), start_i / RATE, len(x) / RATE
 
 
 def build_track(topic: str, lang_idx: int, lang_code: str, lines, api_key: str, voice: str, out_dir: Path, workers: int):
@@ -151,31 +161,43 @@ def build_track(topic: str, lang_idx: int, lang_code: str, lines, api_key: str, 
 
     def work(item):
         key, text, token = item
-        cache_file = cache / f"{token}.mp3"
-        if cache_file.exists() and cache_file.stat().st_size > 500:
-            return key, text, cache_file.read_bytes()
-        audio = synth_one(api_key, voice, text, lang_code)
+        cache_file = cache / f"{token}.sub.mp3"
+        align_file = cache / f"{token}.sub.json"
+        if cache_file.exists() and cache_file.stat().st_size > 500 and align_file.exists():
+            return key, text, cache_file.read_bytes(), json.loads(align_file.read_text(encoding="utf-8"))
+        audio, align = synth_one(api_key, voice, text, lang_code)
         cache_file.write_bytes(audio)
-        return key, text, audio
+        align_file.write_text(json.dumps(align, ensure_ascii=False), encoding="utf-8")
+        return key, text, audio, align
 
     results = {}
     done = 0
     with ThreadPoolExecutor(max_workers=workers) as ex:
         futs = [ex.submit(work, t) for t in tasks]
         for fut in as_completed(futs):
-            key, text, audio = fut.result()
-            pcm = normalize(decode_24k(audio))
-            results[key] = pcm
+            key, text, audio, align = fut.result()
+            pcm, trim_start, clip_dur = normalize(decode_24k(audio))
+            segs = []
+            for a in align:
+                st = max(0.0, float(a["start"]) - trim_start)
+                en = min(clip_dur, float(a["end"]) - trim_start)
+                s_text = (a.get("text") or "").strip()
+                if s_text and en - st > 0.06:
+                    if segs and st < segs[-1][2]:
+                        st = segs[-1][2]
+                    if en - st > 0.05:
+                        segs.append([s_text, round(st, 3), round(en, 3)])
+            results[key] = (pcm, segs)
             done += 1
-            print(f"{out_name} {done}/{len(tasks)} {key} {len(pcm) / 2 / RATE:.2f}s", flush=True)
+            print(f"{out_name} {done}/{len(tasks)} {key} {len(pcm) / 2 / RATE:.2f}s segs={len(segs)}", flush=True)
 
     data = bytearray()
     records = {}
     for line in lines:
         key = line.split("|", 2)[0]
-        pcm = results[key]
+        pcm, segs = results[key]
         data.extend(bytes(LEAD))
-        records[key] = [len(data) // 2, len(pcm) // 2]
+        records[key] = [len(data) // 2, len(pcm) // 2, segs]
         data.extend(pcm)
         data.extend(bytes(TAIL))
 
