@@ -84,7 +84,9 @@ function update(o){
  $('stage').style.setProperty('--floor',1-o.progress)
  if(ui.labels)layoutTags(o)
  if(turbo){
-  const s=state(o.angle,0),deg=Math.floor(s.phase/Math.PI*180)
+  const s=state(o.angle,0)
+  // Mid-stroke presets can be a fraction of an ulp below the intended degree.
+  const deg=Math.min(719,Math.floor(s.phase*180/Math.PI+1e-9))
   txt($('degree'),deg+'° / 720°')
   if(s.stroke!==lastStage){
    lastStage=s.stroke

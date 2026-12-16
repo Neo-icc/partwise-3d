@@ -88,7 +88,7 @@ async function verify(mobile,offline){
    for(const [i,a] of [[2,450],[3,630],[0,90],[1,270]]){
     await act(q.locator('[data-phase="'+i+'"]'));await wait()
     const deg=Number((await n('degree').innerText()).split('°')[0])
-    assert(Math.abs(deg-a)<=1);await pressed('play',false)
+    assert.equal(deg,a);await pressed('play',false)
    }
    await shot('valves')
   }else{

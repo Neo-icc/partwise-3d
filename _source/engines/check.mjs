@@ -34,6 +34,34 @@ console.log('PASS 720 crank samples, piston motion, 86 mm stroke, valve clearanc
 for(const id of ['motor','turbo']){
  const {create}=await import('./'+id+'.js')
  const scene=new T.Scene(),model=create(scene),list=LESSONS[id].list
+ if(id==='turbo'){
+  // Look down both ports with the covers cut away. Check that the wheel is
+  // visible and that the impellers turn together in world space.
+  for(const [key,sign] of [['turbine',-1],['compressor',1]]){
+   const wheel=scene.getObjectByName(key+'-wheel')
+   const root=model.parts.find(p=>p.id===key).root
+   const meshes=[],rotating=new Set()
+   wheel.traverse(n=>rotating.add(n))
+   root.traverse(n=>{
+    if(!n.isMesh)return
+    for(let a=n;a;a=a.parent)if(a.userData.layer)return
+    meshes.push(n)
+   })
+   for(const angle of [0,.91,1.73]){
+    model.update(0,60,1,true,angle)
+    scene.updateMatrixWorld(true)
+    const axis=new T.Vector3(1,0,0).transformDirection(wheel.matrixWorld)
+    near(axis.x,Math.cos(angle)*sign)
+    near(axis.y,Math.sin(angle)*sign)
+    for(let i=0;i<16;i++){
+     const a=i*Math.PI/8
+     const ray=new T.Raycaster(new T.Vector3(30+2.2*Math.cos(a),15+2.2*Math.sin(a),sign*22),new T.Vector3(0,0,-sign))
+     assert(rotating.has(ray.intersectObjects(meshes,false)[0]?.object),key+' port obstructed')
+    }
+   }
+  }
+  console.log('PASS shared shaft direction and 96 cutaway sight lines to both impellers')
+ }
  assert.deepEqual(model.parts.map(p=>p.id).sort(),list.map(x=>x[0]).sort())
  for(const d of LESSONS[id].demos)for(const key of d[2].split(' '))assert(list.some(r=>r[0]===key))
  for(const item of list)assert(item[3].length>16&&item[4].length>30)

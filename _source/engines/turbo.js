@@ -244,11 +244,15 @@ export function create(scene){
  }
  // Hot and cold scrolls share a shaft, never a gas duct.
  const tc=group(turbine,30,15,-7),cc=group(compressor,30,15,7)
- scroll(tc,0x96513b,true);scroll(cc,0x6e96b2,false)
- const hotWheel=impeller(tc,true);hotWheel.rotation.y=PI
+ // Rotate the complete hot end about the centre of the wheel, including the
+ // translations of the back plate, shroud and machined lip.
+ const hotEnd=group(tc)
+ hotEnd.rotation.y=PI
+ scroll(hotEnd,0x96513b,true);scroll(cc,0x6e96b2,false)
+ const hotWheel=impeller(hotEnd,true)
  const coldWheel=impeller(cc,false)
- const tcCase=tc.children.slice(0,-1)
- for(const node of tcCase.slice(1))node.rotateOnWorldAxis(new T.Vector3(0,1,0),PI)
+ hotWheel.name='turbine-wheel'
+ coldWheel.name='compressor-wheel'
  const spindle=group(linkage,30,15,0)
  cyl(spindle,C.gold,.57,16,0,0,0,'z',18)
  box(spindle,C.iron,1.23,1.54,4.21,0,0,0,.23)
