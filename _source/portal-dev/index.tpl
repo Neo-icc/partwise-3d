@@ -121,9 +121,9 @@ html:lang(en) h1{padding-left:0}
 @media(max-height:560px) and (max-width:590px) and (orientation:landscape){.open span{display:none}.cardbottom{margin:0 9px}.open{padding:0 7px;height:27px}h2{font-size:15px}}
 #motor{--tint:#f7f9fc;--tone:#d16c19}
 #turbo{--tint:#f0f7fa;--tone:#13708b}
-#plane{--tone:#26779d;--tint:#e6f3fc}
-#rocket{--tone:#e35534;--tint:#e6edf8}
-#emotion{--tone:#c83c56;--tint:#fff0ec}
+#plane{--tone:#26779d;--tint:#f7f9fc}
+#rocket{--tone:#e35534;--tint:#f7f9fc}
+#emotion{--tone:#c83c56;--tint:#f7f9fc}
 #plane img,#rocket img,#emotion img{filter:drop-shadow(0 12px 10px #2137431d)}
 #camera{--tone:#d02e25}
 #camera img,#motor img,#turbo img{filter:drop-shadow(0 11px 9px #20304817)}
