@@ -1,0 +1,166 @@
+{
+ "list": [
+  [
+   "fairing",
+   "整流罩",
+   "Payload fairing",
+   "整流罩在稠密大气中保护载荷。热流和气动载荷足够小时，两半外壳向外分开。",
+   "The fairing protects the payload in dense air. Its two halves separate once heating and aerodynamic loads are low enough.",
+   true
+  ],
+  [
+   "payload",
+   "卫星",
+   "Satellite",
+   "入轨后，卫星与上面级分离，展开太阳翼。此时它已经有了很大的水平速度。",
+   "After orbit insertion the satellite separates and unfolds its solar panels. It already has a large horizontal speed.",
+   true
+  ],
+  [
+   "adapter",
+   "载荷适配器",
+   "Payload adapter",
+   "锥形适配器连接卫星和上面级，传递发射载荷，直到分离装置释放卫星。",
+   "The conical adapter connects the spacecraft to the upper stage. It carries launch loads until the satellite is released.",
+   true
+  ],
+  [
+   "upper",
+   "第二级箭体",
+   "Upper stage",
+   "第二级把载荷继续加速。接近入轨时，增加水平速度比单纯增加高度更重要。",
+   "The upper stage accelerates the payload. Near orbit, gaining horizontal speed matters more than simply gaining altitude.",
+   true
+  ],
+  [
+   "upperTank",
+   "二级贮箱",
+   "Upper tanks",
+   "上面级独立携带燃料和氧化剂，离开大气后仍能工作。蓝色和金色用于区分两种液体。",
+   "The upper stage carries its own fuel and oxidizer, so it can operate in space. Blue and gold distinguish the liquids.",
+   true
+  ],
+  [
+   "vac",
+   "真空发动机",
+   "Vacuum engine",
+   "周围气压很低时，较大的喷管允许燃气进一步膨胀，把更多热能转为定向运动。",
+   "At low ambient pressure, the large nozzle lets the hot gas expand further and convert more energy into directed motion.",
+   true
+  ],
+  [
+   "ring",
+   "级间段",
+   "Interstage",
+   "级间段连接两级，并为第二级喷管留出空间。分离后，它随第一级离开。",
+   "The interstage joins the stages and surrounds the upper engine bell. Here it departs with the first stage.",
+   true
+  ],
+  [
+   "lower",
+   "第一级箭体",
+   "First stage",
+   "第一级承担起飞和初段加速。用完大部分推进剂后，抛下空箭体可以减轻后续负担。",
+   "The first stage lifts and accelerates the stack. Dropping the spent structure means less mass to accelerate later.",
+   true
+  ],
+  [
+   "oxygen",
+   "液氧贮箱",
+   "Oxidizer tank",
+   "燃烧需要氧化剂。这枚火箭携带液氧，因此不必从周围空气中吸取氧气。",
+   "Combustion needs an oxidizer. This rocket carries liquid oxygen and does not need to draw oxygen from the air.",
+   true
+  ],
+  [
+   "fuel",
+   "燃料贮箱",
+   "Fuel tank",
+   "这里以煤油为燃料。它与液氧分开储存，工作时两者分别送往发动机。",
+   "This example uses kerosene. It stays separate from the liquid oxygen until both are delivered to the engines.",
+   true
+  ],
+  [
+   "chamber",
+   "燃烧室",
+   "Chambers",
+   "燃料和氧化剂在燃烧室释放化学能，形成高温高压的燃气。",
+   "Fuel and oxidizer release chemical energy in the chamber, producing hot gas at high pressure.",
+   true
+  ],
+  [
+   "nozzle",
+   "一级喷管",
+   "Nozzle cluster",
+   "燃气从喷管向下高速排出。火箭向上获得动量，无需借助周围空气。",
+   "Exhaust carries momentum downward. The rocket gains upward momentum even when there is no air to push against.",
+   true
+  ],
+  [
+   "gimbal",
+   "推力矢量机构",
+   "Gimbals",
+   "发动机绕支点小幅偏转，让推力作用线偏离重心，产生改变姿态的力矩。",
+   "The engines pivot slightly. Moving the thrust line away from the centre of mass creates a turning moment.",
+   true
+  ]
+ ],
+ "demos": [
+  [
+   "发射到入轨",
+   "Full mission",
+   "lower upper payload",
+   "跟随一枚两级火箭，从点火到释放卫星。拖动时间轴，重看分级、抛罩和入轨。",
+   "Follow a two-stage rocket from ignition to satellite release. Scrub the timeline to revisit staging, fairing separation and orbit insertion."
+  ],
+  [
+   "点火与起飞",
+   "Liftoff",
+   "nozzle chamber",
+   "发动机点火，排气向下。当推力超过重量并解除地面约束，火箭开始上升。",
+   "The engines ignite and gas flows down. Once thrust exceeds weight and the restraints release, the vehicle rises."
+  ],
+  [
+   "穿越大气层",
+   "Ascent",
+   "gimbal lower",
+   "上升时空气逐渐稀薄，阻力同时还取决于速度。火箭逐步转向，开始积累水平速度。",
+   "Air thins with altitude, but drag also depends on speed. The rocket gradually pitches over to build horizontal velocity."
+  ],
+  [
+   "一级分离",
+   "Staging",
+   "ring vac lower",
+   "一级关机，级间连接释放。拉开距离后，第二级发动机点火，继续推动载荷。",
+   "First-stage engines shut down and the connection releases. Once clear, the upper engine ignites and accelerates the payload."
+  ],
+  [
+   "抛整流罩",
+   "Fairing",
+   "fairing payload",
+   "飞出稠密大气后，整流罩沿接缝分成两半。卫星仍通过适配器连接第二级。",
+   "Above the dense atmosphere, the fairing splits along its seam. The satellite remains attached to the upper stage."
+  ],
+  [
+   "入轨与释放",
+   "Deployment",
+   "adapter payload upper",
+   "上面级沿近水平的方向加速。达到所需轨道后关机，再释放卫星，展开太阳翼。",
+   "The upper stage accelerates almost horizontally, shuts down at the target orbit, then releases the satellite to unfold its arrays."
+  ],
+  [
+   "真空还能飞吗",
+   "Vacuum test",
+   "vac upperTank",
+   "把周围气压调到零。外部听不到轰鸣，但喷气仍在继续，火箭仍然获得推力。",
+   "Set ambient pressure to zero. The roar cannot travel through a vacuum, yet exhaust still leaves the nozzle and produces thrust."
+  ],
+  [
+   "为什么不掉下去",
+   "Orbit lab",
+   "payload",
+   "卫星一直在向地球自由落体。速度合适时，地面弯走的程度和它下落的程度相当。",
+   "A satellite continually falls toward Earth. At the right sideways speed, Earth curves away beneath it as fast as it falls."
+  ]
+ ]
+}

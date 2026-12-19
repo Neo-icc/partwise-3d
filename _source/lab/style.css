@@ -1,0 +1,108 @@
+#stage:before{display:none}
+#app[data-topic=rocket] #viewer{background:radial-gradient(ellipse,#e2effa66,transparent 69%)}
+#app[data-topic=emotion] #viewer{background:radial-gradient(ellipse,#f9eae755,transparent 70%)}
+#demos{margin:16px 0;gap:6px}
+#demos button{min-height:clamp(33px,4.65vh,46px)}
+#rail{padding-top:clamp(12px,3vh,37px)}
+#title{font-size:clamp(24px,2.1vw,34px)}
+#app.selected #demos{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+#app.selected #demos button{min-height:32px;gap:4px;font-size:12px;padding:0 3px}
+#app.selected #demos svg{display:none}
+#deck #load{flex:.93;min-width:160px;max-width:220px}
+#deck #middle{min-width:145px}
+#setting{font-size:13px;background:#fff2ed;border-radius:6px;color:#bd3a24;border:0;min-height:25px;font-weight:640;max-width:67%;padding:1px 4px}
+#phaseLine{min-height:25px}
+#phase{overflow:hidden;text-overflow:ellipsis}
+#contexts{position:absolute;top:13px;left:8px;display:flex;flex-direction:column;gap:5px}
+#contexts button{font-size:12px;padding:4px 12px;border:1px solid #dde0e4;background:#fff;border-radius:20px}
+#contexts button[aria-pressed=true]{background:#1e242c;color:white}
+#tool-note{font-size:11px}
+#legend{pointer-events:none}
+#app #rail #story p{color:#374454;font-size:13px;line-height:1.74}
+#demos button span{overflow:hidden;text-overflow:ellipsis}
+@media(min-width:961px){#deck #values{min-width:147px}#deck{gap:clamp(12px,1.36vw,30px)}}
+@media(max-width:1120px){#deck #load{min-width:125px}#setting{font-size:11px}#phaseLine,#percent{font-size:11px}#load #percent{font-size:10px}}
+@media(orientation:portrait) and (max-width:960px){
+ #title{font-size:21px}#rail{padding-top:6px}
+ #app #demos,#app.selected #demos{display:flex;overflow:auto;touch-action:pan-x;margin:7px 0 3px;padding-bottom:4px;scrollbar-width:thin;scroll-snap-type:x proximity}
+ #app #demos button,#app.selected #demos button{flex:none;min-height:32px;padding:0 9px;font-size:12px;scroll-snap-align:start}
+ #demos button svg:first-child{width:14px}
+ #deck #load{max-width:none;min-width:0}
+ #deck #middle{min-width:0}
+ #deck #values{min-width:0}
+ #contexts{top:6px;left:0;gap:3px}
+ #contexts button{font-size:10px;min-height:26px;padding:1px 7px}
+ #app #legend{font-size:10px}
+ #deck #setting{max-width:65%;font-size:11px;padding-left:0}
+ #current #description #caption{font-size:12px;line-height:1.44;max-height:53px;overflow:auto}
+ #app #rail #chips{max-height:34px}
+ #deck .stat strong{font-size:14px}
+ #rail:has(#story:not([hidden])) #more{display:flex}
+}
+@media(orientation:landscape) and (max-width:960px),(orientation:landscape) and (max-height:600px){
+ #title{font-size:clamp(14px,2.2vw,21px)}
+ #rail{padding-top:6px}#app #rail #demos{margin:4px 0;gap:4px}
+ #demos button{min-height:29px}
+ #app.selected #demos button{font-size:10px;min-height:25px}
+ #app #deck #load{min-width:108px}#app #deck #middle{min-width:93px}
+ #deck #separation{min-width:103px}
+ #deck #separation button,#phaseLine,#setting,#percent{font-size:10px}
+ #deck #setting{min-height:20px;padding:1px 0}
+ #contexts{top:4px;left:2px;gap:3px}
+ #contexts button{min-height:23px;font-size:10px}
+ #deck #values{min-width:0}
+ #deck #clock{display:none}
+ #app #rail #story{display:block;padding:5px 0}
+ #app #rail #story p{font-size:11px}
+}
+@media(max-width:620px) and (orientation:landscape){
+ #app #deck{gap:4px;padding:4px 6px}#app #deck #load{min-width:90px}
+ #app #deck #middle{min-width:64px}
+ #deck .controls{flex-shrink:0}
+}
+@media(max-width:366px) and (orientation:portrait){
+ #app #deck{padding:4px 6px;gap:3px 5px}
+ #app #deck #values{gap:5px}
+ #app #deck #values strong{font-size:12px}
+ #app #deck #setting{font-size:10px}
+ #app #title{font-size:17px}
+}
+
+@media (max-width:960px) and (orientation:portrait){
+ #rail:has(#story:not([hidden])) #tip{display:none}
+ #rail #more{margin-left:auto}
+}
+@media (min-width:961px) and (min-height:601px){
+ #deck #values{width:165px}
+}
+
+#meter{margin:13px 0 14px;border-top:1px solid #e2e6ea;padding-top:12px}
+#reading{display:flex;justify-content:space-between;font-size:12px;color:#586472}
+#lineB{font-weight:650;color:#be422e}
+#trace{display:block;width:100%;max-height:60px;margin-top:6px}
+#testAir{max-width:min(94vw,488px)}
+#airBody{padding:18px 23px 24px;font-size:14px}
+#airBody p{margin-bottom:17px}
+#airBody button{font-size:12px;background:#f1f4f7;border-radius:8px;padding:0 12px}
+#airClose{font-size:24px;min-width:32px}
+#airTracks{margin:21px 0}
+#airTracks .track{height:8px;border-radius:6px;overflow:hidden;background:#eef1f5;margin:6px 0 15px}
+.track i{display:block;height:100%;transition:width .13s}
+#contrast{color:#b43724}
+#views button{white-space:nowrap}
+@media(max-height:780px),(max-width:960px){#meter{display:none}}
+@media(max-width:960px) and (orientation:portrait){
+ #views{left:calc(var(--l) + 85px)}
+ #views button{padding:0 6px;font-size:11px}
+}
+@media(max-width:400px) and (orientation:portrait){
+ #app header #views{left:calc(var(--l) + 75px)}
+ #app header #views button{padding:0 5px;font-size:10px}
+}
+@media(max-width:355px) and (orientation:portrait){
+ #app header #views{left:calc(var(--l) + 60px)}
+ #app header #views button{padding:0 3px;font-size:10px}
+ #app .go-library{padding:4px}
+ #app .go-library svg{display:none}
+ #app #catalog{padding:0 5px}
+}

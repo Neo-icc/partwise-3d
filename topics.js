@@ -43,7 +43,6 @@ window.PARTWISE_TOPICS = [
   },
   {
     id: "camera",
-    featured: ["徕卡 M6", "Leica M6"],
     page: "camera.html",
     cover: "camera.webp",
     icon: "camera",
@@ -51,5 +50,83 @@ window.PARTWISE_TOPICS = [
     title: ["徕卡 M6 旁轴胶片相机", "Leica M6 rangefinder"],
     summary: ["重影合一，按下快门，看光怎样落在胶片上。", "Line up the images, release the shutter and expose a frame."],
     enter: ["进入相机", "Explore camera"]
+  },
+  {
+    "id": "plane",
+    "page": "plane.html",
+    "cover": "plane.webp",
+    "icon": "plane",
+    "category": [
+      "空气动力学",
+      "Aerodynamics"
+    ],
+    "title": [
+      "飞机如何飞行",
+      "How planes fly"
+    ],
+    "summary": [
+      "改变迎角，观察气流分离和升力变化。",
+      "Change the wing angle and watch airflow and lift."
+    ],
+    "enter": [
+      "进入飞机",
+      "Explore plane"
+    ],
+    "featured": [
+      "飞机如何飞行",
+      "How planes fly"
+    ]
+  },
+  {
+    "id": "rocket",
+    "page": "rocket.html",
+    "cover": "rocket.webp",
+    "icon": "rocket",
+    "category": [
+      "航天力学",
+      "Spaceflight"
+    ],
+    "title": [
+      "火箭如何升空",
+      "How rockets fly"
+    ],
+    "summary": [
+      "重看分级，改变卫星的入轨速度。",
+      "Replay staging and adjust the satellite’s orbital speed."
+    ],
+    "enter": [
+      "进入火箭",
+      "Explore rocket"
+    ],
+    "featured": [
+      "火箭如何升空",
+      "How rockets fly"
+    ]
+  },
+  {
+    "id": "emotion",
+    "page": "emotion.html",
+    "cover": "emotion.webp",
+    "icon": "emotion",
+    "category": [
+      "脑与身体",
+      "Brain & body"
+    ],
+    "title": [
+      "情绪如何产生",
+      "How we feel"
+    ],
+    "summary": [
+      "同样的心跳，为什么感受会不同？",
+      "How can the same pulse feel so different?"
+    ],
+    "enter": [
+      "探索情绪",
+      "Explore feelings"
+    ],
+    "featured": [
+      "情绪如何产生",
+      "How we feel"
+    ]
   }
 ]

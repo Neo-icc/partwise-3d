@@ -23,7 +23,7 @@ for(const [id,file,key] of [['bicycle','portal-dev/built-bike/index.html','separ
  apps[id]=doc
  writeFileSync(site+id+'.html',liveDoc(onlineAudio(doc,site)))
 }
-for(const id of ['motor','turbo','camera']){
+for(const id of ['motor','turbo','camera','plane','rocket','emotion']){
  const raw=text('built-'+id+'/index.html')
  apps[id]=raw
  writeFileSync(site+id+'.html',liveDoc(onlineAudio(raw,site)))

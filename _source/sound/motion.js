@@ -153,5 +153,5 @@ export function installMotionSound(topic){
   if(kind==='q')mixer.hit('focus',.103,.92+Math.random()*.15)
   else mixer.hit('dial',.135)
  }
- return {bike,heart,power,camera,setting,stop}
+ return {bike,heart,power,camera,setting,stop,lesson(data,fn){const old=frame(data);if(old)fn(mixer,old)}}
 }

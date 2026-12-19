@@ -1,0 +1,21 @@
+body|机身把机翼、尾翼和起落架连成整体。近似圆形的客舱截面有利于承受内外压差。|The fuselage joins wings, tail and gear. Its nearly circular cabin section helps it carry the pressure difference.
+cockpit|驾驶舱里的飞行员通过操纵系统改变舵面和推力。机头朝向和飞机运动的方向可以不同。|The crew commands control surfaces and thrust. The nose need not point exactly along the flight path.
+wing|机翼周围的压力分布产生合力。与来流垂直的分量叫升力，机翼也让气流整体向下偏转。|Pressure over the wing produces a force. Its component normal to the airflow is lift. The wing also turns air downward.
+flap|放下内侧襟翼，会增加机翼弯度，低速时也能产生较大升力，同时阻力通常会增加。|Lowering the inboard flaps increases camber. This gives more lift at low speeds and usually adds drag.
+aileron|两边副翼反向偏转，改变左右升力之差，使飞机绕机身纵轴滚转。|The ailerons move in opposite directions. Unequal lift rolls the aircraft around its long axis.
+spoiler|接地后，翼面上的扰流板抬起，减小升力。轮胎承担更多重量，刹车更有效。|After touchdown the spoilers rise, reducing lift and putting more weight on the tyres for braking.
+nacelle|发动机使气体向后加速。它获得向前的推力，稳定平飞时，推力与阻力平衡。|A turbofan accelerates gas aft, producing forward thrust. In steady level flight thrust balances drag.
+fan|前面的风扇吸入大量空气。大部分空气绕过核心机，沿外涵道向后流动。|The front fan draws in air. Most of it passes around the core and travels aft through the bypass duct.
+reverse|着陆后反推装置将部分外涵气流斜向前排出，辅助减速。风扇仍按原方向旋转。|After landing, reversers redirect some bypass air forward to slow the aircraft. The fan keeps turning in its original direction.
+tail|水平尾翼远离飞机重心。较小的气动力也能产生明显的俯仰力矩。|The tailplane lies far from the centre of gravity. Even a modest force can create a substantial pitching moment.
+elevator|升降舵上偏通常会增加尾部向下的力，使机头抬起。能否爬升还取决于速度和可用能量。|Up elevator usually increases downward force at the tail and raises the nose. Climbing also depends on speed and available energy.
+fin|垂直尾翼帮助飞机保持航向稳定。侧滑时，它产生使机头回到相对气流方向的力矩。|The vertical fin adds directional stability. In a sideslip it tends to turn the nose back into the relative wind.
+rudder|方向舵控制偏航。转弯时，它可以帮助减小侧滑，让机身更好地对准航迹。|The rudder controls yaw. It helps reduce sideslip and align the aircraft with the turn.
+gear|起落架承受接地冲击。起飞后收起机轮，可以减小迎风面积和阻力。|The landing gear absorbs touchdown loads. Retracting the wheels after takeoff reduces drag.
+scene0|改变迎角，比较机翼上下的气流和四个力。空气密度相同时，速度翻倍，动压变为四倍。|Change the angle of attack and compare the flow above and below the wing. At constant density, doubling speed quadruples dynamic pressure.
+scene1|飞机先加速，再抬起机头。升力足够后机轮离地，起落架收回，襟翼逐渐收起。|The aircraft accelerates and rotates. Once airborne, it retracts the gear and gradually brings up the flaps.
+scene2|一侧副翼抬起，另一侧放下。飞机倾斜后，升力的水平分量让航迹弯曲。|One aileron rises while the other drops. Banking tilts the lift vector, providing an inward force for the turn.
+scene3|观察机尾，升降舵向上，机头开始抬起。俯仰角相对地平线，迎角则相对于来流。|Watch the tail. Up elevator pitches the nose up. Pitch is measured from the horizon, angle of attack from the airflow.
+scene4|迎角太大，上翼面的流动出现大范围分离，升力下降。减小迎角，气流可以重新附着。|At excessive angle of attack, flow separates over much of the upper wing and lift falls. Reducing the angle helps the flow reattach.
+scene5|放下襟翼和起落架。接地后，扰流板升起卸掉升力，反推和轮刹一起减速。|Flaps and gear extend. After touchdown the spoilers dump lift, while reverse thrust and wheel brakes slow the aircraft.
+scene6|关掉推力，飞机仍有空速。它沿下降的航迹滑翔，用重力势能补偿克服阻力所消耗的能量。|With thrust off, airspeed still produces lift. The aircraft descends in a glide, spending gravitational potential energy to overcome drag.

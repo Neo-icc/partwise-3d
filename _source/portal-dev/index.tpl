@@ -121,6 +121,10 @@ html:lang(en) h1{padding-left:0}
 @media(max-height:560px) and (max-width:590px) and (orientation:landscape){.open span{display:none}.cardbottom{margin:0 9px}.open{padding:0 7px;height:27px}h2{font-size:15px}}
 #motor{--tint:#f7f9fc;--tone:#d16c19}
 #turbo{--tint:#f0f7fa;--tone:#13708b}
+#plane{--tone:#26779d;--tint:#e6f3fc}
+#rocket{--tone:#e35534;--tint:#e6edf8}
+#emotion{--tone:#c83c56;--tint:#fff0ec}
+#plane img,#rocket img,#emotion img{filter:drop-shadow(0 12px 10px #2137431d)}
 #camera{--tone:#d02e25}
 #camera img,#motor img,#turbo img{filter:drop-shadow(0 11px 9px #20304817)}
 #topics .open{flex-shrink:0}
@@ -236,6 +240,9 @@ html:lang(en) h1{padding-left:0}
 <template id="icon-pulse">@@HeartPulse@@</template>
 <template id="icon-electric">@@Zap@@</template>
 <template id="icon-engine">@@Gauge@@</template>
+<template id="icon-plane">@@Plane@@</template>
+<template id="icon-rocket">@@Rocket@@</template>
+<template id="icon-emotion">@@Brain@@</template>
 <template id="icon-camera">@@Camera@@</template>
 <template id="icon-box">@@Box@@</template>
 <noscript>请启用 JavaScript 后使用互动模型。</noscript>
@@ -246,11 +253,12 @@ html:lang(en) h1{padding-left:0}
 <h3 data-en="Inspect and compare">旋转与多选</h3><p data-en="Drag to orbit. Scroll or pinch to zoom. Select parts on the model or in the list. Tap again to deselect. Clear keeps the current view.">拖动旋转，滚轮或双指捏合缩放。点击模型、标签或目录可以多选，再点一次取消。「清空选择」保留当前视角。</p>
 <h3 data-en="Follow the motion">观察联动</h3><p data-en="Try Pedal drive, Valve motion, Gear reduction or Four strokes. Pause or change the playback speed to see a detail.">试试自行车的「踩踏传动」、心脏的「瓣膜开合」、电驱的「两级减速」和发动机的「四冲程」。使用播放和倍速控件暂停或慢放。</p>
 <h3 data-en="Shoot with the M6">用 M6 拍一张</h3><p data-en="In the finder, focus on the lighthouse until both images line up. Shoot, wind, then change aperture and shoot again. Open Prints to compare the two exposures.">在「取景器」里转动对焦环，让灯塔的重影合一。按快门、过片，换一个光圈再拍一次，点「看样片」对比两张照片。</p>
+<h3 data-en="Run an experiment">做一次实验</h3><p data-en="In topics 06–08, choose a variable below the model and drag its slider. Scrub the timeline to pause at any point. The waveform toggles effects separately from narration.">在第 6 至 8 课，点模型下方的变量名切换实验，拖动滑块调节。可拖动时间轴停在任一时刻。波形按钮单独控制运动音效。</p>
 <h3 data-en="Back to home">切换模型</h3><p data-en="Select Home at the top left to choose another topic. The software renderer runs automatically when WebGL 2 is unavailable. The heart is an educational illustration.">点左上角「返回首页」选择另一个主题。浏览器不支持 WebGL 2 时会自动切换至软件渲染。心脏为教学示意，不能用于诊断。</p>
 <small class="maker" data-en="Handcrafted by Stephen, husband to Michelle, father of Evelynn.">由 Stephen 校长手搓</small>
 </dialog>
 </div>
-<script src="topics.js?v=5"></script>
+<script src="topics.js?v=8"></script>
 <script>
 (()=>{
 const $=s=>document.getElementById(s), all=s=>Array.from(document.querySelectorAll(s))
@@ -258,6 +266,7 @@ const manual=$('manual'), close=manual.querySelector('button')
 const topics=window.PARTWISE_TOPICS||[]
 const news=$('new-topic')
 const lazyImgs=[]
+const newTopics=topics.filter(t=>t.featured)
 for(const [i,topic] of topics.entries()){
  const card=$('card-template').content.firstElementChild.cloneNode(true)
  card.id=topic.id
@@ -283,12 +292,19 @@ for(const [i,topic] of topics.entries()){
  }
  at('.category').prepend(($('icon-'+topic.icon)||$('icon-box')).content.cloneNode(true))
  if(topic.featured){
-   news.hidden=false;news.dataset.topic=topic.id
-   news.querySelector('img').src=topic.coverXs||topic.coverSm||topic.cover
-   $('new-title').textContent=topic.featured[0];$('new-title').dataset.en=topic.featured[1]
+   news.hidden=false;news.dataset.topic=newTopics[0].id
+   if(topic===newTopics[0])news.querySelector('img').src=topic.coverXs||topic.coverSm||topic.cover
+   $('new-title').textContent=newTopics.length>1?newTopics.length+' 个新主题':topic.featured[0];$('new-title').dataset.en=newTopics.length>1?newTopics.length+' topics':topic.featured[1]
    at('.category').append(news.querySelector('.fresh').cloneNode(true))
  }
  $('topics').append(card)
+}
+news.onclick=e=>{
+ if(e.ctrlKey||e.metaKey||e.shiftKey||newTopics.length===1)return
+ e.preventDefault()
+ const first=$(news.dataset.topic)
+ first.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})
+ first.focus({preventScroll:true})
 }
 if(lazyImgs.length){
  const reveal=function(pair){

@@ -173,7 +173,7 @@ export function installVoice({context, begin}) {
   }
   async function start() {
     const input = { topic: book.topic, ...context() }
-    const s = run = { index: -1, active: -1, steps: plan(input), lang: language(), manual: false, cancel: new AbortController() }
+    const s = run = { index: -1, active: -1, steps: input.steps ?? plan(input), lang: language(), manual: false, cancel: new AbortController() }
     paint('loading'); caption(words.loadingText[s.lang])
     try {
       s.sound = await Promise.race([buffer(s), new Promise((_, reject) => { s.timeout = setTimeout(() => reject(Error('Narration timeout')), 18000) })])
