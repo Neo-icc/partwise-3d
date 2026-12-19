@@ -1,807 +1,807 @@
 {
  "pedals": [
   1200,
-  153792,
+  154368,
   [
    [
     "The pedals transfer force from your feet to the cranks.",
-    0.085,
-    2.825
+    0.0,
+    2.765
    ],
    [
     "Each platform turns on its own axle to follow your foot.",
     3.2,
-    5.995
+    6.355
    ]
   ]
  ],
  "crank": [
-  160992,
-  139062,
+  161568,
+  128436,
   [
    [
     "The crank acts as a lever.",
     0.105,
-    1.745
+    1.685
    ],
    [
     "A push from your foot turns the front chainring and pulls the chain.",
-    2.28,
-    5.794
+    2.04,
+    5.351
    ]
   ]
  ],
  "chain": [
-  306054,
-  146018,
+  296004,
+  135360,
   [
    [
     "Follow the gold link.",
-    0.125,
-    1.345
+    0.0,
+    1.185
    ],
    [
     "The chainring pulls the upper run of the chain tight, turning the rear sprocket.",
-    1.72,
-    5.995
+    1.62,
+    5.435
    ]
   ]
  ],
  "cassette": [
-  458072,
-  153599,
+  437364,
+  151865,
   [
    [
     "The cassette transfers the pull of the chain to the rear wheel.",
-    0.155,
-    3.135
+    0.085,
+    3.115
    ],
    [
     "A larger rear sprocket makes climbing easier.",
-    3.7,
-    6.255
+    3.62,
+    6.185
    ]
   ]
  ],
  "rearWheel": [
-  617671,
-  132988,
+  595229,
+  135360,
   [
    [
     "The driven rear tire pushes backward on the road.",
-    0.02,
-    2.42
+    0.105,
+    2.715
    ],
    [
     "Friction from the road pushes the bicycle forward.",
-    2.865,
-    5.28
+    3.06,
+    5.315
    ]
   ]
  ],
  "derailleur": [
-  756659,
-  123323,
+  736589,
+  127048,
   [
    [
     "The upper pulley guides the chain across the rear gears.",
-    0.115,
-    3.255
+    0.045,
+    2.965
    ],
    [
     "The lower pulley takes up the slack.",
+    3.285,
+    5.155
+   ]
+  ]
+ ],
+ "bars": [
+  869637,
+  124131,
+  [
+   [
+    "Turn the handlebars and the stem turns the fork.",
+    0.115,
+    2.685
+   ],
+   [
+    "Squeeze the levers to operate the brakes.",
+    3.14,
+    5.115
+   ]
+  ]
+ ],
+ "fork": [
+  999768,
+  140956,
+  [
+   [
+    "The fork pivots inside the head tube.",
+    0.125,
+    2.275
+   ],
+   [
+    "As the fork turns, the front wheel changes direction.",
+    2.64,
+    5.635
+   ]
+  ]
+ ],
+ "frontWheel": [
+  1146724,
+  152374,
+  [
+   [
+    "The front wheel rolls in the direction set by the fork.",
+    0.105,
+    2.795
+   ],
+   [
+    "Grip between the tire and the road helps the bicycle turn.",
+    3.3,
+    6.275
+   ]
+  ]
+ ],
+ "frontBrake": [
+  1305098,
+  142273,
+  [
+   [
+    "The front caliper squeezes the disc, slowing the front wheel.",
+    0.0,
+    3.109
+   ],
+   [
+    "More weight shifts onto this wheel during braking.",
+    3.564,
+    5.928
+   ]
+  ]
+ ],
+ "rearBrake": [
+  1453371,
+  119883,
+  [
+   [
+    "The rear brake pads squeeze both sides of the disc.",
+    0.135,
+    2.765
+   ],
+   [
+    "Friction slows the rear wheel.",
     3.26,
     4.995
    ]
   ]
  ],
- "bars": [
-  885982,
-  135497,
-  [
-   [
-    "Turn the handlebars and the stem turns the fork.",
-    0.145,
-    2.885
-   ],
-   [
-    "Squeeze the levers to operate the brakes.",
-    3.4,
-    5.635
-   ]
-  ]
- ],
- "fork": [
-  1027479,
-  139392,
-  [
-   [
-    "The fork pivots inside the head tube.",
-    0.125,
-    2.135
-   ],
-   [
-    "As the fork turns, the front wheel changes direction.",
-    2.62,
-    5.395
-   ]
-  ]
- ],
- "frontWheel": [
-  1172871,
-  154368,
-  [
-   [
-    "The front wheel rolls in the direction set by the fork.",
-    0.095,
-    2.785
-   ],
-   [
-    "Grip between the tire and the road helps the bicycle turn.",
-    3.26,
-    6.195
-   ]
-  ]
- ],
- "frontBrake": [
-  1333239,
-  159668,
-  [
-   [
-    "The front caliper squeezes the disc, slowing the front wheel.",
-    0.135,
-    3.545
-   ],
-   [
-    "More weight shifts onto this wheel during braking.",
-    4.08,
-    6.653
-   ]
-  ]
- ],
- "rearBrake": [
-  1498907,
-  121442,
-  [
-   [
-    "The rear brake pads squeeze both sides of the disc.",
-    0.065,
-    2.855
-   ],
-   [
-    "Friction slows the rear wheel.",
-    3.32,
-    5.06
-   ]
-  ]
- ],
  "saddle": [
-  1626349,
-  140544,
+  1579254,
+  139968,
   [
    [
     "The back of the saddle supports your sitting bones.",
-    0.115,
-    2.585
+    0.0,
+    2.495
    ],
    [
     "The rails underneath pass your weight to the seat post.",
-    2.84,
-    5.675
+    2.855,
+    5.595
    ]
   ]
  ],
  "post": [
-  1772893,
-  122130,
+  1725222,
+  120080,
   [
    [
     "The seat post connects the saddle to the frame.",
-    0.013,
-    2.353
+    0.014,
+    2.214
    ],
    [
     "How far it extends sets the saddle height.",
-    2.888,
-    4.943
+    2.719,
+    4.734
    ]
   ]
  ],
  "frame": [
-  1901023,
-  164160,
+  1851302,
+  163584,
   [
    [
     "The frame uses triangles to join the two wheels.",
     0.135,
-    2.785
+    2.945
    ],
    [
     "It supports the rider and resists forces from pedaling and steering.",
-    3.14,
-    6.755
+    3.24,
+    6.635
    ]
   ]
  ],
  "push": [
-  2071183,
-  109828,
+  2020886,
+  106560,
   [
    [
     "Start at the pedals.",
-    0.0,
-    1.159
+    0.145,
+    1.235
    ],
    [
     "Each push turns the crank and the chainring at the front.",
-    1.584,
-    4.379
+    1.66,
+    4.315
    ]
   ]
  ],
  "pull": [
-  2187011,
-  88767,
+  2133446,
+  91571,
   [
    [
     "The teeth pull the chain, and the chain turns the rear sprocket.",
-    0.105,
-    3.699
+    0.095,
+    3.815
    ]
   ]
  ],
  "roll": [
-  2281778,
-  159688,
+  2231017,
+  156301,
   [
    [
     "The sprocket drives the rear wheel.",
-    0.075,
-    1.885
+    0.018,
+    1.748
    ],
    [
     "In this gear, one turn of the pedals gives just over two turns of the wheel.",
-    2.36,
-    6.555
+    2.343,
+    6.458
    ]
   ]
  ],
  "lever": [
-  2447466,
-  116352,
+  2393318,
+  109844,
   [
    [
     "Squeeze the brake levers.",
     0.0,
-    1.535
+    1.315
    ],
    [
     "Hydraulic pressure travels to the calipers at the wheels.",
-    1.94,
-    4.675
+    1.76,
+    4.515
    ]
   ]
  ],
  "grip": [
-  2569818,
-  120960,
+  2509162,
+  137393,
   [
    [
     "The pads grip the spinning discs.",
-    0.075,
-    1.945
+    0.008,
+    2.108
    ],
    [
     "Friction turns some of the bicycle's motion into heat.",
-    2.28,
-    4.835
+    2.408,
+    5.488
    ]
   ]
  ],
  "slow": [
-  2696778,
-  152508,
+  2652555,
+  158976,
   [
    [
     "The wheels slow down.",
-    0.037,
-    1.437
+    0.115,
+    1.535
    ],
    [
     "Release the levers and the pads move apart, letting the wheels roll freely.",
-    1.912,
-    6.347
+    1.96,
+    6.435
    ]
   ]
  ],
  "turn": [
-  2855286,
-  123279,
+  2817531,
+  113448,
   [
    [
     "Turn the handlebars.",
-    0.115,
-    1.325
+    0.0,
+    1.132
    ],
    [
     "The stem transfers that movement to the steering tube of the fork.",
-    1.84,
-    4.985
+    1.557,
+    4.582
    ]
   ]
  ],
  "frame.body": [
-  2984565,
-  96768,
+  2936979,
+  101376,
   [
    [
     "The down tube carries forces between the head tube and the bottom bracket.",
-    0.085,
-    3.985
+    0.0,
+    3.835
    ]
   ]
  ],
  "frame.top": [
-  3087333,
-  116352,
+  3044355,
+  115537,
   [
    [
     "The top tube connects the head tube to the seat tube, forming a stiff triangle.",
-    0.085,
-    4.715
+    0.095,
+    4.814
    ]
   ]
  ],
  "frame.head": [
-  3209685,
+  3165892,
   86976,
   [
    [
     "Bearings in the head tube let the fork turn about a fixed axis.",
     0.0,
-    3.515
+    3.595
    ]
   ]
  ],
  "frame.seat": [
-  3302661,
-  115776,
+  3258868,
+  100575,
   [
    [
     "The seat tube holds the seat post and transfers the rider's weight to the frame.",
-    0.155,
-    4.715
+    0.085,
+    4.191
    ]
   ]
  ],
  "frame.bearing": [
-  3424437,
-  84019,
+  3365443,
+  84638,
   [
    [
     "Bearings in the bottom bracket support the rotating crank spindle.",
-    0.0,
-    3.462
+    0.115,
+    3.527
    ]
   ]
  ],
  "frame.rear": [
-  3514456,
-  95605,
+  3456081,
+  90282,
   [
    [
     "The seat stays and chain stays hold the rear axle in place.",
-    0.165,
-    3.875
+    0.135,
+    3.595
    ]
   ]
  ],
  "fork.body": [
-  3616061,
-  96768,
+  3552363,
+  92189,
   [
    [
     "The steering tube passes through the frame and receives torque from the stem.",
-    0.145,
-    3.795
+    0.012,
+    3.841
    ]
   ]
  ],
  "fork.blades": [
-  3718829,
-  111744,
+  3650552,
+  106560,
   [
    [
     "The crown joins the two fork blades, carrying forces up from the axle.",
-    0.115,
-    4.595
+    0.085,
+    4.275
    ]
   ]
  ],
  "fork.axle": [
-  3836573,
-  71485,
+  3763112,
+  82368,
   [
    [
     "The two dropouts hold the front axle in alignment.",
-    0.125,
-    2.875
+    0.095,
+    3.235
    ]
   ]
  ],
  "bars.body": [
-  3914058,
-  96768,
+  3851480,
+  88828,
   [
    [
     "The stem clamps the bars to the steering tube so they turn together.",
-    0.125,
-    3.795
+    0.019,
+    3.499
    ]
   ]
  ],
  "bars.grips": [
-  4016826,
-  120960,
+  3946308,
+  111927,
   [
    [
     "The curved bars offer several hand positions.",
-    0.095,
-    3.095
+    0.02,
+    2.69
    ],
    [
     "The hoods support your palms.",
-    3.1,
-    4.835
+    2.99,
+    4.664
    ]
   ]
  ],
  "bars.lever": [
-  4143786,
-  96768,
+  4064235,
+  92629,
   [
    [
     "Each lever pivots at the top and turns your grip into hydraulic pressure.",
-    0.085,
-    3.835
+    0.007,
+    3.717
    ]
   ]
  ],
  "saddle.body": [
-  4246554,
-  116682,
+  4162864,
+  114883,
   [
    [
     "The wide rear supports your sitting bones.",
-    0.105,
-    2.535
+    0.085,
+    2.345
    ],
    [
     "The central channel relieves pressure.",
-    2.84,
-    4.862
+    2.7,
+    4.645
    ]
   ]
  ],
  "saddle.rails": [
-  4369236,
-  125568,
+  4283747,
+  118845,
   [
    [
     "The rails attach the shell to the post and allow the saddle to slide forward or back.",
-    0.115,
-    5.035
+    0.015,
+    4.815
    ]
   ]
  ],
  "post.body": [
-  4500804,
-  108347,
+  4408592,
+  113319,
   [
    [
     "The post slides into the seat tube.",
-    0.125,
-    1.915
+    0.085,
+    2.035
    ],
    [
     "The markings help you repeat a height setting.",
-    2.26,
-    4.475
+    2.44,
+    4.715
    ]
   ]
  ],
  "post.clamp": [
-  4615151,
-  91074,
+  4527911,
+  96768,
   [
    [
     "The clamp grips both saddle rails to hold the position and tilt.",
+    0.095,
+    3.835
+   ]
+  ]
+ ],
+ "wheel.hub": [
+  4630679,
+  97344,
+  [
+   [
+    "Bearings in the central hub let the wheel spin around a fixed axle.",
+    0.0,
+    4.015
+   ]
+  ]
+ ],
+ "wheel.spokes": [
+  4734023,
+  93706,
+  [
+   [
+    "Spokes held in tension transmit forces between the hub and the rim.",
+    0.0,
+    3.725
+   ]
+  ]
+ ],
+ "wheel.body": [
+  4833729,
+  84738,
+  [
+   [
+    "The rim holds the tire and spreads loads across the spokes.",
+    0.085,
+    3.531
+   ]
+  ]
+ ],
+ "wheel.tire": [
+  4924467,
+  84173,
+  [
+   [
+    "The tire grips the road, and the air inside cushions bumps.",
+    0.085,
+    3.507
+   ]
+  ]
+ ],
+ "brake.caliper": [
+  5014640,
+  106560,
+  [
+   [
+    "The caliper stays fixed.",
+    0.085,
+    1.715
+   ],
+   [
+    "Pistons inside push the pads inward.",
+    2.04,
+    4.355
+   ]
+  ]
+ ],
+ "brake.pad": [
+  5127200,
+  96847,
+  [
+   [
+    "The pads squeeze the disc from both sides, slowing it through friction.",
+    0.021,
+    3.971
+   ]
+  ]
+ ],
+ "brake.body": [
+  5230047,
+  102638,
+  [
+   [
+    "The disc turns with the hub.",
+    0.013,
+    1.553
+   ],
+   [
+    "Gripping its outer track slows the wheel.",
+    1.988,
+    4.203
+   ]
+  ]
+ ],
+ "crank.arms": [
+  5338685,
+  101376,
+  [
+   [
+    "The crank arm gives your foot leverage, creating torque around the spindle.",
+    0.135,
+    4.155
+   ]
+  ]
+ ],
+ "crank.body": [
+  5446061,
+  79376,
+  [
+   [
+    "The spindle runs through the bearings and links the two crank arms.",
+    0.003,
+    3.183
+   ]
+  ]
+ ],
+ "crank.spider": [
+  5531437,
+  92160,
+  [
+   [
+    "The spider distributes torque from the crank to the chainring bolts.",
     0.115,
     3.715
    ]
   ]
  ],
- "wheel.hub": [
-  4712225,
-  83479,
-  [
-   [
-    "Bearings in the central hub let the wheel spin around a fixed axle.",
-    0.0,
-    3.478
-   ]
-  ]
- ],
- "wheel.spokes": [
-  4801704,
-  99510,
-  [
-   [
-    "Spokes held in tension transmit forces between the hub and the rim.",
-    0.115,
-    3.965
-   ]
-  ]
- ],
- "wheel.body": [
-  4907214,
-  93685,
-  [
-   [
-    "The rim holds the tire and spreads loads across the spokes.",
-    0.007,
-    3.827
-   ]
-  ]
- ],
- "wheel.tire": [
-  5006899,
-  83013,
-  [
-   [
-    "The tire grips the road, and the air inside cushions bumps.",
-    0.025,
-    3.365
-   ]
-  ]
- ],
- "brake.caliper": [
-  5095912,
-  100207,
-  [
-   [
-    "The caliper stays fixed.",
-    0.085,
-    1.955
-   ],
-   [
-    "Pistons inside push the pads inward.",
-    1.96,
-    4.175
-   ]
-  ]
- ],
- "brake.pad": [
-  5202119,
-  101952,
-  [
-   [
-    "The pads squeeze the disc from both sides, slowing it through friction.",
-    0.095,
-    4.035
-   ]
-  ]
- ],
- "brake.body": [
-  5310071,
-  106127,
-  [
-   [
-    "The disc turns with the hub.",
-    0.0,
-    1.665
-   ],
-   [
-    "Gripping its outer track slows the wheel.",
-    2.1,
-    4.405
-   ]
-  ]
- ],
- "crank.arms": [
-  5422198,
-  94822,
-  [
-   [
-    "The crank arm gives your foot leverage, creating torque around the spindle.",
-    0.165,
-    3.951
-   ]
-  ]
- ],
- "crank.body": [
-  5523020,
-  90692,
-  [
-   [
-    "The spindle runs through the bearings and links the two crank arms.",
-    0.0,
-    3.334
-   ]
-  ]
- ],
- "crank.spider": [
-  5619712,
-  87823,
-  [
-   [
-    "The spider distributes torque from the crank to the chainring bolts.",
-    0.007,
-    3.659
-   ]
-  ]
- ],
  "crank.ring": [
-  5713535,
-  133155,
+  5629597,
+  119327,
   [
    [
     "This chainring has forty six teeth.",
     0.0,
-    2.195
+    2.135
    ],
    [
     "One turn pulls forty six links of chain.",
-    2.76,
-    5.515
+    2.6,
+    4.972
    ]
   ]
  ],
  "pedals.platform": [
-  5852690,
-  89721,
+  5754924,
+  81697,
   [
    [
     "The platform pivots around its spindle so your foot can stay level.",
-    0.013,
-    3.533
+    0.055,
+    3.315
    ]
   ]
  ],
  "pedals.body": [
-  5948411,
-  99452,
+  5842621,
+  101952,
   [
    [
     "The pedal spindle threads into the crank and carries the force from your foot.",
-    0.095,
-    4.035
+    0.055,
+    4.195
    ]
   ]
  ],
  "chain.body": [
-  6053863,
-  96768,
+  5950573,
+  94087,
   [
    [
     "The inner plates connect neighboring rollers and carry the tension in the chain.",
-    0.105,
+    0.065,
     3.875
    ]
   ]
  ],
  "chain.roller": [
-  6156631,
-  96768,
+  6050660,
+  107665,
   [
    [
     "Each roller settles between teeth as the chain wraps around a sprocket.",
-    0.085,
-    3.915
+    0.039,
+    4.209
    ]
   ]
  ],
  "chain.outer": [
-  6259399,
-  109436,
+  6164325,
+  99565,
   [
    [
     "Outer plates and pins join the inner links, allowing the chain to bend.",
-    0.019,
-    4.379
+    0.023,
+    4.123
    ]
   ]
  ],
  "cassette.large": [
-  6374835,
-  116633,
+  6269890,
+  121716,
   [
    [
     "A larger rear sprocket makes climbing easier but covers less ground per pedal turn.",
-    0.085,
-    4.835
+    0.125,
+    5.035
    ]
   ]
  ],
  "cassette.body": [
-  6497468,
-  96768,
+  6397606,
+  99514,
   [
    [
     "This sprocket turns once for every nineteen links that pass over it.",
-    0.165,
-    3.995
+    0.115,
+    4.146
    ]
   ]
  ],
  "cassette.small": [
-  6600236,
-  93261,
+  6503120,
+  92907,
   [
    [
     "A smaller rear sprocket gives you more speed at the same pedaling rate.",
-    0.125,
-    3.735
+    0.085,
+    3.871
    ]
   ]
  ],
  "cassette.lock": [
-  6699497,
-  87962,
+  6602027,
+  90530,
   [
    [
     "The lock ring holds the sprockets tightly together along the axle.",
-    0.115,
-    3.665
+    0.017,
+    3.647
    ]
   ]
  ],
  "derailleur.body": [
-  6793459,
-  113217,
+  6698557,
+  115776,
   [
    [
     "The linkage moves the pulleys sideways.",
-    0.001,
-    2.231
+    0.0,
+    2.315
    ],
    [
     "The spring keeps the chain under tension.",
-    2.536,
-    4.691
+    2.58,
+    4.755
    ]
   ]
  ],
  "derailleur.cage": [
-  6912676,
-  80460,
+  6820333,
+  75755,
   [
    [
     "The cage holds the two pulleys a fixed distance apart.",
-    0.065,
-    3.353
+    0.115,
+    3.156
    ]
   ]
  ],
  "derailleur.upper": [
-  6999136,
-  85365,
+  6902088,
+  96703,
   [
    [
     "The upper pulley guides the chain onto the chosen rear sprocket.",
     0.0,
-    3.557
+    3.995
    ]
   ]
  ],
  "derailleur.lower": [
-  7090501,
-  112454,
+  7004791,
+  101011,
   [
    [
     "The lower pulley swings with the cage to take up slack in the returning chain.",
-    0.255,
-    4.686
+    0.019,
+    4.209
    ]
   ]
  ]

@@ -1,322 +1,322 @@
 {
  "fairing": [
   1200,
-  161266,
+  164160,
   [
    [
     "The fairing protects the payload in dense air.",
-    0.125,
-    2.445
+    0.095,
+    2.395
    ],
    [
     "Its two halves separate once heating and aerodynamic loads are low enough.",
-    2.92,
-    6.505
+    2.84,
+    6.515
    ]
   ]
  ],
  "payload": [
-  168466,
-  173952,
+  171360,
+  157045,
   [
    [
     "After orbit insertion the satellite separates and unfolds its solar panels.",
-    0.115,
-    4.435
+    0.125,
+    3.915
    ],
    [
     "It already has a large horizontal speed.",
-    4.74,
-    6.995
+    4.26,
+    6.435
    ]
   ]
  ],
  "adapter": [
-  348418,
-  154682,
+  334405,
+  154396,
   [
    [
     "The conical adapter connects the spacecraft to the upper stage.",
-    0.017,
-    3.367
+    0.095,
+    3.315
    ],
    [
     "It carries launch loads until the satellite is released.",
-    3.662,
-    6.317
+    3.68,
+    6.315
    ]
   ]
  ],
  "upper": [
-  509100,
-  171696,
+  494801,
+  156913,
   [
    [
     "The upper stage accelerates the payload.",
-    0.135,
-    2.295
+    0.014,
+    1.994
    ],
    [
     "Near orbit, gaining horizontal speed matters more than simply gaining altitude.",
-    2.78,
-    7.075
+    2.509,
+    6.424
    ]
   ]
  ],
  "upperTank": [
-  686796,
-  176186,
+  657714,
+  157185,
   [
    [
     "The upper stage carries its own fuel and oxidizer, so it can operate in space.",
-    0.175,
-    4.785
+    0.095,
+    4.275
    ],
    [
     "Blue and gold distinguish the liquids.",
-    5.14,
-    7.275
+    4.6,
+    6.435
    ]
   ]
  ],
  "vac": [
-  868982,
-  171229,
+  820899,
+  177251,
   [
    [
     "At low ambient pressure, the large nozzle lets the hot gas expand further and convert more energy into directed motion.",
     0.155,
-    6.995
+    7.235
    ]
   ]
  ],
  "ring": [
-  1046211,
-  151746,
+  1004150,
+  148018,
   [
    [
     "The interstage joins the stages and surrounds the upper engine bell.",
-    0.095,
-    3.815
+    0.065,
+    3.635
    ],
    [
     "Here it departs with the first stage.",
-    4.28,
-    6.085
+    4.14,
+    6.005
    ]
   ]
  ],
  "lower": [
-  1203957,
-  155274,
+  1158168,
+  164736,
   [
    [
     "The first stage lifts and accelerates the stack.",
-    0.155,
-    2.645
+    0.065,
+    2.755
    ],
    [
     "Dropping the spent structure means less mass to accelerate later.",
-    3.16,
-    6.395
+    3.22,
+    6.555
    ]
   ]
  ],
  "oxygen": [
-  1365231,
-  170872,
+  1328904,
+  154368,
   [
    [
     "Combustion needs an oxidizer.",
-    0.007,
-    1.977
+    0.135,
+    1.825
    ],
    [
     "This rocket carries liquid oxygen and does not need to draw oxygen from the air.",
-    2.512,
-    6.827
+    2.28,
+    5.955
    ]
   ]
  ],
  "fuel": [
-  1542103,
-  140544,
+  1489272,
+  144576,
   [
    [
     "This example uses kerosene.",
     0.0,
-    1.715
+    1.655
    ],
    [
     "It stays separate from the liquid oxygen until both are delivered to the engines.",
-    2.18,
-    5.595
+    2.16,
+    5.755
    ]
   ]
  ],
  "chamber": [
-  1688647,
-  124733,
+  1639848,
+  137809,
   [
    [
     "Fuel and oxidizer release chemical energy in the chamber, producing hot gas at high pressure.",
     0.0,
-    5.055
+    5.597
    ]
   ]
  ],
  "nozzle": [
-  1819380,
-  168677,
+  1783657,
+  163313,
   [
    [
     "Exhaust carries momentum downward.",
-    0.057,
-    2.167
+    0.04,
+    2.05
    ],
    [
     "The rocket gains upward momentum even when there is no air to push against.",
-    2.688,
-    6.838
+    2.385,
+    6.4
    ]
   ]
  ],
  "gimbal": [
-  1994057,
-  132959,
+  1952970,
+  129509,
   [
    [
     "The engines pivot slightly.",
-    0.0,
-    1.595
+    0.145,
+    1.505
    ],
    [
     "Moving the thrust line away from the centre of mass creates a turning moment.",
-    1.94,
-    5.435
+    1.78,
+    5.395
    ]
   ]
  ],
  "scene0": [
-  2133016,
-  205417,
+  2088479,
+  207971,
   [
    [
     "Follow a two-stage rocket from ignition to satellite release.",
     0.0,
-    3.43
+    3.585
    ],
    [
     "Scrub the timeline to revisit staging, fairing separation and orbit insertion.",
-    3.855,
-    8.559
+    4.0,
+    8.665
    ]
   ]
  ],
  "scene1": [
-  2344433,
-  163584,
+  2302450,
+  177555,
   [
    [
     "The engines ignite and gas flows down.",
-    0.095,
-    2.405
+    0.075,
+    2.485
    ],
    [
     "Once thrust exceeds weight and the restraints release, the vehicle rises.",
-    2.8,
-    6.715
+    3.08,
+    7.355
    ]
   ]
  ],
  "scene2": [
-  2514017,
-  171642,
+  2486005,
+  172013,
   [
    [
     "Air thins with altitude, but drag also depends on speed.",
-    0.073,
-    3.403
+    0.059,
+    3.269
    ],
    [
     "The rocket gradually pitches over to build horizontal velocity.",
-    3.743,
-    7.152
+    3.739,
+    7.167
    ]
   ]
  ],
  "scene3": [
-  2691659,
-  181374,
+  2664018,
+  169812,
   [
    [
     "First-stage engines shut down and the connection releases.",
     0.0,
-    3.355
+    3.11
    ],
    [
     "Once clear, the upper engine ignites and accelerates the payload.",
-    3.78,
-    7.557
+    3.586,
+    7.075
    ]
   ]
  ],
  "scene4": [
-  2879033,
-  142510,
+  2839830,
+  164160,
   [
    [
     "Above the dense atmosphere, the fairing splits along its seam.",
-    0.185,
-    3.315
+    0.115,
+    3.655
    ],
    [
     "The satellite remains attached to the upper stage.",
-    3.62,
-    5.765
+    4.065,
+    6.525
    ]
   ]
  ],
  "scene5": [
-  3027543,
-  191289,
+  3009990,
+  191770,
   [
    [
     "The upper stage accelerates almost horizontally,",
-    0.015,
-    2.925
+    0.035,
+    2.915
    ],
    [
     "shuts down at the target orbit, then releases the satellite to unfold its arrays.",
-    3.31,
-    7.805
+    3.27,
+    7.825
    ]
   ]
  ],
  "scene6": [
-  3224832,
-  193697,
+  3207760,
+  199566,
   [
    [
     "Set ambient pressure to zero.",
-    0.0,
-    1.835
+    0.135,
+    2.005
    ],
    [
     "The roar cannot travel through a vacuum, yet exhaust still leaves the nozzle and produces thrust.",
-    2.3,
-    8.071
+    2.46,
+    8.315
    ]
   ]
  ],
  "scene7": [
-  3424529,
-  183744,
+  3413326,
+  183168,
   [
    [
     "A satellite continually falls toward Earth. At the right sideways speed, Earth curves away beneath it as fast as it falls.",
-    0.075,
-    7.395
+    0.085,
+    7.475
    ]
   ]
  ]

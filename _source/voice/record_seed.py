@@ -35,6 +35,9 @@ INSTRUCTIONS = {
 SPEED = 1.0
 VOLUME = 1.0
 PITCH = 0
+# Synthesis language code sent to Seed-TTS 3.0 (file suffix stays zh/en).
+# Per the official language table: en = English (US), en-GB = English (UK); both support subtitle timestamps.
+SYNTH_LANG = {"zh": "zh", "en": "en-GB"}
 
 
 def read_config(path: Path):
@@ -48,7 +51,7 @@ def synth_one(api_key: str, voice: str, text: str, lang: str) -> bytes:
     body = {
         "text": text,
         "model_id": "doubao-seed-tts-3.0",
-        "language_code": lang,
+        "language_code": SYNTH_LANG.get(lang, lang),
         "output_format": {"format": "mp3", "sample_rate": 48000, "bit_rate": 160000},
         "voice_settings": {
             "speed": SPEED,
@@ -156,7 +159,7 @@ def build_track(topic: str, lang_idx: int, lang_code: str, lines, api_key: str, 
     for line in lines:
         key, zh, en = line.split("|", 2)
         text = zh if lang_idx == 0 else en
-        token = hashlib.sha256(f"seed-tts-3.0|{voice}|{lang_code}|{'|'.join(INSTRUCTIONS[lang_code])}|{text}".encode("utf-8")).hexdigest()[:16]
+        token = hashlib.sha256(f"seed-tts-3.0|{voice}|{SYNTH_LANG.get(lang_code, lang_code)}|{'|'.join(INSTRUCTIONS[lang_code])}|{text}".encode("utf-8")).hexdigest()[:16]
         tasks.append((key, text, token))
 
     def work(item):

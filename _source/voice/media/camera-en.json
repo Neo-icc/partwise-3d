@@ -1,183 +1,183 @@
 {
  "compare": [
   1200,
-  118400,
+  113952,
   [
    [
     "Look at the two windows near the top.",
-    0.105,
-    1.915
+    0.019,
+    1.689
    ],
    [
     "They see the same subject from slightly different angles.",
-    2.18,
-    4.933
+    1.984,
+    4.709
    ]
   ]
  ],
  "match": [
-  125600,
-  164160,
+  121152,
+  158349,
   [
    [
     "Turn the focus ring.",
-    0.145,
-    1.255
+    0.085,
+    1.145
    ],
    [
     "When the two outlines of the model lighthouse line up in the central patch, the lens is focused on it.",
-    1.72,
-    6.715
+    1.675,
+    6.598
    ]
   ]
  ],
  "through": [
-  295760,
-  138178,
+  285501,
+  142805,
   [
    [
     "You look through the small window at the top.",
-    0.02,
-    1.96
+    0.0,
+    2.155
    ],
    [
     "The light that makes the photograph passes through the lens below it.",
-    2.39,
-    5.35
+    2.685,
+    5.95
    ]
   ]
  ],
  "reading": [
-  439938,
-  158976,
+  434306,
+  156015,
   [
    [
     "A light press switches on the meter.",
-    0.215,
-    1.935
+    0.125,
+    1.965
    ],
    [
     "Its sensor reads light reflected by the white spot on the front shutter curtain.",
     2.46,
-    6.595
+    6.501
    ]
   ]
  ],
  "exposing": [
-  604914,
-  171395,
+  596321,
+  196849,
   [
    [
     "Press the release.",
-    0.125,
-    1.085
+    0.185,
+    1.325
    ],
    [
     "The first curtain lets light through, and the second covers the film.",
-    1.58,
-    4.555
+    1.62,
+    5.235
    ],
    [
     "The delay is the exposure time at each point.",
-    5.0,
-    7.141
+    5.6,
+    8.155
    ]
   ]
  ],
  "travel": [
-  782309,
-  172717,
+  799170,
+  168768,
   [
    [
     "At a fast speed, the second curtain starts before the first has finished its journey.",
-    0.105,
-    4.465
+    0.095,
+    4.305
    ],
    [
     "A narrow slit moves across the frame.",
-    5.005,
-    7.015
+    4.835,
+    6.955
    ]
   ]
  ],
  "next": [
-  961026,
-  186848,
+  973938,
+  167456,
   [
    [
     "Swing the advance lever.",
     0.0,
-    1.585
+    1.225
    ],
    [
     "The sprocket moves the film eight perforations.",
-    1.98,
-    4.685
+    1.68,
+    4.315
    ],
    [
     "A fresh frame is ready, and the shutter is cocked again.",
-    4.96,
-    7.675
+    4.32,
+    6.875
    ]
   ]
  ],
  "case": [
-  1153874,
-  137115,
+  1147394,
+  139968,
   [
    [
     "The body and back keep stray light out and maintain a fixed distance from the lens mount to the film plane.",
-    0.016,
-    5.326
+    0.075,
+    5.755
    ]
   ]
  ],
  "finder": [
-  1296989,
-  176420,
+  1293362,
+  192115,
   [
    [
     "The finder gives a direct view of the subject.",
-    0.065,
-    2.755
+    0.03,
+    2.88
    ],
    [
     "Its bright frame shifts as you focus to compensate for parallax at close distances.",
-    2.76,
-    7.165
+    3.0,
+    7.53
    ]
   ]
  ],
  "range": [
-  1479409,
-  165229,
+  1491477,
+  176696,
   [
    [
     "The rangefinder window provides a second image.",
-    0.003,
-    2.403
+    0.085,
+    2.495
    ],
    [
     "A cam on the lens moves the linkage, shifting this image in the central patch.",
-    2.788,
-    6.733
+    3.075,
+    7.195
    ]
   ]
  ],
  "light": [
-  1650638,
-  134346,
+  1674173,
+  135054,
   [
    [
     "The ribbed middle window gathers ambient light to illuminate the bright lines that show the frame boundaries.",
-    0.105,
-    5.515
+    0.135,
+    5.555
    ]
   ]
  ],
  "lens": [
-  1790984,
-  160632,
+  1815227,
+  163218,
   [
    [
     "This fifty millimeter lens forms a real image on the film.",
@@ -186,222 +186,222 @@
    ],
    [
     "It is inverted both vertically and horizontally.",
-    3.8,
-    6.693
+    3.9,
+    6.795
    ]
   ]
  ],
  "focus": [
-  1957616,
-  154944,
+  1984445,
+  156794,
   [
    [
     "Turning the focusing ring moves the optics along the axis.",
-    0.085,
-    3.415
+    0.0,
+    3.515
    ],
    [
     "Focusing closer moves the optics farther from the film.",
-    3.42,
-    6.315
+    3.52,
+    6.475
    ]
   ]
  ],
  "iris": [
-  2118560,
-  146788,
+  2147239,
+  147210,
   [
    [
     "Ten blades form the iris.",
-    0.145,
-    1.845
+    0.095,
+    1.785
    ],
    [
     "A higher f number means a smaller opening and less light reaching the film.",
-    2.32,
+    2.26,
     6.075
    ]
   ]
  ],
  "dial": [
-  2271348,
-  197191,
+  2300449,
+  205950,
   [
    [
     "The dial sets the delay between the curtains.",
-    0.125,
-    2.755
+    0.115,
+    2.575
    ],
    [
     "Going from one hundred and twenty fifth to one two hundred and fiftieth of a second halves the exposure.",
-    3.02,
-    7.915
+    2.96,
+    8.435
    ]
   ]
  ],
  "release": [
-  2474539,
-  162158,
+  2512399,
+  173410,
   [
    [
     "A light press activates the meter.",
-    0.165,
-    2.005
+    0.013,
+    1.993
    ],
    [
     "Press farther to release the shutter.",
-    2.42,
-    3.955
+    2.398,
+    4.013
    ],
    [
     "The mechanical shutter works without the meter batteries.",
-    4.26,
-    6.755
+    4.418,
+    7.073
    ]
   ]
  ],
  "meter": [
-  2642697,
-  164160,
+  2691809,
+  183168,
   [
    [
     "The metering cell sits behind the lens mount.",
-    0.0,
-    2.245
+    0.105,
+    3.055
    ],
    [
     "It measures light through the taking lens, so its reading changes with the aperture.",
-    2.76,
-    6.785
+    3.06,
+    7.415
    ]
   ]
  ],
  "curtain": [
-  2812857,
-  147376,
+  2880977,
+  145152,
   [
    [
     "Two cloth curtains travel horizontally.",
-    0.095,
-    2.445
+    0.085,
+    2.585
    ],
    [
     "Their time difference at any point sets the exposure there.",
     2.98,
-    6.005
+    5.735
    ]
   ]
  ],
  "film": [
-  2966233,
-  158976,
+  3032129,
+  157374,
   [
    [
     "Each frame measures thirty six by twenty four millimeters.",
-    0.055,
-    3.115
+    0.014,
+    3.024
    ],
    [
     "The latent image only becomes visible after development.",
-    3.495,
-    6.285
+    3.404,
+    6.384
    ]
   ]
  ],
  "cassette": [
-  3131209,
-  169344,
+  3195503,
+  167326,
   [
    [
     "The cassette protects unexposed film.",
-    0.125,
-    2.315
+    0.015,
+    2.175
    ],
    [
     "After the roll is finished, rewind it into the cassette before opening the camera.",
-    2.7,
-    6.675
+    2.65,
+    6.825
    ]
   ]
  ],
  "sprocket": [
-  3306553,
-  164160,
+  3368829,
+  166119,
   [
    [
     "Sprocket teeth engage the holes along both edges.",
-    0.195,
-    2.915
+    0.0,
+    3.175
    ],
    [
     "Eight perforations per advance leave a gap between pictures.",
-    3.33,
-    6.435
+    3.6,
+    6.725
    ]
   ]
  ],
  "spool": [
-  3476713,
-  141358,
+  3540948,
+  154368,
   [
    [
     "The take up spool gathers the exposed film.",
-    0.019,
-    2.639
+    0.095,
+    2.765
    ],
    [
     "The sprocket controls how far each frame travels.",
-    3.014,
-    5.829
+    3.18,
+    6.235
    ]
   ]
  ],
  "advance": [
-  3624071,
-  149749,
+  3701316,
+  160075,
   [
    [
     "The lever winds the film and cocks the shutter.",
-    0.022,
-    2.332
+    0.115,
+    2.565
    ],
    [
     "When the lever springs back, the film stays in its new position.",
-    2.667,
-    6.002
+    3.02,
+    6.555
    ]
   ]
  ],
  "rewind": [
-  3779820,
-  144576,
+  3867391,
+  140554,
   [
    [
     "After the last frame, release the transport lock and use the rewind crank to return the film to the cassette.",
-    0.125,
-    5.645
+    0.195,
+    5.856
    ]
   ]
  ],
  "plate": [
-  3930396,
-  125479,
+  4013945,
+  109330,
   [
    [
     "The pressure plate on the inside of the back holds the film against its rails at the image plane.",
-    0.0,
-    5.228
+    0.075,
+    4.555
    ]
   ]
  ],
  "mount": [
-  4061875,
-  139968,
+  4129275,
+  140008,
   [
    [
     "The silver bayonet locks the lens to the camera body and lets its focusing cam engage the rangefinder.",
-    0.045,
-    5.555
+    0.065,
+    5.834
    ]
   ]
  ]
