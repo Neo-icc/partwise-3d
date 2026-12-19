@@ -44,7 +44,7 @@ async function stats(db, n, identity) {
   const key=identity?.visitor||''
   const [summary,regions,people,mine]=await db.batch([
     db.prepare(sumSQL),
-    db.prepare(`SELECT country,region,count(*) AS n FROM visitors WHERE visits>0 GROUP BY country,region ORDER BY n DESC,country,region`),
+    db.prepare(`SELECT country,region,count(*) AS n,coalesce(sum(visits),0) AS visits,coalesce(sum(clicks),0) AS clicks FROM visitors WHERE visits>0 GROUP BY country,region ORDER BY clicks DESC,n DESC,country,region`),
     db.prepare(`SELECT substr(key,1,10) AS ref,visits,clicks FROM visitors WHERE visits>0 AND key<>? ORDER BY clicks DESC,visits DESC,key LIMIT ? OFFSET ?`).bind(key,limit+1,n),
     db.prepare('SELECT substr(key,1,10) AS ref,visits,clicks FROM visitors WHERE key=? AND visits>0').bind(key)
   ])
