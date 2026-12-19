@@ -178,16 +178,17 @@ function drawStats(data){
 }
 async function loadStats(){
  const ticket=++revision
- status(stats,loading(t))
+ let cached=null
+ try{const c=JSON.parse(localStorage.getItem('partwise.stats.cache'));if(c&&c.data&&c.data.summary)cached=c.data}catch{}
+ if(cached){drawStats(cached);status(stats,t('正在刷新…','Refreshing…'))}
+ else status(stats,loading(t))
  try{
   const data=await api.stats()
   if(ticket!==revision)return
   drawStats(data);status(stats)
  }catch(e){
   if(ticket!==revision)return
-  let cached=null
-  try{const c=JSON.parse(localStorage.getItem('partwise.stats.cache'));if(c&&c.data)cached=c.data}catch{}
-  if(cached){drawStats(cached);status(stats,t('网络较慢，显示上次数据。','Slow connection — showing saved data.'))}
+  if(cached){status(stats,t('网络较慢，显示上次数据。','Slow connection — showing saved data.'))}
   else fail(stats,e)
  }
 }
@@ -237,6 +238,9 @@ function drawIdeas(focusId){
 }
 async function loadIdeas(more=false,notice=''){
  const ticket=++revision
+ if(!more&&!search&&!rows.length){
+  try{const c=JSON.parse(localStorage.getItem('partwise.ideas.cache'));if(c&&c.items&&c.items.length){rows=c.items.slice();q('.more').hidden=!c.more;drawIdeas();notice=notice||t('正在刷新…','Refreshing…')}}catch{}
+ }
  status(ideas,notice||loading(t));q('.more').disabled=true
  txt(q('.listHead h3'),search?t('相似提议','Matching ideas'):t('大家最想看','Most requested'))
  try{
@@ -245,6 +249,7 @@ async function loadIdeas(more=false,notice=''){
   if(!more)rows=[]
   rows=rows.concat(data.items.filter(item=>!rows.some(other=>item.id===other.id)))
   q('.more').hidden=!data.more
+  if(!more&&!search){try{localStorage.setItem('partwise.ideas.cache',JSON.stringify({at:Date.now(),items:rows,more:!!data.more}))}catch{}}
   drawIdeas()
   status(ideas,notice)
  }catch(e){if(ticket===revision)fail(ideas,e)}

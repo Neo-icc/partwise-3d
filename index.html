@@ -440,7 +440,7 @@ SOFTWARE.
 (()=>{
 'use strict'
 if(location.origin!=='https://alevelplan.com'&&location.origin!=='https://neo-icc.github.io'&&location.origin!=='https://www.alevelplan.com')return
-const api=location.hostname==='alevelplan.com'?'/api/':'https://api.alevelplan.com/'
+const api=(location.hostname==='alevelplan.com'||location.hostname==='www.alevelplan.com')?'/api/':'https://api.alevelplan.com/'
 async function request(path,body,tries=1){
  let last
  for(let attempt=0;attempt<tries;attempt++){
@@ -505,6 +505,7 @@ addEventListener('click',evt=>{
  timer=setTimeout(flush,1600)
 },true)
 addEventListener('pageshow',()=>{recover();report(1).catch(()=>{})})
+addEventListener('load',()=>setTimeout(()=>{try{if(navigator.connection&&navigator.connection.saveData)return;request('stats?offset=0').then(receive).catch(()=>{});request('ideas?offset=0&q=').then(d=>{try{localStorage.setItem('partwise.ideas.cache',JSON.stringify({at:Date.now(),items:d.items||[],more:!!d.more}))}catch{}}).catch(()=>{})}catch{}},2600))
 addEventListener('pagehide',flush)
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')flush()})
 window.partwiseCommunity={request,async stats(offset=0){
@@ -699,16 +700,17 @@ function drawStats(data){
 }
 async function loadStats(){
  const ticket=++revision
- status(stats,loading(t))
+ let cached=null
+ try{const c=JSON.parse(localStorage.getItem('partwise.stats.cache'));if(c&&c.data&&c.data.summary)cached=c.data}catch{}
+ if(cached){drawStats(cached);status(stats,t('正在刷新…','Refreshing…'))}
+ else status(stats,loading(t))
  try{
   const data=await api.stats()
   if(ticket!==revision)return
   drawStats(data);status(stats)
  }catch(e){
   if(ticket!==revision)return
-  let cached=null
-  try{const c=JSON.parse(localStorage.getItem('partwise.stats.cache'));if(c&&c.data)cached=c.data}catch{}
-  if(cached){drawStats(cached);status(stats,t('网络较慢，显示上次数据。','Slow connection — showing saved data.'))}
+  if(cached){status(stats,t('网络较慢，显示上次数据。','Slow connection — showing saved data.'))}
   else fail(stats,e)
  }
 }
@@ -758,6 +760,9 @@ function drawIdeas(focusId){
 }
 async function loadIdeas(more=false,notice=''){
  const ticket=++revision
+ if(!more&&!search&&!rows.length){
+  try{const c=JSON.parse(localStorage.getItem('partwise.ideas.cache'));if(c&&c.items&&c.items.length){rows=c.items.slice();q('.more').hidden=!c.more;drawIdeas();notice=notice||t('正在刷新…','Refreshing…')}}catch{}
+ }
  status(ideas,notice||loading(t));q('.more').disabled=true
  txt(q('.listHead h3'),search?t('相似提议','Matching ideas'):t('大家最想看','Most requested'))
  try{
@@ -766,6 +771,7 @@ async function loadIdeas(more=false,notice=''){
   if(!more)rows=[]
   rows=rows.concat(data.items.filter(item=>!rows.some(other=>item.id===other.id)))
   q('.more').hidden=!data.more
+  if(!more&&!search){try{localStorage.setItem('partwise.ideas.cache',JSON.stringify({at:Date.now(),items:rows,more:!!data.more}))}catch{}}
   drawIdeas()
   status(ideas,notice)
  }catch(e){if(ticket===revision)fail(ideas,e)}

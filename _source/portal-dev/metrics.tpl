@@ -2,7 +2,7 @@
 (()=>{
 'use strict'
 if(location.origin!=='https://alevelplan.com'&&location.origin!=='https://neo-icc.github.io'&&location.origin!=='https://www.alevelplan.com')return
-const api=location.hostname==='alevelplan.com'?'/api/':'https://api.alevelplan.com/'
+const api=(location.hostname==='alevelplan.com'||location.hostname==='www.alevelplan.com')?'/api/':'https://api.alevelplan.com/'
 async function request(path,body,tries=1){
  let last
  for(let attempt=0;attempt<tries;attempt++){
@@ -67,6 +67,7 @@ addEventListener('click',evt=>{
  timer=setTimeout(flush,1600)
 },true)
 addEventListener('pageshow',()=>{recover();report(1).catch(()=>{})})
+addEventListener('load',()=>setTimeout(()=>{try{if(navigator.connection&&navigator.connection.saveData)return;request('stats?offset=0').then(receive).catch(()=>{});request('ideas?offset=0&q=').then(d=>{try{localStorage.setItem('partwise.ideas.cache',JSON.stringify({at:Date.now(),items:d.items||[],more:!!d.more}))}catch{}}).catch(()=>{})}catch{}},2600))
 addEventListener('pagehide',flush)
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')flush()})
 window.partwiseCommunity={request,async stats(offset=0){
