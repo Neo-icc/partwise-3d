@@ -1,86 +1,343 @@
 {
  "body": [
   1200,
-  156337
+  177864,
+  [
+   [
+    "The fuselage joins wings, tail and gear.",
+    0.105,
+    2.975
+   ],
+   [
+    "Its nearly circular cabin section helps it carry the pressure difference.",
+    3.545,
+    7.235
+   ]
+  ]
  ],
  "cockpit": [
-  163537,
-  135798
+  185064,
+  153298,
+  [
+   [
+    "The crew commands control surfaces and thrust.",
+    0.02,
+    2.81
+   ],
+   [
+    "The nose need not point exactly along the flight path.",
+    3.075,
+    6.09
+   ]
+  ]
  ],
  "wing": [
-  305335,
-  175085
+  344362,
+  172347,
+  [
+   [
+    "Pressure over the wing produces a force.",
+    0.095,
+    2.555
+   ],
+   [
+    "Its component normal to the airflow is lift.",
+    2.56,
+    5.135
+   ],
+   [
+    "The wing also turns air downward.",
+    5.14,
+    7.155
+   ]
+  ]
  ],
  "flap": [
-  486420,
-  143779
+  522709,
+  158976,
+  [
+   [
+    "Lowering the inboard flaps increases camber.",
+    0.205,
+    2.655
+   ],
+   [
+    "This gives more lift at low speeds and usually adds drag.",
+    3.18,
+    6.285
+   ]
+  ]
  ],
  "aileron": [
-  636199,
-  141573
+  687685,
+  144576,
+  [
+   [
+    "The ailerons move in opposite directions.",
+    0.135,
+    2.295
+   ],
+   [
+    "Unequal lift rolls the aircraft around its long axis.",
+    2.765,
+    5.955
+   ]
+  ]
  ],
  "spoiler": [
-  783772,
-  127199
+  838261,
+  144576,
+  [
+   [
+    "After touchdown the spoilers rise, reducing lift and putting more weight on the tyres for braking.",
+    0.145,
+    5.795
+   ]
+  ]
  ],
  "nacelle": [
-  916971,
-  153789
+  988837,
+  168474,
+  [
+   [
+    "A turbofan accelerates gas aft, producing forward thrust.",
+    0.135,
+    3.945
+   ],
+   [
+    "In steady level flight thrust balances drag.",
+    4.38,
+    6.845
+   ]
+  ]
  ],
  "fan": [
-  1076760,
-  135709
+  1163311,
+  158014,
+  [
+   [
+    "The front fan draws in air.",
+    0.105,
+    1.835
+   ],
+   [
+    "Most of it passes around the core and travels aft through the bypass duct.",
+    2.28,
+    6.584
+   ]
+  ]
  ],
  "reverse": [
-  1218469,
-  172598
+  1327325,
+  196755,
+  [
+   [
+    "After landing, reversers redirect some bypass air forward to slow the aircraft.",
+    0.135,
+    5.235
+   ],
+   [
+    "The fan keeps turning in its original direction.",
+    5.54,
+    8.035
+   ]
+  ]
  ],
  "tail": [
-  1397067,
-  154602
+  1530080,
+  157838,
+  [
+   [
+    "The tailplane lies far from the centre of gravity.",
+    0.105,
+    2.765
+   ],
+   [
+    "Even a modest force can create a substantial pitching moment.",
+    3.16,
+    6.435
+   ]
+  ]
  ],
  "elevator": [
-  1557669,
-  185134
+  1693918,
+  177670,
+  [
+   [
+    "Up elevator usually increases downward force at the tail and raises the nose.",
+    0.315,
+    4.345
+   ],
+   [
+    "Climbing also depends on speed and available energy.",
+    4.64,
+    7.395
+   ]
+  ]
  ],
  "fin": [
-  1748803,
-  157636
+  1877588,
+  166036,
+  [
+   [
+    "The vertical fin adds directional stability.",
+    0.055,
+    2.675
+   ],
+   [
+    "In a sideslip it tends to turn the nose back into the relative wind.",
+    3.08,
+    6.835
+   ]
+  ]
  ],
  "rudder": [
-  1912439,
-  125463
+  2049624,
+  121919,
+  [
+   [
+    "The rudder controls yaw.",
+    0.085,
+    1.295
+   ],
+   [
+    "It helps reduce sideslip and align the aircraft with the turn.",
+    1.9,
+    4.955
+   ]
+  ]
  ],
  "gear": [
-  2043902,
-  138078
+  2177543,
+  138958,
+  [
+   [
+    "The landing gear absorbs touchdown loads.",
+    0.063,
+    2.443
+   ],
+   [
+    "Retracting the wheels after takeoff reduces drag.",
+    2.838,
+    5.413
+   ]
+  ]
  ],
  "scene0": [
-  2187980,
-  182153
+  2322501,
+  198260,
+  [
+   [
+    "Change the angle of attack and compare the flow above and below the wing.",
+    0.125,
+    3.905
+   ],
+   [
+    "At constant density, doubling speed quadruples dynamic pressure.",
+    4.36,
+    8.125
+   ]
+  ]
  ],
  "scene1": [
-  2376133,
-  150876
+  2526761,
+  158040,
+  [
+   [
+    "The aircraft accelerates and rotates.",
+    0.105,
+    2.215
+   ],
+   [
+    "Once airborne, it retracts the gear and gradually brings up the flaps.",
+    2.64,
+    6.555
+   ]
+  ]
  ],
  "scene2": [
-  2533009,
-  153238
+  2690801,
+  162849,
+  [
+   [
+    "One aileron rises while the other drops.",
+    0.0,
+    2.53
+   ],
+   [
+    "Banking tilts the lift vector, providing an inward force for the turn.",
+    3.005,
+    6.7
+   ]
+  ]
  ],
  "scene3": [
-  2692247,
-  170555
+  2859650,
+  178757,
+  [
+   [
+    "Watch the tail.",
+    0.013,
+    1.023
+   ],
+   [
+    "Up elevator pitches the nose up.",
+    1.518,
+    3.353
+   ],
+   [
+    "Pitch is measured from the horizon, angle of attack from the airflow.",
+    3.758,
+    7.293
+   ]
+  ]
  ],
  "scene4": [
-  2868802,
-  179978
+  3044407,
+  197568,
+  [
+   [
+    "At excessive angle of attack, flow separates over much of the upper wing and lift falls.",
+    0.125,
+    5.255
+   ],
+   [
+    "Reducing the angle helps the flow reattach.",
+    5.6,
+    7.965
+   ]
+  ]
  ],
  "scene5": [
-  3054780,
-  158948
+  3247975,
+  176157,
+  [
+   [
+    "Flaps and gear extend.",
+    0.015,
+    1.565
+   ],
+   [
+    "After touchdown the spoilers dump lift, while reverse thrust and wheel brakes slow the aircraft.",
+    2.02,
+    7.175
+   ]
+  ]
  ],
  "scene6": [
-  3219728,
-  189605
+  3430132,
+  214994,
+  [
+   [
+    "With thrust off, airspeed still produces lift.",
+    0.095,
+    3.275
+   ],
+   [
+    "The aircraft descends in a glide, spending gravitational potential energy to overcome drag.",
+    3.835,
+    8.775
+   ]
+  ]
  ]
 }

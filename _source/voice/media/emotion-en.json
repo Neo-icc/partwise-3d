@@ -1,82 +1,332 @@
 {
  "cortex": [
   1200,
-  159233
+  168768,
+  [
+   [
+    "Brain networks integrate sensory signals, memory, predictions and body state.",
+    0.105,
+    4.675
+   ],
+   [
+    "The moving lights are teaching symbols.",
+    4.98,
+    6.955
+   ]
+  ]
  ],
  "prefrontal": [
-  166433,
-  190790
+  175968,
+  177984,
+  [
+   [
+    "Prefrontal regions help reinterpret events using goals and new evidence.",
+    0.0,
+    4.215
+   ],
+   [
+    "Finding the source of a bang may change your judgment of danger.",
+    4.22,
+    7.235
+   ]
+  ]
  ],
  "amygdala": [
-  363223,
-  150094
+  359952,
+  164160,
+  [
+   [
+    "The amygdala helps us learn which cues matter.",
+    0.075,
+    2.595
+   ],
+   [
+    "Danger, surprise and rewards can all engage these nuclei.",
+    3.06,
+    6.455
+   ]
+  ]
  ],
  "hippocampus": [
-  519317,
-  160554
+  530112,
+  169679,
+  [
+   [
+    "The hippocampus supports contextual memory.",
+    0.115,
+    2.535
+   ],
+   [
+    "Footsteps at home and in an unfamiliar alley can mean very different things.",
+    2.98,
+    6.955
+   ]
+  ]
  ],
  "insula": [
-  685871,
-  153038
+  705791,
+  145155,
+  [
+   [
+    "The insula integrates signals such as heartbeat and breathing with outside information, contributing to awareness of the body.",
+    0.095,
+    5.915
+   ]
+  ]
  ],
  "hypothalamus": [
-  844909,
-  188672
+  856946,
+  185569,
+  [
+   [
+    "The hypothalamus coordinates autonomic and hormonal responses.",
+    0.003,
+    3.543
+   ],
+   [
+    "Nerve signals can act quickly, and some hormonal effects last longer.",
+    3.908,
+    7.503
+   ]
+  ]
  ],
  "stem": [
-  1039581,
-  173021
+  1048515,
+  169223,
+  [
+   [
+    "Brainstem circuits help regulate breathing and heart rate.",
+    0.582,
+    2.812
+   ],
+   [
+    "They also take part in the fast startle reflex to a sudden sound.",
+    3.287,
+    6.802
+   ]
+  ]
  ],
  "sympathetic": [
-  1218602,
-  159571
+  1223738,
+  158976,
+  [
+   [
+    "Increased sympathetic activity can speed the heart and promote sweating.",
+    0.175,
+    3.675
+   ],
+   [
+    "Different organs respond on different schedules.",
+    4.16,
+    6.395
+   ]
+  ]
  ],
  "vagus": [
-  1384173,
-  152205
+  1388714,
+  157099,
+  [
+   [
+    "The vagus carries sensory information back from organs.",
+    0.013,
+    3.053
+   ],
+   [
+    "Its parasympathetic output can also slow the heart.",
+    3.478,
+    6.253
+   ]
+  ]
  ],
  "adrenal": [
-  1542378,
-  172088
+  1551813,
+  172281,
+  [
+   [
+    "The adrenal medulla above each kidney can release adrenaline.",
+    0.115,
+    3.235
+   ],
+   [
+    "Physical recovery takes time even after danger passes.",
+    3.9,
+    7.178
+   ]
+  ]
  ],
  "heart": [
-  1720466,
-  163285
+  1730094,
+  165203,
+  [
+   [
+    "Autonomic activity changes heart rhythm.",
+    0.145,
+    2.345
+   ],
+   [
+    "A similar heart rate can accompany anxiety, joy or anticipation.",
+    2.88,
+    6.835
+   ]
+  ]
  ],
  "lungs": [
-  1889751,
-  172556
+  1901297,
+  187776,
+  [
+   [
+    "On inhalation the diaphragm descends and the chest expands.",
+    0.175,
+    3.755
+   ],
+   [
+    "Slow, comfortable breathing may help some people regulate arousal.",
+    4.28,
+    7.555
+   ]
+  ]
  ],
  "reward": [
-  2068307,
-  211614
+  2095073,
+  192960,
+  [
+   [
+    "The ventral striatum helps with reward prediction and learning.",
+    0.075,
+    3.025
+   ],
+   [
+    "Dopamine signals can reflect changing expectations and do not directly measure happiness.",
+    3.46,
+    7.555
+   ]
+  ]
  ],
  "scene0": [
-  2285921,
-  170978
+  2294033,
+  173952,
+  [
+   [
+    "A sudden bang startles you.",
+    0.075,
+    1.765
+   ],
+   [
+    "A quick reflex can occur alongside appraisal, followed by changes in heart rate and breathing.",
+    2.24,
+    6.955
+   ]
+  ]
  ],
  "scene1": [
-  2462899,
-  152006
+  2473985,
+  157881,
+  [
+   [
+    "You notice pieces of a burst balloon.",
+    0.005,
+    2.025
+   ],
+   [
+    "The sense of danger may fade quickly, while the heart takes longer to settle.",
+    2.43,
+    6.525
+   ]
+  ]
  ],
  "scene2": [
-  2620905,
-  193154
+  2637866,
+  208144,
+  [
+   [
+    "Good news arrives.",
+    0.205,
+    1.235
+   ],
+   [
+    "The gap between outcome and expectation shapes learning.",
+    1.66,
+    4.415
+   ],
+   [
+    "Joy also depends on memory, goals and bodily sensations.",
+    4.94,
+    8.555
+   ]
+  ]
  ],
  "scene3": [
-  2820059,
-  164827
+  2852010,
+  159166,
+  [
+   [
+    "Your heart races before a speech.",
+    0.095,
+    2.035
+   ],
+   [
+    "Interpreting that sensation as preparation for a challenge may change how you feel.",
+    2.36,
+    6.595
+   ]
+  ]
  ],
  "scene4": [
-  2990886,
-  168168
+  3017176,
+  195824,
+  [
+   [
+    "When a split seems unfair, we consider rules, intentions and experience.",
+    0.0,
+    5.095
+   ],
+   [
+    "Anger is one of several possible responses.",
+    5.565,
+    8.159
+   ]
+  ]
  ],
  "scene5": [
-  3165054,
-  170664
+  3219000,
+  161196,
+  [
+   [
+    "Watch the diaphragm move.",
+    0.115,
+    1.435
+   ],
+   [
+    "Heart rate may vary slightly across each breath.",
+    1.8,
+    3.855
+   ],
+   [
+    "This is one possible rhythm, and people differ.",
+    4.2,
+    6.565
+   ]
+  ]
  ],
  "scene6": [
-  3341718,
-  197572
+  3386196,
+  204900,
+  [
+   [
+    "Keep heart rate fixed.",
+    0.065,
+    1.485
+   ],
+   [
+    "Switch between an alley, a roller coaster and a reunion.",
+    1.84,
+    4.925
+   ],
+   [
+    "Context and memory change what the same signal can mean.",
+    5.42,
+    8.515
+   ]
+  ]
  ]
 }
