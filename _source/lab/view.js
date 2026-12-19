@@ -194,22 +194,30 @@ export function studio(id,ui,select,update){
   }
  }
  const point=e=>({x:e.clientX,y:e.clientY}),distance=()=>{const [a,b]=pointers.values();return Math.hypot(a.x-b.x,a.y-b.y)}
+ let handledTouch=false
  function down(e){
   if(e.button!==0&&e.button!==2)return
+  const label=e.target.closest('#labels button[data-part]')
+  if(!pointers.size)handledTouch=false
+  // Mouse and keyboard keep native button clicks. Touch labels and geometry
+  // share one stable capture target, even if a moving label is replaced.
+  if(e.target!==canvas&&(!label||e.pointerType==='mouse'))return
+  if(e.pointerType!=='mouse')handledTouch=true
   canvas.setPointerCapture(e.pointerId)
   pointers.set(e.pointerId,point(e))
   pose=null;hover=null;tooltip.hidden=true
-  drag={...point(e),prev:point(e),moved:pointers.size>1,pan:e.shiftKey||e.button===2,span:pointers.size>1?distance():0}
+  drag={...point(e),part:label?.dataset.part,moved:pointers.size>1,pan:e.shiftKey||e.button===2,span:pointers.size>1?distance():0}
   canvas.style.cursor='grabbing'
  }
  function move(e){
   if(!pointers.has(e.pointerId)||!drag){
-   if(e.pointerType==='mouse'){hover=point(e);request()}
+   if(e.target===canvas&&e.pointerType==='mouse'){hover=point(e);request()}
    return
   }
   const old=pointers.get(e.pointerId),dx=e.clientX-old.x,dy=e.clientY-old.y
   pointers.set(e.pointerId,point(e))
-  if(pointers.size>1){
+  if(pointers.size>2)return
+  if(pointers.size===2){
    const span=distance();if(drag.span>3)magnify(span/drag.span);drag.span=span
    panX-=dx/w;panY+=dy/h;drag.moved=true
   }else{
@@ -224,14 +232,33 @@ export function studio(id,ui,select,update){
  function upPointer(e){
   if(!pointers.has(e.pointerId))return
   pointers.delete(e.pointerId)
-  if(drag&&!drag.moved&&e.type==='pointerup'){
-   const id=pick(point(e));if(id)select(id)
+  if(pointers.size){
+   drag.moved=true
+   drag.span=pointers.size===2?distance():0
+   return
   }
-  if(!pointers.size){canvas.style.cursor='grab';drag=null}
+  const tap=drag&&!drag.moved&&e.type==='pointerup'&&Math.hypot(e.clientX-drag.x,e.clientY-drag.y)<=5
+  const part=drag?.part
+  canvas.style.cursor='grab';drag=null
+  if(tap){
+   const id=part||pick(point(e));if(id)select(id)
+  }
  }
- canvas.addEventListener('pointerdown',down)
- canvas.addEventListener('pointermove',move)
+ stage.addEventListener('pointerdown',down)
+ stage.addEventListener('pointermove',move)
+ // Some touch browsers also synthesize a click on the original label.
+ // A keyboard activation has detail 0 and must still work.
+ stage.addEventListener('click',e=>{
+  if(handledTouch&&e.detail&&e.target.closest('#labels button')){
+   e.preventDefault();e.stopPropagation()
+  }
+ },true)
  for(const k of ['pointercancel','lostpointercapture','pointerup'])canvas.addEventListener(k,upPointer)
+ function cancelGesture(){
+  for(const id of pointers.keys())if(canvas.hasPointerCapture(id))canvas.releasePointerCapture(id)
+  pointers.clear();drag=null;hover=null;tooltip.hidden=true;canvas.style.cursor='grab'
+ }
+ window.addEventListener('blur',cancelGesture)
  canvas.addEventListener('pointerleave',()=>{hover=null;tooltip.hidden=true})
  canvas.oncontextmenu=e=>e.preventDefault()
  canvas.addEventListener('wheel',e=>{e.preventDefault();magnify(Math.exp(-e.deltaY*.0013))},{passive:false})
@@ -241,7 +268,7 @@ export function studio(id,ui,select,update){
   else return
   e.preventDefault();pose=null;request()
  }
- document.addEventListener('visibilitychange',()=>{then=0;request()})
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)cancelGesture();then=0;request()})
  adjust();refresh()
  return {view,refresh,separate,magnify,seek,request,adjust,parts,defaults,guide,software:renderer.software}
 }

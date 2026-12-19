@@ -1,4 +1,6 @@
 #stage:before{display:none}
+/* Label and canvas contacts belong to the same gesture, including mixed pinches. */
+#stage,#labels button{touch-action:none}
 #app[data-topic=rocket] #viewer{background:radial-gradient(ellipse,#e2effa66,transparent 69%)}
 #app[data-topic=emotion] #viewer{background:radial-gradient(ellipse,#f9eae755,transparent 70%)}
 #demos{margin:16px 0;gap:6px}
@@ -92,17 +94,22 @@
 #views button{white-space:nowrap}
 @media(max-height:780px),(max-width:960px){#meter{display:none}}
 @media(max-width:960px) and (orientation:portrait){
- #views{left:calc(var(--l) + 85px)}
+ #app header{gap:4px}
+ #app header :is(#to-library,nav,#views){flex:0 0 auto}
+ #app header #views{position:static;transform:none}
+ #app #deck #play{white-space:nowrap;gap:5px;padding-inline:8px}
  #views button{padding:0 6px;font-size:11px}
 }
 @media(max-width:400px) and (orientation:portrait){
- #app header #views{left:calc(var(--l) + 75px)}
  #app header #views button{padding:0 5px;font-size:10px}
 }
+@media(max-width:380px) and (orientation:portrait){
+ #app header .go-library svg{display:none}
+ #app header #views button{padding-inline:4px}
+}
 @media(max-width:355px) and (orientation:portrait){
- #app header #views{left:calc(var(--l) + 60px)}
  #app header #views button{padding:0 3px;font-size:10px}
+ #app header nav button,#app header #restore{min-width:30px}
  #app .go-library{padding:4px}
- #app .go-library svg{display:none}
  #app #catalog{padding:0 5px}
 }
