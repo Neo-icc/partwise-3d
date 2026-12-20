@@ -1,0 +1,639 @@
+{
+ "cornea": [
+  1200,
+  171331,
+  [
+   [
+    "The cornea curves over the front of the eye.",
+    0,
+    2.18
+   ],
+   [
+    "Light bends most here because the refractive indices of air and cornea differ so much.",
+    2.18,
+    7.1388
+   ]
+  ]
+ ],
+ "aqueous": [
+  178531,
+  161295,
+  [
+   [
+    "Aqueous humour fills the space between cornea and lens.",
+    0,
+    3.24
+   ],
+   [
+    "It nourishes both tissues and helps maintain eye pressure.",
+    3.24,
+    6.7206
+   ]
+  ]
+ ],
+ "iris": [
+  345826,
+  163354,
+  [
+   [
+    "The iris is a coloured diaphragm.",
+    0,
+    2.15
+   ],
+   [
+    "Its circular muscle constricts the pupil.",
+    2.15,
+    4.58
+   ],
+   [
+    "Radial muscle fibres dilate it.",
+    4.58,
+    6.8064
+   ]
+  ]
+ ],
+ "pupil": [
+  515180,
+  150440,
+  [
+   [
+    "The pupil is the opening in the iris.",
+    0,
+    2.3
+   ],
+   [
+    "Halving its diameter leaves only a quarter of the area for light to enter.",
+    2.3,
+    6.2683
+   ]
+  ]
+ ],
+ "lens": [
+  671620,
+  157435,
+  [
+   [
+    "The elastic lens rounds up for near objects.",
+    0,
+    2.77
+   ],
+   [
+    "Its steeper surfaces bend diverging rays to meet on the retina.",
+    2.77,
+    6.5598
+   ]
+  ]
+ ],
+ "ciliary": [
+  835055,
+  163291,
+  [
+   [
+    "The ciliary muscle encircles the lens.",
+    0,
+    2.36
+   ],
+   [
+    "Contraction narrows the ring and reduces tension in the suspensory fibres.",
+    2.36,
+    6.8038
+   ]
+  ]
+ ],
+ "zonules": [
+  1004346,
+  151720,
+  [
+   [
+    "These fine fibres link the ciliary body to the lens.",
+    0,
+    3.06
+   ],
+   [
+    "For distant vision, they pull the lens into a flatter shape.",
+    3.06,
+    6.3217
+   ]
+  ]
+ ],
+ "vitreous": [
+  1162066,
+  137826,
+  [
+   [
+    "A transparent gel fills most of the space behind the lens.",
+    0,
+    3.32
+   ],
+   [
+    "Light crosses it on its way to the retina.",
+    3.32,
+    5.7428
+   ]
+  ]
+ ],
+ "sclera": [
+  1305892,
+  95616,
+  [
+   [
+    "The tough white sclera protects the eye and anchors the muscles that turn it.",
+    0,
+    3.984
+   ]
+  ]
+ ],
+ "choroid": [
+  1407508,
+  154909,
+  [
+   [
+    "The choroid lies between sclera and retina.",
+    0,
+    2.65
+   ],
+   [
+    "Blood vessels feed the outer retina, and pigment absorbs stray light.",
+    2.65,
+    6.4545
+   ]
+  ]
+ ],
+ "retina": [
+  1568417,
+  207437,
+  [
+   [
+    "The retina is neural tissue.",
+    0,
+    1.93
+   ],
+   [
+    "Receptors convert light into electrical changes.",
+    1.93,
+    5.03
+   ],
+   [
+    "Local circuits start processing features such as contrast.",
+    5.03,
+    8.6432
+   ]
+  ]
+ ],
+ "fovea": [
+  1781854,
+  139871,
+  [
+   [
+    "The letter you look directly at lands on the fovea.",
+    0,
+    2.85
+   ],
+   [
+    "Densely packed cones here resolve fine detail.",
+    2.85,
+    5.828
+   ]
+  ]
+ ],
+ "disc": [
+  1927725,
+  146981,
+  [
+   [
+    "Nerve fibres leave the eye through the optic disc.",
+    0,
+    2.77
+   ],
+   [
+    "Its lack of light receptors creates a natural blind spot.",
+    2.77,
+    6.1242
+   ]
+  ]
+ ],
+ "nerve": [
+  2080706,
+  174045,
+  [
+   [
+    "The optic nerve consists of retinal ganglion cell axons.",
+    0,
+    3.61
+   ],
+   [
+    "It carries trains of impulses for further processing in the brain.",
+    3.61,
+    7.2519
+   ]
+  ]
+ ],
+ "scene0_0": [
+  2260751,
+  143650,
+  [
+   [
+    "How do you see an arrow?",
+    0,
+    1.31
+   ],
+   [
+    "Light reflects off it in many directions.",
+    1.31,
+    3.83
+   ],
+   [
+    "A small fraction reaches your eye.",
+    3.83,
+    5.9854
+   ]
+  ]
+ ],
+ "scene0_1": [
+  2410401,
+  173906,
+  [
+   [
+    "Watch the clear dome at the front.",
+    0,
+    2.0
+   ],
+   [
+    "As light enters the cornea from air, the rays bend towards each other.",
+    2.0,
+    5.82
+   ],
+   [
+    "This is refraction.",
+    5.82,
+    7.2461
+   ]
+  ]
+ ],
+ "scene0_2": [
+  2590307,
+  176467,
+  [
+   [
+    "The cornea supplies most of the focusing power.",
+    0,
+    2.72
+   ],
+   [
+    "The lens fine tunes it.",
+    2.72,
+    4.38
+   ],
+   [
+    "Light then crosses the vitreous to reach the retina.",
+    4.38,
+    7.3528
+   ]
+  ]
+ ],
+ "scene1_0": [
+  2772774,
+  156000,
+  [
+   [
+    "Imagine stepping out into sunlight.",
+    0,
+    2.17
+   ],
+   [
+    "Look at the iris.",
+    2.17,
+    3.27
+   ],
+   [
+    "The dark circle in the middle is an opening called the pupil.",
+    3.27,
+    6.5
+   ]
+  ]
+ ],
+ "scene1_1": [
+  2934774,
+  192282,
+  [
+   [
+    "Bright light triggers a reflex.",
+    0,
+    1.86
+   ],
+   [
+    "The circular muscle in the iris contracts and narrows the opening.",
+    1.86,
+    5.64
+   ],
+   [
+    "In dim light the pupil widens again.",
+    5.64,
+    8.0117
+   ]
+  ]
+ ],
+ "scene1_2": [
+  3133056,
+  174330,
+  [
+   [
+    "Area depends on the square of diameter.",
+    0,
+    2.28
+   ],
+   [
+    "Halve the diameter, and under the same lighting only about a quarter as much light gets through.",
+    2.28,
+    7.2637
+   ]
+  ]
+ ],
+ "scene2_0": [
+  3313386,
+  156385,
+  [
+   [
+    "Shift your gaze from a distant tree to a book in your hand.",
+    0,
+    3.17
+   ],
+   [
+    "Rays from a single point on the nearby page spread out more.",
+    3.17,
+    6.516
+   ]
+  ]
+ ],
+ "scene2_1": [
+  3475771,
+  166203,
+  [
+   [
+    "Look around the lens.",
+    0,
+    1.24
+   ],
+   [
+    "The ciliary muscle contracts.",
+    1.24,
+    2.96
+   ],
+   [
+    "Its ring gets smaller, so tension in the fibres actually decreases.",
+    2.96,
+    6.9251
+   ]
+  ]
+ ],
+ "scene2_2": [
+  3647974,
+  163318,
+  [
+   [
+    "The elastic lens thickens.",
+    0,
+    2.04
+   ],
+   [
+    "The extra curvature gives it more focusing power, bringing the nearby print into focus.",
+    2.04,
+    6.8049
+   ]
+  ]
+ ],
+ "scene2_3": [
+  3817292,
+  182493,
+  [
+   [
+    "Look into the distance again.",
+    0,
+    1.86
+   ],
+   [
+    "The muscle relaxes, the fibres tighten, and the lens flattens.",
+    1.86,
+    5.51
+   ],
+   [
+    "This process is accommodation.",
+    5.51,
+    7.6039
+   ]
+  ]
+ ],
+ "scene3_0": [
+  4005785,
+  131042,
+  [
+   [
+    "Imagine an arrow with an orange tip and a blue base.",
+    0,
+    3.11
+   ],
+   [
+    "Follow the orange rays through the pupil.",
+    3.11,
+    5.4601
+   ]
+  ]
+ ],
+ "scene3_1": [
+  4142827,
+  162258,
+  [
+   [
+    "Light from the top reaches the lower retina.",
+    0,
+    2.61
+   ],
+   [
+    "The blue rays do the opposite.",
+    2.61,
+    4.44
+   ],
+   [
+    "That is how the image becomes inverted.",
+    4.44,
+    6.7607
+   ]
+  ]
+ ],
+ "scene3_2": [
+  4311085,
+  181107,
+  [
+   [
+    "The brain uses the pattern of signals, together with motion and experience, to work out direction.",
+    0,
+    5.19
+   ],
+   [
+    "There is no little screen inside your head.",
+    5.19,
+    7.5461
+   ]
+  ]
+ ],
+ "scene4_0": [
+  4498192,
+  175444,
+  [
+   [
+    "The retina has two main kinds of light receptor.",
+    0,
+    2.82
+   ],
+   [
+    "At dusk you can see an outline, yet struggle to see the colour of a shirt.",
+    2.82,
+    6.68
+   ],
+   [
+    "Why?",
+    6.68,
+    7.3102
+   ]
+  ]
+ ],
+ "scene4_1": [
+  4679636,
+  169672,
+  [
+   [
+    "Rods are especially sensitive in dim light.",
+    0,
+    2.6
+   ],
+   [
+    "In brighter light, comparing the responses of three cone types gives us colour vision.",
+    2.6,
+    7.0697
+   ]
+  ]
+ ],
+ "scene4_2": [
+  4855308,
+  127130,
+  [
+   [
+    "As you read, tiny eye movements put the next letters on the fovea, where cones are packed most densely.",
+    0,
+    5.2971
+   ]
+  ]
+ ],
+ "scene5_0": [
+  4988438,
+  162063,
+  [
+   [
+    "Absorbing light starts a chemical cascade.",
+    0,
+    2.58
+   ],
+   [
+    "The receptor's voltage changes and it releases less neurotransmitter.",
+    2.58,
+    6.7526
+   ]
+  ]
+ ],
+ "scene5_1": [
+  5156501,
+  204876,
+  [
+   [
+    "Bipolar cells relay these changes to ganglion cells.",
+    0,
+    3.27
+   ],
+   [
+    "Ganglion cells fire electrical impulses, and their axons converge at the optic disc.",
+    3.27,
+    8.5365
+   ]
+  ]
+ ],
+ "scene5_2": [
+  5367377,
+  154290,
+  [
+   [
+    "There are no light receptors at the disc, so each eye has a blind spot.",
+    0,
+    3.81
+   ],
+   [
+    "Overlapping visual fields usually hide it.",
+    3.81,
+    6.4287
+   ]
+  ]
+ ],
+ "scene5_3": [
+  5527667,
+  222470,
+  [
+   [
+    "Signals travel along the optic nerves.",
+    0,
+    2.35
+   ],
+   [
+    "Some fibres cross at the optic chiasm.",
+    2.35,
+    4.92
+   ],
+   [
+    "Most signals pass through the thalamus to visual cortex at the back of the brain.",
+    4.92,
+    9.2696
+   ]
+  ]
+ ],
+ "scene6_0": [
+  5756137,
+  144765,
+  [
+   [
+    "With the eye relaxed and looking far away, an eye that is too long or too powerful brings the rays together too early.",
+    0,
+    6.0319
+   ]
+  ]
+ ],
+ "scene6_1": [
+  5906902,
+  161797,
+  [
+   [
+    "By the time light reaches the retina, it has spread out again.",
+    0,
+    3.17
+   ],
+   [
+    "Each point becomes a patch of light, so distant letters look blurred.",
+    3.17,
+    6.7415
+   ]
+  ]
+ ],
+ "scene6_2": [
+  6074699,
+  164399,
+  [
+   [
+    "Add a diverging spectacle lens.",
+    0,
+    2.11
+   ],
+   [
+    "It spreads incoming light a little so the eye brings it to a focus farther back, on the retina.",
+    2.11,
+    6.85
+   ]
+  ]
+ ]
+}

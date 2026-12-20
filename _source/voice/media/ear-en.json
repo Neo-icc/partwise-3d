@@ -1,0 +1,654 @@
+{
+ "pinna": [
+  1200,
+  183304,
+  [
+   [
+    "Folds of the outer ear filter frequencies differently for each direction.",
+    0,
+    3.9
+   ],
+   [
+    "This helps the brain distinguish front from back and above from below.",
+    3.9,
+    7.6377
+   ]
+  ]
+ ],
+ "canal": [
+  190504,
+  161311,
+  [
+   [
+    "The ear canal directs pressure fluctuations to the eardrum.",
+    0,
+    3.29
+   ],
+   [
+    "Like a short tube closed at one end, it boosts some frequencies.",
+    3.29,
+    6.7213
+   ]
+  ]
+ ],
+ "drum": [
+  357815,
+  154844,
+  [
+   [
+    "The eardrum separates the outer and middle ear.",
+    0,
+    2.64
+   ],
+   [
+    "Rapid changes in pressure difference move the membrane back and forth.",
+    2.64,
+    6.4518
+   ]
+  ]
+ ],
+ "malleus": [
+  518659,
+  159989,
+  [
+   [
+    "The handle of the malleus attaches to the eardrum.",
+    0,
+    2.7
+   ],
+   [
+    "As the membrane moves, this tiny bone rocks and drives the incus.",
+    2.7,
+    6.6662
+   ]
+  ]
+ ],
+ "incus": [
+  684648,
+  184416,
+  [
+   [
+    "The incus sits between the malleus and stapes.",
+    0,
+    2.93
+   ],
+   [
+    "With the malleus it forms a lever that helps transmit vibration from air into fluid.",
+    2.93,
+    7.684
+   ]
+  ]
+ ],
+ "stapes": [
+  875064,
+  182026,
+  [
+   [
+    "The stapes resembles a tiny stirrup.",
+    0,
+    2.46
+   ],
+   [
+    "Its footplate fits the oval window.",
+    2.46,
+    4.66
+   ],
+   [
+    "Each movement pushes or pulls on inner ear fluid.",
+    4.66,
+    7.5844
+   ]
+  ]
+ ],
+ "oval": [
+  1063090,
+  143344,
+  [
+   [
+    "The oval window is the entrance to the inner ear.",
+    0,
+    2.63
+   ],
+   [
+    "An elastic ring holds the footplate of the stapes here.",
+    2.63,
+    5.9727
+   ]
+  ]
+ ],
+ "round": [
+  1212434,
+  173840,
+  [
+   [
+    "Cochlear fluid hardly compresses.",
+    0,
+    2.3
+   ],
+   [
+    "When the stapes moves in, the round window usually bulges out, allowing the fluid to move.",
+    2.3,
+    7.2433
+   ]
+  ]
+ ],
+ "tube": [
+  1392274,
+  186879,
+  [
+   [
+    "During a yawn or swallow this tube briefly opens between the middle ear and the back of the nose.",
+    0,
+    5.11
+   ],
+   [
+    "This helps equalise pressure across the eardrum.",
+    5.11,
+    7.7866
+   ]
+  ]
+ ],
+ "cochlea": [
+  1585153,
+  182937,
+  [
+   [
+    "The cochlea is a spiral of fluid filled chambers.",
+    0,
+    2.86
+   ],
+   [
+    "Its basilar membrane changes in width and stiffness, separating different frequencies.",
+    2.86,
+    7.6224
+   ]
+  ]
+ ],
+ "membrane": [
+  1774090,
+  210732,
+  [
+   [
+    "The basilar membrane is narrow and stiff near the base, responding best to high frequencies.",
+    0,
+    4.87
+   ],
+   [
+    "The wider, more flexible apex responds best to low frequencies.",
+    4.87,
+    8.7805
+   ]
+  ]
+ ],
+ "hair": [
+  1990822,
+  200742,
+  [
+   [
+    "Tiny bundles project from the hair cells.",
+    0,
+    2.44
+   ],
+   [
+    "Bending them changes which ion channels are open, converting mechanical motion into voltage changes.",
+    2.44,
+    8.3643
+   ]
+  ]
+ ],
+ "auditory": [
+  2197564,
+  195286,
+  [
+   [
+    "Auditory fibres carry activity from different places in the cochlea to the brainstem.",
+    0,
+    4.79
+   ],
+   [
+    "Which fibres fire, their rate and timing all carry clues.",
+    4.79,
+    8.1369
+   ]
+  ]
+ ],
+ "vestibule": [
+  2398850,
+  205985,
+  [
+   [
+    "The three semicircular canals sense head rotation.",
+    0,
+    3.26
+   ],
+   [
+    "Organs in the vestibule sense linear acceleration and gravity.",
+    3.26,
+    7.02
+   ],
+   [
+    "Both support balance.",
+    7.02,
+    8.5827
+   ]
+  ]
+ ],
+ "scene0_0": [
+  2610835,
+  146725,
+  [
+   [
+    "Close your eyes and imagine a sound.",
+    0,
+    2.35
+   ],
+   [
+    "How do you know where it came from?",
+    2.35,
+    4.13
+   ],
+   [
+    "Start at the outer ear, the pinna.",
+    4.13,
+    6.1135
+   ]
+  ]
+ ],
+ "scene0_1": [
+  2763560,
+  183118,
+  [
+   [
+    "The folds filter sound differently by direction.",
+    0,
+    2.78
+   ],
+   [
+    "Your brain also compares timing and level between your two ears to locate the source.",
+    2.78,
+    7.6299
+   ]
+  ]
+ ],
+ "scene0_2": [
+  2952678,
+  179014,
+  [
+   [
+    "Follow the ear canal inward.",
+    0,
+    1.84
+   ],
+   [
+    "Air molecules move back and forth locally.",
+    1.84,
+    4.35
+   ],
+   [
+    "What travels down the canal is the changing pressure.",
+    4.35,
+    7.4589
+   ]
+  ]
+ ],
+ "scene1_0": [
+  3137692,
+  141135,
+  [
+   [
+    "Changing pressure across the eardrum makes it vibrate.",
+    0,
+    2.98
+   ],
+   [
+    "The slim handle fixed to it belongs to the malleus.",
+    2.98,
+    5.8806
+   ]
+  ]
+ ],
+ "scene1_1": [
+  3284827,
+  162799,
+  [
+   [
+    "The malleus rocks the incus.",
+    0,
+    1.99
+   ],
+   [
+    "The incus pushes the stirrup shaped stapes.",
+    1.99,
+    4.8
+   ],
+   [
+    "This chain reaches the inner ear.",
+    4.8,
+    6.7833
+   ]
+  ]
+ ],
+ "scene1_2": [
+  3453626,
+  208540,
+  [
+   [
+    "The drum collects force over a large area.",
+    0,
+    2.72
+   ],
+   [
+    "The stapes has a tiny footplate.",
+    2.72,
+    4.58
+   ],
+   [
+    "That difference and the lever action raise pressure at the oval window.",
+    4.58,
+    8.6892
+   ]
+  ]
+ ],
+ "scene1_3": [
+  3668166,
+  183641,
+  [
+   [
+    "Why does that matter?",
+    0,
+    1.09
+   ],
+   [
+    "At a direct boundary between air and fluid, much sound energy would reflect.",
+    1.09,
+    5.44
+   ],
+   [
+    "The middle ear lets more energy through.",
+    5.44,
+    7.6517
+   ]
+  ]
+ ],
+ "scene2_0": [
+  3857807,
+  161637,
+  [
+   [
+    "Move closer to the oval window.",
+    0,
+    1.89
+   ],
+   [
+    "The footplate of the stapes moves in and out like a piston, displacing inner ear fluid.",
+    1.89,
+    6.7349
+   ]
+  ]
+ ],
+ "scene2_1": [
+  4025444,
+  154961,
+  [
+   [
+    "Fluid is hard to compress.",
+    0,
+    1.9
+   ],
+   [
+    "As the stapes pushes in, the round window usually bulges out to make room.",
+    1.9,
+    6.4567
+   ]
+  ]
+ ],
+ "scene2_2": [
+  4186405,
+  173815,
+  [
+   [
+    "Pressure differences between cochlear chambers move the basilar membrane.",
+    0,
+    4.0
+   ],
+   [
+    "A travelling wave runs from the base towards the apex.",
+    4.0,
+    7.2423
+   ]
+  ]
+ ],
+ "scene3_0": [
+  4366220,
+  192207,
+  [
+   [
+    "Imagine unrolling the spiral.",
+    0,
+    2.24
+   ],
+   [
+    "The basilar membrane is narrow and stiff at its entrance, the base, and broad and flexible near the apex.",
+    2.24,
+    8.0086
+   ]
+  ]
+ ],
+ "scene3_1": [
+  4564427,
+  169157,
+  [
+   [
+    "Listen to the low note.",
+    0,
+    1.45
+   ],
+   [
+    "There are fewer cycles each second.",
+    1.45,
+    3.47
+   ],
+   [
+    "The wave travels past the base and peaks closer to the apex.",
+    3.47,
+    7.0482
+   ]
+  ]
+ ],
+ "scene3_2": [
+  4739584,
+  193492,
+  [
+   [
+    "As pitch rises, the strongest vibration moves towards the base.",
+    0,
+    3.74
+   ],
+   [
+    "The brain uses both the active nerve fibres and their timing to judge pitch.",
+    3.74,
+    8.0622
+   ]
+  ]
+ ],
+ "scene4_0": [
+  4939076,
+  150079,
+  [
+   [
+    "Keep the frequency fixed.",
+    0,
+    1.56
+   ],
+   [
+    "First listen to a quiet sound.",
+    1.56,
+    3.57
+   ],
+   [
+    "The eardrum moves only a little way back and forth.",
+    3.57,
+    6.2533
+   ]
+  ]
+ ],
+ "scene4_1": [
+  5095155,
+  160585,
+  [
+   [
+    "Increase the pressure amplitude.",
+    0,
+    2.05
+   ],
+   [
+    "The number of cycles per second stays the same, but the drum and bones move farther.",
+    2.05,
+    6.691
+   ]
+  ]
+ ],
+ "scene4_2": [
+  5261740,
+  177671,
+  [
+   [
+    "The most sensitive place in the cochlea stays about the same.",
+    0,
+    3.31
+   ],
+   [
+    "The neural response grows.",
+    3.31,
+    5.17
+   ],
+   [
+    "You hear the same note, only louder.",
+    5.17,
+    7.403
+   ]
+  ]
+ ],
+ "scene5_0": [
+  5445411,
+  175213,
+  [
+   [
+    "Zoom into a small patch of the basilar membrane.",
+    0,
+    2.84
+   ],
+   [
+    "Its motion bends the bundles on hair cells, like wind moving a row of grass.",
+    2.84,
+    7.3005
+   ]
+  ]
+ ],
+ "scene5_1": [
+  5626624,
+  172045,
+  [
+   [
+    "When a bundle bends towards its tallest row, more channels open.",
+    0,
+    3.72
+   ],
+   [
+    "Potassium ions enter and the cell voltage changes.",
+    3.72,
+    7.1685
+   ]
+  ]
+ ],
+ "scene5_2": [
+  5804669,
+  173176,
+  [
+   [
+    "Inner hair cells release more transmitter, making nerve impulses more likely.",
+    0,
+    4.09
+   ],
+   [
+    "Outer hair cells help amplify small vibrations.",
+    4.09,
+    7.2157
+   ]
+  ]
+ ],
+ "scene5_3": [
+  5983845,
+  189032,
+  [
+   [
+    "Signals pass through the brainstem and thalamus to auditory cortex in the temporal lobe.",
+    0,
+    4.9
+   ],
+   [
+    "Networks working together let you recognise a voice.",
+    4.9,
+    7.8763
+   ]
+  ]
+ ],
+ "scene6_0": [
+  6178877,
+  172908,
+  [
+   [
+    "As a plane descends, outside pressure rises.",
+    0,
+    2.69
+   ],
+   [
+    "If middle ear pressure lags, the eardrum bows inward and your ear may feel blocked.",
+    2.69,
+    7.2045
+   ]
+  ]
+ ],
+ "scene6_1": [
+  6357785,
+  168216,
+  [
+   [
+    "Swallowing can briefly open the Eustachian tube to the back of the nose.",
+    0,
+    3.82
+   ],
+   [
+    "Air enters the middle ear, reducing the pressure difference.",
+    3.82,
+    7.009
+   ]
+  ]
+ ],
+ "scene6_2": [
+  6532001,
+  226259,
+  [
+   [
+    "Notice three loops beside the cochlea.",
+    0,
+    2.4
+   ],
+   [
+    "They sense head rotation.",
+    2.4,
+    4.21
+   ],
+   [
+    "Nearby otolith organs sense linear acceleration and gravity.",
+    4.21,
+    8.07
+   ],
+   [
+    "They help you balance.",
+    8.07,
+    9.4275
+   ]
+  ]
+ ]
+}
