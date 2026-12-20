@@ -16,7 +16,8 @@ sid, speed = {"zh": (49, 1.0), "en": (17, 1.025)}[lang]
 # Homophones for polyphonic characters in the stock Mandarin dictionary.
 def spoken(s):
     if lang == "en":
-        return s
+        return s.replace("stapes", "stay pees").replace("Stapes", "Stay pees")
+    s=s.replace("咽鼓管","烟鼓管").replace("鼻咽部","鼻烟部").replace("行波","形波")
     for a, b in [('上行','向上运动'),('三相','三项'),('一相电','一项电'),('转得','转的')]:
         s=s.replace(a,b)
     return s
