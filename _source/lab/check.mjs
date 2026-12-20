@@ -65,10 +65,18 @@ function audio(id,keys){
 for(const id of Object.keys(defaults)){
  const {create}=await import('./'+id+'.js')
  const scene=new T.Scene(),model=create(scene)
- const {list,demos}=JSON.parse(readFileSync(new URL('./'+id+'.json',import.meta.url)))
+ const {list,demos,cues}=JSON.parse(readFileSync(new URL('./'+id+'.json',import.meta.url)))
  const ids=list.map(r=>r[0])
  assert.deepEqual([...ids].sort(),model.parts.map(p=>p.id).sort())
- audio(id,[...ids,...demos.map((_,i)=>'scene'+i)])
+ const keys=cues?cues.flat().map(line=>line[0]):demos.map((_,i)=>'scene'+i)
+ if(cues){
+  assert.equal(cues.length,demos.length)
+  for(const [key,targets,zh,en] of cues.flat()){
+   assert.ok(zh&&en&&key)
+   for(const part of targets.split(' '))assert.ok(model.ids[part],part)
+  }
+ }
+ audio(id,[...ids,...keys])
  for(const [mode,demo] of demos.entries()){
   for(const k of demo[2].split(' ').filter(Boolean))assert.ok(model.ids[k],k)
   const ui={mode,params:{...defaults[id]},chosen:new Set(),visibility:'ghost',energy:true,explode:0,playing:true,section:false,aspect:1.6}

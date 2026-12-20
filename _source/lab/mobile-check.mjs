@@ -90,5 +90,5 @@ async function run(topic){
   console.log('PASS',topic,'label-first and canvas-first pinch, cancellation, tap, keyboard, bilingual header, tablet return')
  }finally{await page.close()}
 }
-try{for(const topic of ['plane','rocket','emotion'])await run(topic)}
+try{for(const topic of ['eye','ear','plane','rocket','emotion'])await run(topic)}
 finally{server?.close();await browser.close()}

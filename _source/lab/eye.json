@@ -1,0 +1,321 @@
+{
+ "list": [
+  [
+   "cornea",
+   "角膜",
+   "Cornea",
+   "角膜是眼球前方透明的弧面。空气和角膜的折射率相差很大，光在这里发生最明显的偏折。",
+   "The cornea curves over the front of the eye. Light bends most here because the refractive indices of air and cornea differ so much.",
+   false
+  ],
+  [
+   "aqueous",
+   "房水",
+   "Aqueous humour",
+   "角膜和晶状体之间充满房水。它给缺乏血管的角膜和晶状体提供营养，也参与维持眼压。",
+   "Aqueous humour fills the space between cornea and lens. It nourishes both tissues and helps maintain eye pressure.",
+   false
+  ],
+  [
+   "iris",
+   "虹膜",
+   "Iris",
+   "虹膜是有颜色的肌肉隔膜。环形肌收缩时，瞳孔变小。放射状的肌肉收缩时，瞳孔变大。",
+   "The iris is a coloured diaphragm. Its circular muscle constricts the pupil. Radial muscle fibres dilate it.",
+   true
+  ],
+  [
+   "pupil",
+   "瞳孔",
+   "Pupil",
+   "瞳孔是虹膜中央的开口。直径减半时，开口面积只剩四分之一。",
+   "The pupil is the opening in the iris. Halving its diameter leaves only a quarter of the area for light to enter.",
+   true
+  ],
+  [
+   "lens",
+   "晶状体",
+   "Lens",
+   "晶状体有弹性。看近处时它变厚，表面更弯，能让发散的光线会聚在视网膜上。",
+   "The elastic lens rounds up for near objects. Its steeper surfaces bend diverging rays to meet on the retina.",
+   true
+  ],
+  [
+   "ciliary",
+   "睫状肌",
+   "Ciliary muscle",
+   "睫状肌环绕着晶状体。它收缩时，环的直径变小，悬韧带的拉力随之减弱。",
+   "The ciliary muscle encircles the lens. Contraction narrows the ring and reduces tension in the suspensory fibres.",
+   true
+  ],
+  [
+   "zonules",
+   "悬韧带",
+   "Zonular fibres",
+   "这些细丝连接睫状体与晶状体。看远处时，细丝拉紧，把晶状体拉得扁一些。",
+   "These fine fibres link the ciliary body to the lens. For distant vision, they pull the lens into a flatter shape.",
+   true
+  ],
+  [
+   "vitreous",
+   "玻璃体",
+   "Vitreous body",
+   "这团透明凝胶填充了晶状体后方的大部分空间。光穿过它，抵达眼底的视网膜。",
+   "A transparent gel fills most of the space behind the lens. Light crosses it on its way to the retina.",
+   false
+  ],
+  [
+   "sclera",
+   "巩膜",
+   "Sclera",
+   "眼白是坚韧的巩膜。它保护眼内结构，也为转动眼球的肌肉提供附着点。",
+   "The tough white sclera protects the eye and anchors the muscles that turn it.",
+   false
+  ],
+  [
+   "choroid",
+   "脉络膜",
+   "Choroid",
+   "脉络膜位于巩膜和视网膜之间。这里的血管供应外层视网膜，色素有助于吸收杂散光。",
+   "The choroid lies between sclera and retina. Blood vessels feed the outer retina, and pigment absorbs stray light.",
+   false
+  ],
+  [
+   "retina",
+   "视网膜",
+   "Retina",
+   "视网膜是一层神经组织。感光细胞把光变成电变化，视网膜内的神经回路先处理明暗对比等信息。",
+   "The retina is neural tissue. Receptors convert light into electrical changes. Local circuits start processing features such as contrast.",
+   true
+  ],
+  [
+   "fovea",
+   "中央凹",
+   "Fovea",
+   "当你盯住一个字，它的像落在中央凹。这里视锥细胞密集，能分辨很小的细节。",
+   "The letter you look directly at lands on the fovea. Densely packed cones here resolve fine detail.",
+   false
+  ],
+  [
+   "disc",
+   "视盘",
+   "Optic disc",
+   "神经纤维在视盘汇集，穿出眼球。这里没有感光细胞，对应视野里的生理盲点。",
+   "Nerve fibres leave the eye through the optic disc. Its lack of light receptors creates a natural blind spot.",
+   true
+  ],
+  [
+   "nerve",
+   "视神经",
+   "Optic nerve",
+   "视网膜神经节细胞的轴突组成视神经。它传送一串串神经冲动，后续的脑区再把这些信息组织成视觉。",
+   "The optic nerve consists of retinal ganglion cell axons. It carries trains of impulses for further processing in the brain.",
+   true
+  ]
+ ],
+ "demos": [
+  [
+   "光从哪里来",
+   "Light enters",
+   "cornea aqueous lens vitreous retina",
+   "看同一点发出的几条光线。最明显的转弯在哪里？从侧面看，第一道弯发生在空气与角膜的交界。",
+   "Trace several rays from one point. The biggest bend is at the boundary between air and cornea."
+  ],
+  [
+   "瞳孔与明暗",
+   "Light and pupil",
+   "iris pupil",
+   "试着增加环境亮度。瞳孔缩小会限制进光。直径由 6 毫米减到 3 毫米，面积只剩原来的四分之一。",
+   "Turn up the light. The pupil shrinks to limit entry. Reducing its diameter from six to three millimetres cuts its area to one quarter."
+  ],
+  [
+   "如何对焦",
+   "Near and far",
+   "lens retina ciliary zonules",
+   "拖动物距滑块。近处物体的光线更发散。睫状肌收缩，悬韧带放松，晶状体靠自身弹性变厚。",
+   "Change object distance. Nearby rays diverge more. Ciliary contraction releases tension, letting the lens round up."
+  ],
+  [
+   "为什么是倒像",
+   "An inverted image",
+   "cornea pupil lens retina nerve",
+   "顺着两种颜色各追一条线。上端的光落到下方，下端的光落到上方。同一个物点的光线在同一个像点会聚。",
+   "Trace one colour at a time. The top maps to the lower retina and the bottom maps above. Rays from each point meet at their own image point."
+  ],
+  [
+   "明暗和颜色",
+   "Rods and cones",
+   "retina fovea",
+   "想想黄昏时为什么看不清颜色。视杆在暗处更敏感，视锥依靠较强的光分辨颜色。三类视锥对波长的敏感范围相互重叠。",
+   "Why do colours fade at dusk? Rods are very sensitive in dim light. Three cone types with overlapping wavelength sensitivities support colour vision."
+  ],
+  [
+   "光变成信号",
+   "Light to nerve",
+   "retina disc nerve",
+   "感光细胞受光后膜电位改变，通常减少谷氨酸释放。双极细胞把变化传给神经节细胞，再以神经冲动输出。",
+   "Light changes receptor voltage and reduces glutamate release. Bipolar cells relay the change. Ganglion cells send spikes to the brain."
+  ],
+  [
+   "近视与矫正",
+   "Myopia",
+   "lens retina cornea",
+   "用同一束远处的光，先调近视程度，再打开凹透镜。焦点从视网膜前方回到视网膜上，模糊的光斑就缩小了。",
+   "Change myopia, then add a diverging lens. The focus moves from in front of the retina back onto it. The blurred spot shrinks."
+  ]
+ ],
+ "cues": [
+  [
+   [
+    "scene0_0",
+    "cornea",
+    "想一想，你为什么能看见这支箭头？照在箭头上的光向四周散开，有一小部分进入你的眼睛。",
+    "How do you see an arrow? Light reflects off it in many directions. A small fraction reaches your eye."
+   ],
+   [
+    "scene0_1",
+    "cornea aqueous",
+    "看前方的透明弧面。光从空气进入角膜时方向改变，几条光线开始靠拢。这叫折射。",
+    "Watch the clear dome at the front. As light enters the cornea from air, the rays bend towards each other. This is refraction."
+   ],
+   [
+    "scene0_2",
+    "lens vitreous retina",
+    "角膜承担了眼睛大部分的屈光作用。晶状体再微调，光穿过玻璃体，到达视网膜。",
+    "The cornea supplies most of the focusing power. The lens fine tunes it. Light then crosses the vitreous to reach the retina."
+   ]
+  ],
+  [
+   [
+    "scene1_0",
+    "iris pupil",
+    "从昏暗的屋子走到阳光下，先看虹膜。中间那块黑色的圆形区域，是一个开口，叫瞳孔。",
+    "Imagine stepping out into sunlight. Look at the iris. The dark circle in the middle is an opening called the pupil."
+   ],
+   [
+    "scene1_1",
+    "iris pupil",
+    "强光引起反射，虹膜里的环形肌收缩，开口缩小。回到暗处，瞳孔又会放大。",
+    "Bright light triggers a reflex. The circular muscle in the iris contracts and narrows the opening. In dim light the pupil widens again."
+   ],
+   [
+    "scene1_2",
+    "pupil",
+    "开口面积和直径的平方成正比。把直径缩小一半，相同照明下，通过的光大约只剩四分之一。",
+    "Area depends on the square of diameter. Halve the diameter, and under the same lighting only about a quarter as much light gets through."
+   ]
+  ],
+  [
+   [
+    "scene2_0",
+    "lens retina",
+    "现在从远处的树，转头看手里的书。书离眼睛更近，从书上同一点传来的光线更发散。",
+    "Shift your gaze from a distant tree to a book in your hand. Rays from a single point on the nearby page spread out more."
+   ],
+   [
+    "scene2_1",
+    "ciliary zonules",
+    "看晶状体周围这一圈。睫状肌收缩，肌环变小，连接晶状体的悬韧带反而放松。",
+    "Look around the lens. The ciliary muscle contracts. Its ring gets smaller, so tension in the fibres actually decreases."
+   ],
+   [
+    "scene2_2",
+    "lens zonules",
+    "有弹性的晶状体变厚，弯曲得更明显，屈光能力增强。这样，近处的字又能看清了。",
+    "The elastic lens thickens. The extra curvature gives it more focusing power, bringing the nearby print into focus."
+   ],
+   [
+    "scene2_3",
+    "lens ciliary",
+    "再看向远方，睫状肌放松，悬韧带拉紧，晶状体被拉平一些。这个过程叫调节。",
+    "Look into the distance again. The muscle relaxes, the fibres tighten, and the lens flattens. This process is accommodation."
+   ]
+  ],
+  [
+   [
+    "scene3_0",
+    "cornea pupil",
+    "把箭头顶端涂成橙色，底端涂成蓝色。先沿着橙色的光线，穿过瞳孔往后看。",
+    "Imagine an arrow with an orange tip and a blue base. Follow the orange rays through the pupil."
+   ],
+   [
+    "scene3_1",
+    "lens retina",
+    "来自上方的光，落在视网膜的下方。再看蓝色的光，恰好相反。于是，视网膜上形成了倒像。",
+    "Light from the top reaches the lower retina. The blue rays do the opposite. That is how the image becomes inverted."
+   ],
+   [
+    "scene3_2",
+    "retina nerve",
+    "大脑根据视网膜上各处传来的信号，结合动作和经验，判断上下和方位。脑中没有一块小屏幕。",
+    "The brain uses the pattern of signals, together with motion and experience, to work out direction. There is no little screen inside your head."
+   ]
+  ],
+  [
+   [
+    "scene4_0",
+    "retina",
+    "视网膜上有两大类感光细胞。黄昏时，你能看清轮廓，却很难分辨衣服的颜色，这是为什么？",
+    "The retina has two main kinds of light receptor. At dusk you can see an outline, yet struggle to see the colour of a shirt. Why?"
+   ],
+   [
+    "scene4_1",
+    "retina fovea",
+    "视杆细胞对弱光很敏感。光线充足时，三类视锥细胞对不同波长的反应，帮助我们分辨颜色。",
+    "Rods are especially sensitive in dim light. In brighter light, comparing the responses of three cone types gives us colour vision."
+   ],
+   [
+    "scene4_2",
+    "fovea",
+    "读书时，眼睛会不停地小幅移动，把要看的字对准中央凹。这里的视锥细胞特别密集。",
+    "As you read, tiny eye movements put the next letters on the fovea, where cones are packed most densely."
+   ]
+  ],
+  [
+   [
+    "scene5_0",
+    "retina",
+    "光被感光细胞吸收，触发一连串化学反应。细胞的电压发生变化，释放的递质减少。",
+    "Absorbing light starts a chemical cascade. The receptor's voltage changes and it releases less neurotransmitter."
+   ],
+   [
+    "scene5_1",
+    "retina disc",
+    "双极细胞把变化传给神经节细胞。神经节细胞发出电脉冲，许多根轴突在视盘汇合。",
+    "Bipolar cells relay these changes to ganglion cells. Ganglion cells fire electrical impulses, and their axons converge at the optic disc."
+   ],
+   [
+    "scene5_2",
+    "disc nerve",
+    "视盘没有感光细胞，所以每只眼都有一个盲点。平时，两眼的视野互相补充，你很少察觉。",
+    "There are no light receptors at the disc, so each eye has a blind spot. Overlapping visual fields usually hide it."
+   ],
+   [
+    "scene5_3",
+    "nerve",
+    "信号沿视神经传出，在视交叉处部分交叉，主要经丘脑传到大脑后方的视觉皮层。",
+    "Signals travel along the optic nerves. Some fibres cross at the optic chiasm. Most signals pass through the thalamus to visual cortex at the back of the brain."
+   ]
+  ],
+  [
+   [
+    "scene6_0",
+    "lens retina",
+    "假设眼睛放松，看向远方。如果眼轴相对过长，或者眼睛的屈光能力太强，光就会提前会聚。",
+    "With the eye relaxed and looking far away, an eye that is too long or too powerful brings the rays together too early."
+   ],
+   [
+    "scene6_1",
+    "retina",
+    "光到达视网膜时已经重新散开。一个点变成了一小片光斑，所以远处的字看起来模糊。",
+    "By the time light reaches the retina, it has spread out again. Each point becomes a patch of light, so distant letters look blurred."
+   ],
+   [
+    "scene6_2",
+    "cornea retina",
+    "在眼前加一片凹透镜，让入射光先发散一点。经过眼睛折射后，焦点就能向后移到视网膜上。",
+    "Add a diverging spectacle lens. It spreads incoming light a little so the eye brings it to a focus farther back, on the retina."
+   ]
+  ]
+ ]
+}

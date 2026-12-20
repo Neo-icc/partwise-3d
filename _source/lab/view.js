@@ -1,7 +1,9 @@
+import {magnifier} from './sense-macro.js'
 import * as T from 'three'
 import {createRenderer} from '../src/canvas-renderer.js'
 import {lightStudio} from '../engines/light.js'
 import {create} from '$machine'
+import {shot} from './framing.js'
 import {V} from './kit.js'
 import {sample,clamp} from './physics.js'
 
@@ -15,9 +17,37 @@ export function studio(id,ui,select,update){
  const GhostMaterial=renderer.software?T.MeshStandardMaterial:T.MeshBasicMaterial
  const ghost=new GhostMaterial({color:0x53687e,transparent:true,opacity:.105,depthWrite:false,side:T.DoubleSide,
   stencilWrite:true,stencilFunc:T.NotEqualStencilFunc,stencilRef:1,stencilZPass:T.ReplaceStencilOp})
+ const sense=id==='eye'||id==='ear'
+ const macro=sense?magnifier(id,scene,stage):null
  const pickables=[],ray=new T.Raycaster(),mouse=new T.Vector2()
  const coords=V(),dir=V(),center=V(),right=V(),up=V(),target=V()
  let [yaw,pitch]=defaults,zoom=1,panX=0,panY=0,frame=0,then=0,w=1,h=1,t=0
+ let autoPose=null,free=null,last=null,change=null
+ function release(){
+  if(!sense||!autoPose||!last)return
+  free=last.slice()
+  yaw=free[4];pitch=free[5];panX=panY=0;zoom=1;pose=null
+  autoPose=change=null;ui.follow=false
+ }
+ function direct(o,now){
+  if(!sense)return
+  const open=ui.mode>=0&&ui.follow&&!ui.chosen.size&&!progress&&!dest&&!(id==='eye'&&ui.mode===1&&ui.section===true)
+  const next=open?shot(id,t,o):null
+  const key=open?[ui.mode,!!ui.trial,ui.section].join('.'):''
+  if(open&&key!==autoPose){
+   if(last&&!reduced)change={from:last,at:now,duration:ui.guided?1050:770}
+   free=pose=null;zoom=1;panX=panY=0
+  }else if(!open){autoPose=change=null;return}
+  autoPose=key
+  const [x,y,z,size,Y,P]=next
+  const target=[x,y,z,size/Math.min(camera.aspect,id==='ear'?1.26-.25*clamp((size-35)/24):1.26),Y,P]
+  if(change){
+   const k=clamp((now-change.at)/change.duration),s=k*k*(3-2*k)
+   for(let i=0;i<6;i++)target[i]=lerp(change.from[i],target[i],s)
+   if(k>=1)change=null
+  }
+  yaw=target[4];pitch=target[5];return target
+ }
  let progress=0,dest=0,transition=null,pose=null,hover=null,drag=null
  const reduced=matchMedia('(prefers-reduced-motion:reduce)').matches
  for(const pt of parts){
@@ -60,7 +90,8 @@ export function studio(id,ui,select,update){
   return [(coords.x+1)*w*.5,(1-coords.y)*h*.5,coords.z]
  }
  const rotation=new T.Matrix4(),modelView=new T.Matrix4(),box=new T.Box3(),tmp=new T.Box3()
- function fitCamera(o){
+ function fitCamera(o,now){
+  const active=direct(o,now)
   const sy=Math.sin(yaw),cy=Math.cos(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch)
   dir.set(sy*cp,sp,cy*cp)
   right.set(cy,0,-sy);up.crossVectors(dir,right)
@@ -92,9 +123,18 @@ export function studio(id,ui,select,update){
   const scale=single?.78:o.test?.68:o.first>.001?.715:id==='plane'&&ui.energy?.84:.921
   let extent=fit/scale
   if(!single&&id==='plane'&&ui.energy)extent=Math.max(extent,24)
+  if(sense&&!single&&!progress&&!active&&!free){
+   if(id==='eye'&&ui.section&&ui.energy){center.x-=1.7;extent=Math.max(extent,42/camera.aspect,29)}
+   if(id==='ear')extent=Math.max(extent,78/camera.aspect,73)
+  }
+  if(active||free){
+   const src=active||free
+   center.fromArray(src);extent=src[3]
+  }
   const reach=Math.max(size.length(),1)
-  const d=Math.max(size.z*.51+.1,extent/(2*tan*zoom)+size.z*.245)
+  const d=Math.max(active||free?0:size.z*.51+.1,extent/(2*tan*zoom)+(active||free?0:size.z*.245))
   target.copy(center).addScaledVector(right,panX*d*tan*camera.aspect).addScaledVector(up,panY*d*tan)
+  if(sense)last=[target.x,target.y,target.z,2*d*tan,yaw,pitch]
   camera.position.copy(target).addScaledVector(dir,d)
   camera.near=Math.max(d*.001,.005);camera.far=d+reach*4+span;camera.updateProjectionMatrix()
   camera.lookAt(target);camera.updateMatrixWorld()
@@ -123,19 +163,24 @@ export function studio(id,ui,select,update){
    for(const skin of pt.skins)skin.visible=!ui.section||ui.visibility==='solo'||progress>.01
   }
   ui.explode=progress;ui.aspect=w/h
+  if(sense)for(const pt of parts)for(const node of pt.nodes){
+   if(node.userData.cross)node.visible=ui.section&&progress<.01&&ui.visibility!=='solo'
+  }
   const active=ui.energy&&progress<.001&&(!ui.chosen.size||ui.visibility==='solid'||ui.guided&&ui.visibility!=='solo')
   const o=sample(id,ui,t)
   effects.visible=!!(active||o.space)
   motion(o,t,t*ui.duration(),ui,active)
   scene.updateMatrixWorld(true)
-  fitCamera(o)
+  fitCamera(o,now)
+  if(macro)macro(ui,o,t,camera,w,h,camera.position.distanceTo(target))
   renderer.render(scene,camera)
   if(hover&&!drag)hoverAt(hover)
   update({t,progress,anchor,w,h,active,o})
-  if((ui.playing&&!ui.guided&&!document.hidden)||transition||pose)request()
+  if((ui.playing&&!ui.guided&&!document.hidden)||transition||pose||change)request()
   else then=0
  }
  function view(y=defaults[0],p=defaults[1],mag=1,animate=true){
+  autoPose=free=change=null
   panX=panY=0
   if(animate&&!reduced){
    const delta=Math.atan2(Math.sin(y-yaw),Math.cos(y-yaw))
@@ -144,6 +189,7 @@ export function studio(id,ui,select,update){
   request()
  }
  function separate(value,animate=false){
+  if(sense&&value>0){free=null;zoom=1;panX=panY=0}
   dest=value
   if(animate&&!reduced)transition={from:progress,at:performance.now(),ms:530}
   else{transition=null;progress=value}
@@ -151,26 +197,29 @@ export function studio(id,ui,select,update){
  }
  function seek(time=0){t=clamp(time);then=0;request()}
  function guide(){
-  const before={t,yaw,pitch,zoom,panX,panY,progress:dest},old={...ui}
+  const before={t,yaw,pitch,zoom,panX,panY,progress:dest,free,autoPose},old={...ui}
   ui.guided=true;ui.playing=true;ui.energy=true
   separate(0)
   return {
    scene(step,manual){
     ui.mode=step.mode
     ui.section=step.section
-    if(!manual&&step.view)view(...step.view)
+    if(!manual&&step.view&&!sense)view(...step.view)
+    if(sense){if(manual)release();ui.trial=step.trial;ui.follow=!manual&&ui.follow;t=step.from||0}
     refresh()
    },
-   frame(step,p){t=p;request()},
+   frame(step,p){t=step.from==null?p:lerp(step.from,step.to,p);request()},
    end(manual){
     Object.assign(ui,old,{guided:false})
     t=before.t;then=0;pose=null
-    if(!manual)({yaw,pitch,zoom,panX,panY}=before)
+    change=null
+    if(!manual)({yaw,pitch,zoom,panX,panY,free,autoPose}=before)
+    else if(sense)ui.follow=false
     separate(before.progress);refresh()
    }
   }
  }
- function magnify(f){pose=null;zoom=Math.max(.5,Math.min(6,zoom*f));request()}
+ function magnify(f){release();pose=null;zoom=Math.max(.5,Math.min(6,zoom*f));request()}
  function pick(pt){
   const rect=canvas.getBoundingClientRect()
   mouse.set((pt.x-rect.x)/w*2-1,1-(pt.y-rect.y)/h*2)
@@ -223,6 +272,7 @@ export function studio(id,ui,select,update){
   }else{
    drag.moved||=Math.hypot(drag.x-e.clientX,drag.y-e.clientY)>4
    if(drag.moved){
+    release()
     if(drag.pan){panX-=dx*2/w;panY+=dy*2/h}
     else{yaw-=dx*.009;pitch=Math.max(-1.53,Math.min(1.53,pitch+dy*.009))}
    }
@@ -263,6 +313,7 @@ export function studio(id,ui,select,update){
  canvas.oncontextmenu=e=>e.preventDefault()
  canvas.addEventListener('wheel',e=>{e.preventDefault();magnify(Math.exp(-e.deltaY*.0013))},{passive:false})
  canvas.onkeydown=e=>{
+  if(e.key.startsWith('Arrow'))release()
   if(e.key==='ArrowLeft'||e.key==='ArrowRight')yaw+=e.key==='ArrowLeft'?.19:-.19
   else if(e.key==='ArrowUp'||e.key==='ArrowDown')pitch=Math.min(1.5,Math.max(-1.5,pitch+(e.key==='ArrowUp'?.14:-.14)))
   else return
@@ -270,5 +321,5 @@ export function studio(id,ui,select,update){
  }
  document.addEventListener('visibilitychange',()=>{if(document.hidden)cancelGesture();then=0;request()})
  adjust();refresh()
- return {view,refresh,separate,magnify,seek,request,adjust,parts,defaults,guide,software:renderer.software}
+ return {view,refresh,separate,magnify,seek,request,adjust,parts,defaults,release,guide,software:renderer.software}
 }

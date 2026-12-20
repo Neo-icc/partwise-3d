@@ -1,0 +1,321 @@
+{
+ "list": [
+  [
+   "pinna",
+   "耳廓",
+   "Pinna",
+   "耳廓的褶皱会随声源方向改变不同频率的声音。大脑利用这些差异，帮助判断声音来自前后还是上下。",
+   "Folds of the outer ear filter frequencies differently for each direction. This helps the brain distinguish front from back and above from below.",
+   false
+  ],
+  [
+   "canal",
+   "外耳道",
+   "Ear canal",
+   "外耳道把声压变化传到鼓膜。它像一根一端封闭的短管，能增强一部分频率的声音。",
+   "The ear canal directs pressure fluctuations to the eardrum. Like a short tube closed at one end, it boosts some frequencies.",
+   false
+  ],
+  [
+   "drum",
+   "鼓膜",
+   "Eardrum",
+   "这层薄膜把外耳和中耳隔开。两侧压力差快速变化，推动鼓膜来回振动。",
+   "The eardrum separates the outer and middle ear. Rapid changes in pressure difference move the membrane back and forth.",
+   true
+  ],
+  [
+   "malleus",
+   "锤骨",
+   "Malleus",
+   "锤骨的长柄附着在鼓膜上。鼓膜一动，它就跟着摆动，把运动交给砧骨。",
+   "The handle of the malleus attaches to the eardrum. As the membrane moves, this tiny bone rocks and drives the incus.",
+   true
+  ],
+  [
+   "incus",
+   "砧骨",
+   "Incus",
+   "砧骨位于锤骨和镫骨之间。它和锤骨构成杠杆，帮助空气中的振动传入内耳液体。",
+   "The incus sits between the malleus and stapes. With the malleus it forms a lever that helps transmit vibration from air into fluid.",
+   true
+  ],
+  [
+   "stapes",
+   "镫骨",
+   "Stapes",
+   "镫骨像一个小马镫。它的底板嵌在卵圆窗里，来回运动时，推动内耳液体。",
+   "The stapes resembles a tiny stirrup. Its footplate fits the oval window. Each movement pushes or pulls on inner ear fluid.",
+   true
+  ],
+  [
+   "oval",
+   "卵圆窗",
+   "Oval window",
+   "卵圆窗是中耳和内耳之间的入口。镫骨底板通过有弹性的环状韧带固定在这里。",
+   "The oval window is the entrance to the inner ear. An elastic ring holds the footplate of the stapes here.",
+   true
+  ],
+  [
+   "round",
+   "圆窗",
+   "Round window",
+   "耳蜗内的液体很难压缩。当镫骨向内推动时，圆窗膜通常向外鼓起，给液体的运动留出空间。",
+   "Cochlear fluid hardly compresses. When the stapes moves in, the round window usually bulges out, allowing the fluid to move.",
+   true
+  ],
+  [
+   "tube",
+   "咽鼓管",
+   "Eustachian tube",
+   "打哈欠或吞咽时，咽鼓管会短暂打开，使中耳和鼻咽部相通，帮助平衡鼓膜两侧的气压。",
+   "During a yawn or swallow this tube briefly opens between the middle ear and the back of the nose. This helps equalise pressure across the eardrum.",
+   true
+  ],
+  [
+   "cochlea",
+   "耳蜗",
+   "Cochlea",
+   "耳蜗是一条盘成螺旋的充液管道。里面的基底膜沿途宽度和硬度不同，能把不同频率的振动分开。",
+   "The cochlea is a spiral of fluid filled chambers. Its basilar membrane changes in width and stiffness, separating different frequencies.",
+   false
+  ],
+  [
+   "membrane",
+   "基底膜",
+   "Basilar membrane",
+   "基底膜靠近蜗底的部分窄而硬，对高频最敏感。靠近蜗顶的部分宽而柔软，对低频最敏感。",
+   "The basilar membrane is narrow and stiff near the base, responding best to high frequencies. The wider, more flexible apex responds best to low frequencies.",
+   true
+  ],
+  [
+   "hair",
+   "毛细胞",
+   "Hair cells",
+   "毛细胞顶端有纤细的毛束。毛束偏转会改变离子通道的开关状态，把机械振动转化为细胞电压的变化。",
+   "Tiny bundles project from the hair cells. Bending them changes which ion channels are open, converting mechanical motion into voltage changes.",
+   true
+  ],
+  [
+   "auditory",
+   "听神经",
+   "Auditory nerve",
+   "听神经纤维把耳蜗里不同位置的活动传向脑干。哪些纤维放电，以及放电的时间和频率，都提供听觉线索。",
+   "Auditory fibres carry activity from different places in the cochlea to the brainstem. Which fibres fire, their rate and timing all carry clues.",
+   true
+  ],
+  [
+   "vestibule",
+   "前庭和半规管",
+   "Balance organs",
+   "耳蜗旁边的三条半规管感受头部的旋转。前庭里的耳石器感受直线加速度和重力，帮助我们保持平衡。",
+   "The three semicircular canals sense head rotation. Organs in the vestibule sense linear acceleration and gravity. Both support balance.",
+   false
+  ]
+ ],
+ "demos": [
+  [
+   "声波怎样入耳",
+   "Sound arrives",
+   "pinna canal drum",
+   "声音让空气局部来回运动。蓝色波纹显示压力变化在传播。两只耳朵收到声音的时间和强度略有不同，大脑可以据此定位。",
+   "Air moves back and forth locally. The blue ripples show pressure travelling. Tiny differences in arrival time and level at each ear help locate sounds."
+  ],
+  [
+   "三块听小骨",
+   "Three tiny bones",
+   "drum malleus incus stapes oval cochlea",
+   "盯住鼓膜和镫骨。鼓膜有效面积大于镫骨底板，加上听小骨的杠杆作用，卵圆窗处能产生更高的声压。",
+   "Watch the drum and the stapes. The difference in effective area and the lever action of the bones raise pressure at the oval window."
+  ],
+  [
+   "液体里的波",
+   "Waves in fluid",
+   "stapes oval round cochlea membrane",
+   "看卵圆窗和圆窗的相对运动。当镫骨向内推，圆窗膜可以向外鼓。耳蜗内不同腔室之间的压差推动基底膜。",
+   "Watch the two windows. The round window can bulge out as the stapes pushes in. A pressure difference across chambers moves the basilar membrane."
+  ],
+  [
+   "哪里听高音",
+   "Pitch and place",
+   "cochlea membrane",
+   "把频率从 250 赫兹调到 2000 赫兹。亮点向靠近卵圆窗的蜗底移动。频率翻倍时，纯音的音高升高一个八度。",
+   "Sweep from 250 to 2000 hertz. The peak shifts towards the base, near the oval window. Each doubling of frequency raises a pure tone by one octave."
+  ],
+  [
+   "响度与音高",
+   "Loud or high",
+   "drum stapes membrane auditory",
+   "先固定频率，只调振幅。波峰变高，最敏感的位置基本不动。再单独改变频率做对照。这里的百分比是相对振幅。",
+   "Hold frequency steady and change only amplitude. The peak grows but stays in much the same place. Compare by changing frequency alone."
+  ],
+  [
+   "振动变成听觉",
+   "From motion to hearing",
+   "membrane hair auditory",
+   "毛束向较高的一侧偏转时，更多通道打开。内毛细胞向听神经释放递质，外毛细胞帮助放大细微振动。",
+   "When bundles bend towards their tallest row, more channels open. Inner hair cells release transmitter. Outer hair cells help amplify tiny vibrations."
+  ],
+  [
+   "坐飞机为何耳闷",
+   "Pressure and balance",
+   "drum canal tube vestibule cochlea",
+   "飞机下降时，外界气压升高。若中耳压力还没跟上，鼓膜会被推向内侧。吞咽时咽鼓管可短暂打开。",
+   "As a plane descends, outside pressure rises. The eardrum can bow inward until swallowing opens the Eustachian tube and equalises pressure."
+  ]
+ ],
+ "cues": [
+  [
+   [
+    "scene0_0",
+    "pinna",
+    "闭上眼睛，听到一声响，你怎么知道它从哪儿来？先看声波抵达的第一站，耳廓。",
+    "Close your eyes and imagine a sound. How do you know where it came from? Start at the outer ear, the pinna."
+   ],
+   [
+    "scene0_1",
+    "pinna canal",
+    "耳廓的褶皱随方向过滤声音。大脑还会比较两耳收到声音的时间差和强弱差，判断声源的位置。",
+    "The folds filter sound differently by direction. Your brain also compares timing and level between your two ears to locate the source."
+   ],
+   [
+    "scene0_2",
+    "canal drum",
+    "沿着外耳道看进去。空气分子只在原地附近来回运动，沿管道传过去的是压力的变化。",
+    "Follow the ear canal inward. Air molecules move back and forth locally. What travels down the canal is the changing pressure."
+   ]
+  ],
+  [
+   [
+    "scene1_0",
+    "drum malleus",
+    "鼓膜两边的压力差不断变化，薄膜就来回振动。看贴在膜上的细长骨柄，它属于锤骨。",
+    "Changing pressure across the eardrum makes it vibrate. The slim handle fixed to it belongs to the malleus."
+   ],
+   [
+    "scene1_1",
+    "malleus incus stapes",
+    "锤骨带动砧骨，砧骨再推动像马镫一样的镫骨。三块小骨头接力，一直连到内耳。",
+    "The malleus rocks the incus. The incus pushes the stirrup shaped stapes. This chain reaches the inner ear."
+   ],
+   [
+    "scene1_2",
+    "drum stapes oval",
+    "鼓膜收集压力的面积较大，镫骨底板却很小。加上杠杆作用，卵圆窗处的压力就增大了。",
+    "The drum collects force over a large area. The stapes has a tiny footplate. That difference and the lever action raise pressure at the oval window."
+   ],
+   [
+    "scene1_3",
+    "oval cochlea",
+    "这很重要。空气直接推动液体时，大部分声能会被反射。中耳的结构让更多能量传进去。",
+    "Why does that matter? At a direct boundary between air and fluid, much sound energy would reflect. The middle ear lets more energy through."
+   ]
+  ],
+  [
+   [
+    "scene2_0",
+    "stapes oval",
+    "现在跟着镫骨底板靠近卵圆窗。底板像小活塞一样进进出出，推着内耳里的液体运动。",
+    "Move closer to the oval window. The footplate of the stapes moves in and out like a piston, displacing inner ear fluid."
+   ],
+   [
+    "scene2_1",
+    "round oval",
+    "液体很难被压缩。镫骨向里推时，旁边的圆窗膜通常往外鼓，给液体让出空间。",
+    "Fluid is hard to compress. As the stapes pushes in, the round window usually bulges out to make room."
+   ],
+   [
+    "scene2_2",
+    "cochlea membrane",
+    "耳蜗内不同腔室出现压力差，推动中间的基底膜。振动从蜗底向蜗顶传播，形成行波。",
+    "Pressure differences between cochlear chambers move the basilar membrane. A travelling wave runs from the base towards the apex."
+   ]
+  ],
+  [
+   [
+    "scene3_0",
+    "cochlea membrane",
+    "把耳蜗想象成一条卷起来的长带子。靠入口的蜗底窄而硬，深处的蜗顶宽而柔软。",
+    "Imagine unrolling the spiral. The basilar membrane is narrow and stiff at its entrance, the base, and broad and flexible near the apex."
+   ],
+   [
+    "scene3_1",
+    "membrane",
+    "先听低音。低频声引起的波，从蜗底向前传播。它的振动峰更靠近蜗顶。",
+    "Listen to the low note. There are fewer cycles each second. The wave travels past the base and peaks closer to the apex."
+   ],
+   [
+    "scene3_2",
+    "membrane cochlea",
+    "音调升高，振动最强的位置就移向蜗底。大脑根据活跃的神经纤维和放电时间，判断音高。",
+    "As pitch rises, the strongest vibration moves towards the base. The brain uses both the active nerve fibres and their timing to judge pitch."
+   ]
+  ],
+  [
+   [
+    "scene4_0",
+    "drum",
+    "这次把频率保持不变，先听一个比较轻的声音。鼓膜来回移动的距离很小。",
+    "Keep the frequency fixed. First listen to a quiet sound. The eardrum moves only a little way back and forth."
+   ],
+   [
+    "scene4_1",
+    "drum stapes",
+    "现在加大声压振幅。每秒振动的次数没变，鼓膜和听小骨摆动的幅度却变大了。",
+    "Increase the pressure amplitude. The number of cycles per second stays the same, but the drum and bones move farther."
+   ],
+   [
+    "scene4_2",
+    "membrane auditory",
+    "耳蜗里响应最强的位置基本没变，神经的反应却增强了。你听到的是同一个音，变响了。",
+    "The most sensitive place in the cochlea stays about the same. The neural response grows. You hear the same note, only louder."
+   ]
+  ],
+  [
+   [
+    "scene5_0",
+    "membrane hair",
+    "把基底膜上的一小段放大。膜的运动让毛细胞顶端的毛束偏转，像风吹过一排小草。",
+    "Zoom into a small patch of the basilar membrane. Its motion bends the bundles on hair cells, like wind moving a row of grass."
+   ],
+   [
+    "scene5_1",
+    "hair",
+    "毛束向较高的一侧偏转时，更多离子通道打开。钾离子流入，细胞电压发生变化。",
+    "When a bundle bends towards its tallest row, more channels open. Potassium ions enter and the cell voltage changes."
+   ],
+   [
+    "scene5_2",
+    "hair auditory",
+    "内毛细胞释放更多递质，听神经纤维就更容易发出电脉冲。外毛细胞则帮助放大微小的振动。",
+    "Inner hair cells release more transmitter, making nerve impulses more likely. Outer hair cells help amplify small vibrations."
+   ],
+   [
+    "scene5_3",
+    "auditory",
+    "信号经过脑干和丘脑，抵达大脑颞叶的听觉皮层。多个脑区一起工作，你才认出是谁在说话。",
+    "Signals pass through the brainstem and thalamus to auditory cortex in the temporal lobe. Networks working together let you recognise a voice."
+   ]
+  ],
+  [
+   [
+    "scene6_0",
+    "drum canal",
+    "飞机下降时，外界气压升高。如果中耳气压还没跟上，鼓膜被推向内侧，你会感觉耳朵发闷。",
+    "As a plane descends, outside pressure rises. If middle ear pressure lags, the eardrum bows inward and your ear may feel blocked."
+   ],
+   [
+    "scene6_1",
+    "tube drum",
+    "吞咽时，连接中耳和鼻咽部的咽鼓管可能短暂打开。空气进入中耳，压差变小，鼓膜就更容易振动。",
+    "Swallowing can briefly open the Eustachian tube to the back of the nose. Air enters the middle ear, reducing the pressure difference."
+   ],
+   [
+    "scene6_2",
+    "vestibule cochlea",
+    "再看耳蜗旁的三条环。半规管感受头部旋转，前庭里的耳石器感受直线加速度和重力。它们负责平衡。",
+    "Notice three loops beside the cochlea. They sense head rotation. Nearby otolith organs sense linear acceleration and gravity. They help you balance."
+   ]
+  ]
+ ]
+}

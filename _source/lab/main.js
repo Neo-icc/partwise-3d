@@ -1,14 +1,16 @@
 import '../engines/style.css'
 import './style.css'
+import {senseTools} from './sense-tools.js'
+import './senses.css'
 import {installVoice} from '../voice/player.js'
 import {installMotionSound} from '../sound/motion.js'
-import {createElement,ArrowLeft,ArrowRight,List,RotateCcw,CircleHelp,Maximize,Minimize,RectangleHorizontal,X,ChevronDown,Box,MousePointerClick,Plus,Minus,Scan,Tags,Route,Play,Pause,Expand,Shrink,Check,Magnet,Settings,Activity,Wind,RefreshCw,BatteryCharging,Rotate3d,CircleGauge,PlaneTakeoff,MoveVertical,TriangleAlert,PlaneLanding,Power,Rocket,Flame,Unlink,Split,Satellite,Volume2,Orbit,AudioLines,Lightbulb,Gift,Mic,Scale,HeartPulse} from 'lucide'
+import {createElement,ArrowLeft,ArrowRight,List,RotateCcw,CircleHelp,Maximize,Minimize,RectangleHorizontal,X,ChevronDown,Box,MousePointerClick,Plus,Minus,Scan,Tags,Route,Play,Pause,Expand,Shrink,Check,Magnet,Settings,Activity,Wind,RefreshCw,BatteryCharging,Rotate3d,CircleGauge,PlaneTakeoff,MoveVertical,TriangleAlert,PlaneLanding,Power,Rocket,Flame,Unlink,Split,Satellite,Volume2,Orbit,AudioLines,Lightbulb,Gift,Mic,Scale,HeartPulse,Sun,Aperture,Focus,ArrowDownUp,Palette,Glasses,Link,Waves,Music,Plane} from 'lucide'
 import {LESSONS,stages,situations,sound} from './content.js'
 import {studio} from './view.js'
 import {extras} from './extras.js'
 import {defaults} from './physics.js'
 const sfx=installMotionSound(__LESSON__)
-const ID=__LESSON__,lesson=LESSONS[ID],icons={ArrowLeft,ArrowRight,List,RotateCcw,CircleHelp,Maximize,Minimize,RectangleHorizontal,X,ChevronDown,Box,MousePointerClick,Plus,Minus,Scan,Tags,Route,Play,Pause,Expand,Shrink,Check,Magnet,Settings,Activity,Wind,RefreshCw,BatteryCharging,Rotate3d,CircleGauge,PlaneTakeoff,MoveVertical,TriangleAlert,PlaneLanding,Power,Rocket,Flame,Unlink,Split,Satellite,Volume2,Orbit,AudioLines,Lightbulb,Gift,Mic,Scale,HeartPulse}
+const ID=__LESSON__,lesson=LESSONS[ID],icons={ArrowLeft,ArrowRight,List,RotateCcw,CircleHelp,Maximize,Minimize,RectangleHorizontal,X,ChevronDown,Box,MousePointerClick,Plus,Minus,Scan,Tags,Route,Play,Pause,Expand,Shrink,Check,Magnet,Settings,Activity,Wind,RefreshCw,BatteryCharging,Rotate3d,CircleGauge,PlaneTakeoff,MoveVertical,TriangleAlert,PlaneLanding,Power,Rocket,Flame,Unlink,Split,Satellite,Volume2,Orbit,AudioLines,Lightbulb,Gift,Mic,Scale,HeartPulse,Sun,Aperture,Focus,ArrowDownUp,Palette,Glasses,Link,Waves,Music,Plane}
 const $=id=>document.getElementById(id),all=selector=>Array.from(document.querySelectorAll(selector))
 const app=$('app'),qs=new Set(),byId=Object.fromEntries(lesson.list.map(item=>[item[0],item]))
 const icon=k=>createElement(icons[k]),on=(node,b)=>node.setAttribute('aria-pressed',String(b))
@@ -22,13 +24,17 @@ const tr=(a,b)=>en?b:a,read=a=>a[en],name=k=>byId[k][1+en],desc=k=>byId[k][3+en]
 const local=all('[data-en]').map(n=>[n,n.textContent,n.dataset.en])
 for(const n of all('[data-symbol]'))n.replaceWith(icon(n.dataset.symbol))
 const ui={title:name,chosen:qs,visibility:'ghost',mode:-1,section:false,energy:true,labels:true,playing:false,speed:1,load:60}
+const sense=!!lesson.cues,eye=ID==='eye'
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches
+if(sense)Object.assign(ui,{follow:!reduced,section:true,trial:false})
+let fullTour=false,sentence=null
 let active='',large=false,legendValue='',lastStage=-1,amount=0,focusBack=null
 app.dataset.topic=ID
 const demoNames=lesson.icons
 let engine,voice,spoken
 function labelsUI(){
  const sel=Array.from(qs)
- const desired=spoken?[...spoken,...sel.filter(k=>!spoken.includes(k)&&ui.chosen.has(k))]:sel.length?[active,...sel.filter(k=>k!==active)].filter(Boolean):ui.brain?['cortex','prefrontal','hippocampus','insula','amygdala','stem']:lesson.views
+ const desired=spoken?[...spoken,...sel.filter(k=>!spoken.includes(k)&&ui.chosen.has(k))]:sel.length?[active,...sel.filter(k=>k!==active)].filter(Boolean):sense&&ui.mode>=0&&ui.highlight?ui.highlight:ui.brain?['cortex','prefrontal','hippocampus','insula','amygdala','stem']:lesson.views
  const nodes=desired.map(id=>{
   const b=btn(name(id),()=>toggle(id));b.dataset.part=id
   if(spoken?.includes(id))b.className='voiced'
@@ -55,9 +61,10 @@ function layoutTags({anchor,w,h}){
   if(z<1&&x>=0&&x<=w&&y>=0&&y<=h&&used.length<max){
    for(const dir of (x<w/2?[-1,1]:[1,-1])){
     for(const dy of [0,-1,1,-2,2,-3,3]){
-     const shift=small?24:Math.min(84,w*.085)
+     const shift=sense?(small?Math.min(58,w*.14):Math.min(128,w*.16)):small?24:Math.min(84,w*.085)
      const xx=Math.min(w-W-space,Math.max(space,x+shift*dir-(dir===1?0:W)))
      const yy=Math.max(space,Math.min(h-H-space,y-H/2+dy*(H+4)))
+     if(ui.inset&&xx<ui.inset.x+ui.inset.r&&yy<ui.inset.y+ui.inset.r+13)continue
      if(used.some(a=>xx<a.x+a.w+4&&xx+W+4>a.x&&yy<a.y+a.h+4&&yy+H+4>a.y))continue
      if(coords.some(({p:[a,b]})=>xx<a+5&&xx+W>a-5&&yy<b+5&&yy+H>b-5))continue
      const join=Math.min(xx+W,Math.max(xx,x))
@@ -82,7 +89,13 @@ const fields=lesson.settings
 let field=fields[0],cursor=0
 ui.params={...defaults[ID]}
 ui.duration=()=>lesson.duration[Math.max(0,ui.mode)]
-const side=extras(ID,ui,()=>play(false),()=>{engine.view();sync()})
+const side=sense?senseTools({ID,lesson,ui,tr,read,txt,btn,el,on,lab,icon,
+ tour(){fullTour=true;$('explain').click();fullTour=false},
+ notes(){openInfo()},speak(i,j){sentence=[i,j];$('explain').click();sentence=null},
+ follow(){if(ui.follow){engine.release();ui.follow=false}else{ui.follow=true;engine.view()}engine.request()},
+ correct(){ui.trial=true;ui.params.correct=!side.corrected();readout();engine.request()},
+ go:demo,
+}):extras(ID,ui,()=>play(false),()=>{engine.view();sync()})
 function update({o,t,progress,anchor,w,h,active:flow}){
  cursor=t;amount=progress;side.update(o,t)
  if(ui.ended){ui.ended=false;playback()}
@@ -93,11 +106,37 @@ function update({o,t,progress,anchor,w,h,active:flow}){
  $('time').value=Math.round(t*1000);$('time').style.setProperty('--f',t*100+'%')
  txt($('clock'),Math.round(t*100)+'%')
  $('stage').style.setProperty('--floor',0)
+ if(sense&&ui.mode>=0&&ui.highlightKey!==o.cue[0]){
+  ui.highlight=o.cue[1].split(' ');ui.highlightKey=o.cue[0]
+  if(!qs.size&&!spoken)labelsUI()
+ }
  if(ui.labels)layoutTags({anchor,w,h})
- const m=ui.mode,trial=!plane&&!rocket&&m===6
+ const m=ui.mode,trial=ID==='emotion'&&m===6
  $('contexts').hidden=!trial
  let items=lesson.legends,phase=m<0?tr('演示进度','Timeline'):lesson.demos[m][en],values
- if(plane){
+ if(sense){
+  if(m>=0)phase=String(m+1).padStart(2,'0')+' · '+lesson.demos[m][en]
+  if(eye){
+   values=m===6?[[tr('近视','Myopia'),o.D,'D'],[tr('焦点','Focus'),o.delta>.01?tr('偏前','Front'):tr('清晰','Sharp'),'']]:[[tr('瞳孔','Pupil'),o.diameter.toFixed(1),'mm'],[tr('物距','Range'),Math.round(o.distance),'cm']]
+   if(m===1)values[1]=[tr('开口面积','Area'),o.area.toFixed(1),'mm²']
+   items=m===1?[]:m===5?[items[2]]:m===6?[[tr('远处的光','Distant rays'),'Distant rays','#e37919']]:items.slice(0,m<0||m===4?3:2)
+  }else{
+   values=[[tr('频率','Frequency'),o.freq,'Hz'],[tr('振幅','Amplitude'),Math.round(o.amp),'%']]
+   if(m===6){
+    values=[[tr('压差示意','Pressure'),Math.round(o.pressure*100),'%'],[tr('咽鼓管','Tube'),o.swallow>.15?tr('打开','Open'):tr('关闭','Shut'),'']]
+    items=[]
+   }
+  }
+  if(!ui.section)items=[]
+  if(!ui.trial&&m>=0){
+   const display=eye?({light:Math.round(o.light),distance:Math.round(o.distance),myopia:o.D}):({freq:o.freq,amp:Math.round(o.amp)})
+   const v=display[field[0]]
+   if(Number.isFinite(v)){
+    $('power').value=v;$('power').style.setProperty('--f',100*(v-field[3])/(field[4]-field[3])+'%')
+    txt($('percent'),v+field[6]);$('power').setAttribute('aria-valuetext',v+field[6])
+   }
+  }
+ }else if(plane){
   if(o.stall)phase=tr('失速 · 气流分离','Stall · separation')
   else if(m===1)phase=read(phases[t<.04?0:t<.43?1:t<.59?2:3])
   else if(m===5)phase=t<.51?tr('进近','Approach'):tr('接地减速','Braking')
@@ -171,6 +210,16 @@ function transport(){
 }
 function experiment(){
  const k=field[0]
+ if(sense){
+  if(!ui.trial)side.freeze(k)
+  const m=lesson.labs[fields.indexOf(field)],switching=m!==ui.mode
+  ui.mode=m;ui.trial=true;ui.section=!(eye&&m===1);ui.energy=true
+  if(switching){engine.view();engine.seek(.5)}
+  if(qs.size){qs.clear();active='';focusBack=null;ui.visibility='ghost'}
+  engine.separate(0)
+  if(!eye){if(cursor>=.999)engine.seek();ui.playing=true}
+  readout();sync();return
+ }
  if(plane){
   if(ui.mode!==0){ui.mode=0;engine.view()}
  }else{
@@ -185,11 +234,16 @@ $('time').oninput=e=>{ui.playing=false;playback();engine.seek(+e.target.value/10
 $('setting').onchange=e=>{setField(fields.find(f=>f[0]===e.target.value));experiment()}
 $('power').oninput=e=>{ui.params[field[0]]=Number(e.target.value);experiment()}
 function demo(i){
- if(ui.mode===i&&!qs.size){play();return}
+ if(ui.mode===i&&!qs.size&&!ui.trial){play();return}
  focusBack=null;ui.mode=i;ui.visibility='ghost';ui.section=rocket&&i===6||ID==='emotion';ui.energy=true
  qs.clear();active=''
  ui.brain=false;side.localize()
- if(plane){
+ if(sense){
+  ui.section=!(eye&&i===1)
+  ui.trial=false;ui.highlight=null;ui.highlightKey=''
+  ui.params={...defaults[ID]}
+  setField(fields[lesson.control[i]])
+ }else if(plane){
   ui.params={...defaults[ID]}
   setField(fields[i===6?3:0])
  }else if(rocket){
@@ -201,7 +255,17 @@ function demo(i){
 }
 function explanation(){
  const ids=[...qs],m=ui.mode
- if(ids.length)return ids.map(key=>({key,ids:[key],mode:m,section:ui.section}))
+ if(sense&&(sentence||fullTour||!ids.length)){
+  const chapters=sentence?[sentence[0]]:!fullTour&&m>=0?[m]:lesson.cues.map((_,i)=>i)
+  return chapters.flatMap(i=>lesson.cues[i].flatMap(([key,labels],j,all)=>{
+   if(sentence&&sentence[1]!==j)return []
+   return [{key,ids:labels.split(' '),mode:i,section:!(eye&&i===1),from:j/all.length,to:(j+1)/all.length}]
+  }))
+ }
+ if(ids.length)return ids.map(key=>{
+  const guidedMode=sense?(eye?({iris:1,pupil:1,lens:2,zonules:2,ciliary:2,retina:4,disc:5,nerve:5}[key]??0):({tube:6,vestibule:6,membrane:3,hair:5,auditory:5}[key]??1)):m
+  return {key,ids:[key],mode:guidedMode,section:ui.section,trial:sense?false:ui.trial}
+ })
  return (m>=0?[m]:plane?[0,1,2,4,6]:rocket?[1,2,3,4,5,7]:[0,1,5,6]).map(i=>({
   key:'scene'+i,ids:lesson.demos[i][2].split(' '),mode:i,section:rocket?i===6:ID==='emotion',view:lesson.angles[i]
  }))
@@ -220,7 +284,12 @@ function playback(){
   b.lastElementChild.replaceWith(icon(ui.playing&&i===ui.mode?'Pause':'Play'))
  }
 }
-function play(force){ui.playing=force??!ui.playing;if(ui.playing&&cursor>=.999)engine.seek();playback();engine.request()}
+function play(force){
+ if(sense&&!ui.guided&&ui.mode<0&&qs.size&&force!==false){
+  ui.mode=explanation().find(s=>s.key===active)?.mode??0
+  setField(fields[lesson.control[ui.mode]])
+ }
+ if(sense&&!ui.guided&&ui.mode<0&&!qs.size&&!amount&&force!==false){demo(0);return}ui.playing=force??!ui.playing;if(ui.playing&&cursor>=.999)engine.seek();playback();engine.request()}
 
 function sync(){
  if(!qs.has(active))active=Array.from(qs).at(-1)||''
@@ -260,6 +329,7 @@ function sync(){
  engine?.refresh()
 }
 function clear(){
+ if(sense&&qs.size)engine?.view()
  qs.clear();focusBack=null;active='';ui.visibility='ghost';sync()
 }
 function toggle(id){
@@ -268,6 +338,7 @@ function toggle(id){
   ui.playing=false;ui.mode=-1;engine.seek(0);engine.view()
  }
  voice?.stop()
+ if(sense&&ui.follow)engine.release()
  if(focusBack){focusBack=null;ui.visibility='ghost'}
  if(qs.has(id))qs.delete(id)
  else{qs.add(id);active=id}
@@ -309,12 +380,13 @@ function localize(){
  info(doc,tr('聚焦与拆解','Focus and assembly'),tr('点击部件、标注或目录项，多选后其余部件会淡出。可选择只看所选，或独立查看当前部件。调节拆解滑块时，动态示意线会暂时隐藏。','Select parts, labels or directory entries to see through the assembly. Isolate a set or inspect one part. Flow is hidden while separated.'))
  info(doc,tr('互动实验','Experiments'),tr('点下方带箭头的变量名切换实验条件，拖动其下方的滑块调节数值。拖动进度条会自动暂停。点播放继续。点波形控制音效，点扬声器播放讲解。','Choose a variable in the bottom menu and drag its slider. Scrubbing pauses playback. Use Play to continue, the waveform for effects, and the speaker for narration.'))
  info(doc,tr('示意范围','Model scope'),read(lesson.scope))
+ if(sense)info(doc,tr('跟着镜头学','Guided views'),tr('全程讲解会逐节播放。选一节再点讲解可单独听。点图解可逐句回听和自测。拖动或缩放接管镜头，重新点跟随可继续。','Play the full tour or select a chapter and press Explain. Open Notes for individual sentences and a quick check. Drag to take over, then press Follow to rejoin.'))
  side.localize();transport();sync()
 }
 function openInfo(){
  const details=$('details'),d=$('detail-text')
  d.replaceChildren();txt($('detail-title'),active?name(active):read(lesson.title))
- if(ui.mode>=0){
+ if(ui.mode>=0&&!sense){
   const a=lesson.demos[ui.mode];info(d,a[en],a[3+en])
  }
  if(active){
@@ -322,8 +394,9 @@ function openInfo(){
   for(const id of qs)if(id!==active){
    const b=btn(name(id),()=>{active=id;sync();details.close();openInfo()});b.append(icon('ArrowRight'));d.append(b)
   }
- }else d.append(el('p',read(lesson.scope)))
+ }else if(!sense)d.append(el('p',read(lesson.scope)))
  txt($('detail-focus'),focusBack?tr('返回组合','Return to selection'):tr('独立查看','Inspect'))
+ if(sense)side.note(d,active)
  $('detail-focus').hidden=!active
  details.showModal();d.scrollTop=0
 }
@@ -353,15 +426,16 @@ $('separate').onclick=()=>engine.separate(1,true)
 $('restore').onclick=()=>{
  ui.playing=false;large=false;ui.brain=false;side.localize();ui.labels=ui.energy=true;ui.section=false;ui.mode=-1;ui.params={...defaults[ID]}
  ui.speed=1;ui.load=60;$('speed').value='1'
+ if(sense)Object.assign(ui,{follow:!reduced,section:true,trial:false,highlight:null,highlightKey:''})
  clear();setField(fields[0]);engine.seek();engine.separate(0,true);engine.view()
  $('rail').scrollTop=0
 }
 for(const id of ['ghost','solo','solid'])$(id).onclick=()=>{ui.visibility=id;sync()}
-$('outside').onclick=()=>{ui.section=false;sync()}
-$('section').onclick=()=>{ui.section=true;sync()}
+$('outside').onclick=()=>{ui.section=false;if(sense&&eye&&ui.mode!==1){ui.follow=false;engine.view(-.88,.17)}sync()}
+$('section').onclick=()=>{ui.section=true;if(sense&&eye&&ui.mode===1){ui.follow=false;engine.view()}sync()}
 $('in').onclick=()=>engine.magnify(1.22)
 $('out').onclick=()=>engine.magnify(1/1.22)
-$('fit').onclick=()=>engine.view()
+$('fit').onclick=()=>{if(sense)ui.follow=false;engine.view()}
 $('label-switch').onclick=()=>{ui.labels=!ui.labels;sync()}
 $('flow').onclick=()=>{ui.energy=!ui.energy;sync()}
 $('large').onclick=()=>{large=!large;sync()}
@@ -379,21 +453,33 @@ localize()
 try{
  engine=studio(ID,ui,toggle,update)
  voice=installVoice({
-  context:()=>({ids:[...qs],steps:explanation()}),
-  begin({ids,demo}){
+  context:()=>({ids:fullTour||sentence?[]:[...qs],steps:explanation(),auto:fullTour||!!sentence}),
+  begin({ids,auto}){
+   const oldField=field
    const guide=engine.guide()
+   if(sense&&!ids.length){
+    ui.params={...defaults[ID]};ui.brain=false;ui.visibility='ghost'
+    if(auto&&!reduced)ui.follow=true
+   }
    return {
     cue(step,manual){
      spoken=step.ids
      ui.chosen=new Set(ids)
      guide.scene(step,manual)
      on($('section'),ui.section);on($('outside'),!ui.section);on($('flow'),true)
+     if(sense&&!ids.length){
+      setField(fields[lesson.control[step.mode]])
+      const scene=lesson.demos[step.mode]
+      $('starter').hidden=true;$('story').hidden=false
+      txt($('story').firstChild,scene[en]);txt($('story').lastChild,scene[3+en])
+      ui.highlightKey=''
+     }
      labelsUI();playback()
     },
     frame:guide.frame,
     play,
     finish(manual){
-     spoken=null;guide.end(manual);sync()
+     spoken=null;guide.end(manual);if(sense)setField(oldField);sync()
     }
    }
   }

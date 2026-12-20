@@ -1,0 +1,66 @@
+#app:is([data-topic=eye],[data-topic=ear]) #viewer{background:radial-gradient(ellipse at 50% 51%,#dcecf648,transparent 68%)}
+#lessonBar{display:flex;align-items:center;gap:5px;margin:13px 0 5px}
+#lessonBar button{flex:auto;border:1px solid #dbe0e6;color:#4c5a68;padding:0 6px;background:white;font-size:12px;gap:5px;white-space:nowrap}
+#lessonBar svg{width:15px;height:15px}
+#lessonBar #tour{background:#212830;color:#fff;border-color:#212830}
+#lessonBar #follow[aria-pressed=true]{background:#fff1ea;color:#c54323;border-color:#f1bfae}
+#lessonBar+#demos{margin:9px 0 12px}
+#lessonBar+#demos button{min-height:clamp(30px,4.3vh,42px)}
+#app #views #correction{color:#b8361f}
+#diagram,.study{background:white;border:1px solid #dde4ea;flex-direction:column;padding:8px 10px;width:100%;align-items:stretch;gap:3px;color:#415268;margin:5px 0 12px}
+#diagram span{font-size:12px;display:flex;justify-content:space-between}
+#diagram span:after{content:'↗';color:#7c8794}
+#diagram canvas,.study canvas{display:block;width:100%}
+#diagram canvas{max-height:93px;object-fit:contain}
+#app.selected #diagram{display:none}
+#detail-text:has(.study){max-height:min(67dvh,660px);padding:0 3px}
+.study{border-radius:16px;background:#f6f9fc;text-align:center;margin:14px 0 6px;font-size:13px}
+.study canvas{margin:6px auto 0;max-width:445px}
+#detail-text button.quote{font-weight:460;line-height:1.65;border-radius:0;color:#344556;border-bottom:1px solid #ecedf0;padding:10px 0}
+#detail-text button.quote:hover,#detail-text button.quote svg{color:#d04228}
+#detail-text button.quote svg{flex-shrink:0}
+.answers{display:flex;gap:7px;margin:10px 0 0}
+#detail-text .answers button{justify-content:center;background:#f1f5f8;border-radius:9px;padding:7px 10px;font-size:13px;text-align:center}
+#detail-text .answers [data-right=true]{background:#d7f7ee;color:#08705f}
+#detail-text .answers [data-right=false]{background:#ffede7;color:#b8341e}
+#app:is([data-topic=ear],[data-topic=eye]) #more{display:flex;gap:1px;font-size:11px;color:#64738a}
+#app:is([data-topic=ear],[data-topic=eye]) #more svg{width:12px}
+#app:is([data-topic=ear],[data-topic=eye]) #rail:not(:has(#current:not([hidden]))) #more{display:none}
+@media(min-width:961px) and (min-height:601px){
+ #app:is([data-topic=ear],[data-topic=eye]) #rail{padding-top:clamp(10px,2vh,25px)}
+ #app:is([data-topic=ear],[data-topic=eye]) #rail:has(#story:not([hidden])) #demos button{min-height:clamp(28px,4vh,42px)}
+ #app:is([data-topic=ear],[data-topic=eye]) #rail:has(#story:not([hidden])) #demos{gap:5px;margin:9px 0}
+ #app:is([data-topic=ear],[data-topic=eye]) #rail #story p{font-size:13px;line-height:1.55}
+}
+@media(max-height:730px),(max-width:960px){
+ #diagram{display:none}
+ #lessonBar{margin:5px 0}
+ #lessonBar button{padding:0 4px;gap:3px;min-height:29px}
+ #lessonBar svg{width:14px}
+}
+@media(max-width:960px) and (orientation:portrait){
+ #rail #lessonBar button{font-size:12px;min-height:30px}
+ #app:is([data-topic=ear],[data-topic=eye]) #title{font-size:19px}
+ #app:is([data-topic=ear],[data-topic=eye]) #demos{margin-top:4px}
+ #app:is([data-topic=ear],[data-topic=eye]) #stage{bottom:calc(var(--tool) + 38px)}
+}
+@media(max-height:600px) and (orientation:landscape),(max-width:960px) and (orientation:landscape){
+ #lessonBar button{font-size:10px;min-height:25px;padding:0 3px}
+ #lessonBar svg{display:none}
+ #lessonBar+#demos button{min-height:25px}
+ #app:is([data-topic=ear],[data-topic=eye]) #phase{font-size:10px}
+ #app:is([data-topic=ear],[data-topic=eye]) #values{gap:6px}
+}
+@media(max-width:360px) and (orientation:portrait){
+ #app:is([data-topic=ear],[data-topic=eye]) #views #correction{padding-inline:2px}
+ #app:is([data-topic=ear],[data-topic=eye]) #title{font-size:17px}
+}
+
+#hintLine{display:none}
+@media(max-width:960px) and (orientation:portrait) and (min-height:710px){
+ #hintLine{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:auto;font-size:12px;line-height:1.54;color:#3c4c61;max-height:56px;margin:2px 2px 4px}
+}
+#app:is([data-topic=ear],[data-topic=eye]) #story p{line-height:1.6}
+#app:is([data-topic=ear],[data-topic=eye]) #diagram+div+div p{font-size:13px}
+
+#microKey{position:absolute;transform:translate(-50%,-30%);background:#153a51;color:white;border:1px solid #cce2ef;box-shadow:0 3px 10px #132b3a19;line-height:1.34;padding:4px 10px;border-radius:14px;pointer-events:none;white-space:nowrap}

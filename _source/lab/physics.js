@@ -3,7 +3,9 @@ export const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x))
 export const ramp=(x,a,b)=>{const s=clamp((x-a)/(b-a));return s*s*(3-2*s)}
 export const rad=Math.PI/180, tau=2*Math.PI
 export const ranges=[[0,1],[0,.16],[.14,.34],[.32,.5],[.48,.64],[.65,1],[.52,.69],[0,1]]
+import {senseDefaults,sensory} from './senses.js'
 export const defaults={
+ ...senseDefaults,
  plane:{speed:100,alpha:8,flap:0,thrust:46,rho:100,mass:60},
  rocket:{pressure:100,orbit:100,inside:0},
  emotion:{pulse:108,scene:0,breath:6}
@@ -90,6 +92,7 @@ export function physiology(m,p,a){
  return o
 }
 export function sample(id,ui,p){
+ if(senseDefaults[id])return sensory(id,ui,p)
  const fn=id==='plane'?flight:id==='rocket'?ascent:physiology
  return fn(ui.mode,p,ui.params)
 }

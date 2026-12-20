@@ -1,7 +1,9 @@
+import {senses,senseSound} from './senses.js'
 import plane from './plane.json'
 import rocket from './rocket.json'
 import emotion from './emotion.json'
 export const LESSONS={
+ ...senses,
  plane:{...plane,no:'06',title:['飞机如何飞行','How planes fly'],sub:['空气动力学 · 双发客机','Aerodynamics · Twinjet'],
  intro:['点选任意零件，或在下方切换参数。把空气密度拉到零，观察升力和推力。','Select a part or choose a control below. Set density to zero and watch lift and thrust.'],
  scope:['以翼面积 122.6 平方米的双发客机为例。升力等于动压、翼面积和升力系数的乘积。系数曲线、舵面动作、流线和压力着色为教学近似。箭长按力的平方根缩放，风扇慢放，航迹按预设展示。参数实验不作飞行预测。','Illustrative 122.6 m² twinjet. Lift equals dynamic pressure times area times lift coefficient. Coefficients, surface motions, streamlines and pressure shading are illustrative. Arrow lengths scale with the square root of force. Fan motion is slowed. Scripted manoeuvres are not flight predictions.'],
@@ -33,6 +35,7 @@ export function sound(sfx,id,mode,o,t){
  sfx.lesson({...o,t,mode},(mix,last)=>{
   if(last.mode!==mode||t<last.t)return
   const passes=x=>last.t<x&&t>=x
+  if(senses[id])return senseSound(id,mode,o,t,mix,last)
   if(id==='plane'){
    const speed=o.v/100,f=o.rot/100*o.rho
    mix.layer('air',610+speed*310,.167*speed*o.rho,'wind')
