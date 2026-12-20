@@ -149,15 +149,7 @@ node sites/partwise-ideas-neo-icc/test/community.js
 
 日常构建优先复用 `voice/media/` 里的 MP3，缺少时回退至仓库根目录。还需要对应的 `voice/media/` 的采样位置表。讲稿按“标识符 | 中文 | 英文”存储于十个主题的 TXT 文件。修改讲稿后应重新合成对应音轨和位置表，再执行构建。使用 `node voice/check.mjs` 可以用 FFmpeg 逐段验证音频时长、信号电平及部件覆盖。第 6 到 10 课的音频和部件检查请另运行 `node lab/check.mjs`。
 
-前八课保留既有音轨。第 9 和 10 课的本地讲解使用 [Kokoro v1.0 多语言模型](https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/kokoro-multi-lang-v1_0.tar.bz2)，普通话使用 zm_yunjian，英语使用 am_onyx。模型无需随网站部署。只有重新合成才需要 Python、`sherpa-onnx==1.13.8`、`numpy==2.2.6` 和支持 libmp3lame 的 FFmpeg。在 `_source` 内解压模型，确认存在 `kokoro-multi-lang-v1_0/model.onnx`，再执行下列命令。请勿提交模型或生成的 wav 缓存目录。
-
-```sh
-python3 voice/record.py zh eye ear
-python3 voice/record.py en eye ear
-python3 voice/segment_senses.py
-node lab/check.mjs
-bash portal-dev/rebuild.sh
-```
+全站十课旁白统一使用 Seed-TTS 3.0 声音复刻（`_source/voice/record_seed.py`，中文 `language_code=zh`，英文 `en-GB` 英式英语），输出逐句时间戳写入 `voice/media/`，再由 `pack.mjs` 写入各页 `voice-book`。早期原型曾用 Kokoro 本地模型生成第 9、10 课样音，现已替换为正式复刻音轨。重新生成时在具备私有配置的环境中运行 `record_seed.py`，再执行 `node lab/check.mjs`、`node lab/sense-check.mjs` 与 `node voice/check.mjs` 校验。
 
 更新时一同提交讲稿、位置表、生成的主题 HTML 和根目录的对应 MP3。音轨文件名后的版本号来自音频内容。浏览器不调用在线语音服务，也不会请求麦克风权限。
 
