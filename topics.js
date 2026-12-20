@@ -71,10 +71,6 @@ window.PARTWISE_TOPICS = [
     "enter": [
       "进入飞机",
       "Explore plane"
-    ],
-    "featured": [
-      "飞机如何飞行",
-      "How planes fly"
     ]
   },
   {
@@ -97,10 +93,6 @@ window.PARTWISE_TOPICS = [
     "enter": [
       "进入火箭",
       "Explore rocket"
-    ],
-    "featured": [
-      "火箭如何升空",
-      "How rockets fly"
     ]
   },
   {
@@ -123,10 +115,22 @@ window.PARTWISE_TOPICS = [
     "enter": [
       "探索情绪",
       "Explore feelings"
-    ],
-    "featured": [
-      "情绪如何产生",
-      "How we feel"
     ]
+  },
+  {
+    id: "eye", page: "eye.html", cover: "eye.webp", icon: "eye",
+    category: ["视觉科学", "Vision"],
+    title: ["人眼如何看见", "How we see"],
+    summary: ["调节明暗和物距，看光如何聚焦在视网膜上。", "Change light and distance to focus an image on the retina."],
+    enter: ["探索人眼", "Explore the eye"],
+    featured: ["人眼如何看见", "How we see"]
+  },
+  {
+    id: "ear", page: "ear.html", cover: "ear.webp", icon: "ear",
+    category: ["听觉科学", "Hearing"],
+    title: ["耳朵如何听见", "How we hear"],
+    summary: ["改变音高，追踪耳蜗里振动最强的位置。", "Change pitch and follow the vibration peak along the cochlea."],
+    enter: ["探索耳朵", "Explore the ear"],
+    featured: ["耳朵如何听见", "How we hear"]
   }
-]
+];

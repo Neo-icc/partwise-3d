@@ -4,7 +4,7 @@
 
 由 Stephen 校长手搓
 
-这是一个可扩展的 3D 互动主题目录。首页只显示主题入口。每次从目录选择一个主题后，浏览器才加载相应的互动内容。八个主题各有独立页面和分享地址。
+这是一个可扩展的 3D 互动主题目录。首页只显示主题入口。每次从目录选择一个主题后，浏览器才加载相应的互动内容。十个主题各有独立页面和分享地址。
 
 | 首页入口 | 页面 | 体验建议 |
 | --- | --- | --- |
@@ -16,8 +16,19 @@
 | 06「飞机如何飞行」 | [plane.html](https://neo-icc.github.io/partwise-3d/plane.html) | 调整迎角查看失速，再试无动力滑翔和空气实验。 |
 | 07「火箭如何升空」 | [rocket.html](https://neo-icc.github.io/partwise-3d/rocket.html) | 拖动发射时间轴，比较真空中的外部和舱内声音。进入轨道实验调节横向速度。 |
 | 08「情绪如何产生」 | [emotion.html](https://neo-icc.github.io/partwise-3d/emotion.html) | 点「脑区」观察脑结构。保持心率，切换不同情境。 |
+| 09「人眼如何看见」 | [eye.html](eye.html) | 改变亮度和物距，比较虹膜、悬韧带与晶状体的动作。 |
+| 10「耳朵如何听见」 | [ear.html](ear.html) | 调整音高和振幅，跟踪耳蜗中振动最强的位置。 |
 
 在任意互动页点左上角「返回首页」可重新选择主题。点击模型、标注或目录支持追加选择，再点移除。使用滚轮或双指捏合缩放，拖动可以转动视角。「清空选择」保留当前观察状态，「全部复原」恢复初始展示。
+
+## 09 和 10 · 感觉器官
+
+两课各有 7 节、23 个讲解片段和 14 个可选结构。点「全程讲解」连续学习，或选一节再点「讲解」。点「图解」逐句回听，读原理说明并做自测。拖动可接管视角，「跟随」恢复镜头运动。启用系统减弱动态效果后，自动跟随默认关闭。
+
+- 视觉实验中，物距改变晶状体调节量。近视对照采用简化的静态远视标，演示屈光力过强时焦点前移和负透镜的矫正作用。光路与形变为教学示意。
+- 听觉实验中，动画慢放，音调保持标示频率。频率位置按 Greenwood 人耳近似映射到耳蜗弧长，幅度使用相对单位。请从舒适的小音量开始。两课均不用于诊断、验光或测听。
+- 可参考 [美国国家眼科研究所的视觉说明](https://www.nei.nih.gov/learn-about-eye-health/healthy-vision/how-eyes-work) 和 [美国国家耳聋及其他沟通障碍研究所的听觉说明](https://www.nidcd.nih.gov/health/how-do-we-hear)。
+- 在 `_source` 运行 `node lab/sense-check.mjs` 检查结构、实验和镜头。运行 `node lab/check.mjs` 检查第 6 到 10 课的语音与时间轴。全站构建后运行 `node lab/sense-ui.mjs`、`OFFLINE=1 node lab/sense-ui.mjs` 和 `node lab/mobile-check.mjs` 验证在线目录、离线文件与触控。
 
 ## 两堂汽车课
 
@@ -33,7 +44,7 @@
 ## 第 6 至 8 课
 下方的变量菜单可切换实验。进度滑块以分段的演示时间定位，拖动会暂停。飞机的气流、压力着色和机动采用教学近似，不用于预测飞行。火箭的级间时间和位移经过压缩。轨道实验在球形地球引力场中从离地 400 公里处起算，忽略空气阻力。标记卫星已放大。情绪课用网络与身体的双向联系展示可能的体验，颜色和脉冲不代表测得的神经活动，不供诊断。
 
-在 `_source` 运行 `node lab/check.mjs` 检查三个模型和双语音轨。构建后运行 `node lab/ui-check.mjs` 进行桌面及模拟手机交互测试。新课源码在 `lab/`，封面为模型渲染的透明 WebP。站点用 `voice/pack.mjs` 从根目录读取新课音频，重复合成后应同时刷新时间表和文件。
+在 `_source` 运行 `node lab/check.mjs` 检查五个模型和双语音轨。构建后运行 `node lab/ui-check.mjs` 进行桌面及模拟手机交互测试。新课源码在 `lab/`，封面为模型渲染的透明 WebP。站点用 `voice/pack.mjs` 从根目录读取新课音频，重复合成后应同时刷新时间表和文件。
 
 ## 听讲解
 
@@ -47,7 +58,7 @@
 
 ## 运动音效
 
-点击任一课程的播放键或演示预设，听随运动变化的声音。工具栏的波形按钮「音效 / Sound」单独控制运转声，旁边的扬声器「讲解 / Explain」控制旁白。开启讲解后运转声会自动降低。静音偏好存于当前站点的浏览器本地存储，可在八课间保留。为了适应浏览器的自动播放策略，打开页面时不会主动播放声音。心脏初始自动搏动时可点波形按钮开启声音。
+点击任一课程的播放键或演示预设，听随运动变化的声音。工具栏的波形按钮「音效 / Sound」单独控制运转声，旁边的扬声器「讲解 / Explain」控制旁白。开启讲解后运转声会自动降低。静音偏好存于当前站点的浏览器本地存储，可在十课间保留。为了适应浏览器的自动播放策略，打开页面时不会主动播放声音。心脏初始自动搏动时可点波形按钮开启声音。
 
 | 课程 | 动作和声音的对应关系 |
 | --- | --- |
@@ -57,7 +68,7 @@
 | 涡轮增压 | 四缸四冲程每转有两次点火，用示例曲轴与增压器转速合成排气声、进气声和啸声。可见曲轴每跨过 180° 增加一次低频脉冲。 |
 | 徕卡 M6 | 对焦、光圈和快门盘随实际调节发声。曝光时对应释放、帘幕启动和闭合。过片时按胶片行程触发棘轮与拨杆回位。 |
 
-运转声由 `_source/sound/audio.js` 与 `_source/sound/motion.js` 在 Web Audio 中实时合成，控件样式在 `sound/sound.css`。这些模块编进八个 HTML 和离线包，不需要另找音效文件。十六个 `voice-*.mp3` 继续提供双语旁白。声音按教学节奏作听感近似，不代表录音采样、仪器读数或医疗听诊结果。
+运转声由 `_source/sound/audio.js` 与 `_source/sound/motion.js` 在 Web Audio 中实时合成，控件样式在 `sound/sound.css`。这些模块编进十个 HTML 和离线包，不需要另找音效文件。二十个 `voice-*.mp3` 继续提供双语旁白。声音按教学节奏作听感近似，不代表录音采样、仪器读数或医疗听诊结果。
 
 从源码构建后，进入 `_source/portal-dev`，用本地 Chromium 运行 `node sound-check.mjs`。测试从连接到音频输出的节点采样，分别检查播放有信号、暂停和静音归零、恢复、复原、事件、语言及重载保留。再运行 `node voice-check.mjs` 和 `node voice-layout.mjs` 检查旁白互不干扰和工具栏可达性。设备静音模式、蓝牙路由与实体扬声器仍需在真机验证。
 
@@ -95,21 +106,21 @@
 
 将上一项中的 `featured` 移到最新一课，填入中英文短标题即可切换首页「上新」入口。更新 topics.js 后同步递增首页与发布测试中的版本参数。
 
-这是新增主题的格式示例，当前目录包含自行车、心脏、电驱、涡轮增压发动机、徕卡 M6、飞机、火箭和情绪。添加新主题无需修改现有模型。更新已发布的模型时保留网页文件名，已有分享地址就可以继续使用。
+这是新增主题的格式示例，当前目录包含自行车、心脏、电驱、涡轮增压发动机、徕卡 M6、飞机、火箭、情绪、人眼和耳朵。添加新主题无需修改现有模型。更新已发布的模型时保留网页文件名，已有分享地址就可以继续使用。
 
 ## 部署
 
-此目录是纯静态站点，无需构建。将 `index.html`、`topics.js`、八个 HTML 互动页面、八个 WebP 封面和十六个 `voice-*.mp3` 音轨放在相同目录中。GitHub Pages 可以从主分支根目录发布。站点使用相对路径，可以放到仓库对应的子目录下。
+此目录是纯静态站点，无需构建。将 `index.html`、`topics.js`、十个 HTML 互动页面、十个 WebP 封面和二十个 `voice-*.mp3` 音轨放在相同目录中。GitHub Pages 可以从主分支根目录发布。站点使用相对路径，可以放到仓库对应的子目录下。
 
 ### 收藏夹和主屏幕图标
 
-发布时把 `favicon.ico`、`favicon.svg`、`partwise-16.png`、`partwise-32.png`、`apple-touch-icon.png`、`partwise-192.png`、`partwise-512.png` 和 `site.webmanifest` 一起放到页面所在目录。托管平台须优先返回真实图标文件，不能把这些请求重写成首页 HTML。首页和八个互动页共用带内容版本号的图标链接。旧收藏可能需要重新访问原网址后才更新。
+发布时把 `favicon.ico`、`favicon.svg`、`partwise-16.png`、`partwise-32.png`、`apple-touch-icon.png`、`partwise-192.png`、`partwise-512.png` 和 `site.webmanifest` 一起放到页面所在目录。托管平台须优先返回真实图标文件，不能把这些请求重写成首页 HTML。首页和十个互动页共用带内容版本号的图标链接。旧收藏可能需要重新访问原网址后才更新。
 
 `portal-dev/icons.mjs` 负责图标链接及清单。构建时直接复用 `portal-dev/art/`，单文件离线版保留内嵌图标。更换品牌时，使用已安装 sharp 和 ImageMagick 7 的环境运行 `node portal-dev/render-icons.cjs`，从首页标志生成图标，并同步更新各独立页的内嵌图标。
 
 ## 从源码重建和交接
 
-GitHub 仓库的 `_source` 目录保存可编辑源码和测试。根目录的 42 个前端文件可以直接发布。构建使用 Node.js 24、npm 和 Bash。在仓库根目录执行以下命令。
+GitHub 仓库的 `_source` 目录保存可编辑源码和测试。根目录的静态前端文件可以直接发布。构建使用 Node.js 24、npm 和 Bash。在仓库根目录执行以下命令。
 
 ```sh
 cd _source
@@ -122,7 +133,7 @@ node sites/partwise-ideas-neo-icc/test/community.js
 (cd heart && npm test)
 ```
 
-生成的 `partwise-3d/` 是网页版本，`Partwise-3D.html` 是单文件离线版。更新 GitHub Pages 前先验证生成的页面，再将 `partwise-3d/` 的 42 个文件同步回仓库根目录。编辑新主题时请改 `_source/portal-dev/topics.js` 和构建脚本中的资源清单，使下次构建保留改动。
+生成的 `partwise-3d/` 是网页版本，`Partwise-3D.html` 是单文件离线版。更新 GitHub Pages 前先验证生成的页面，再将 `partwise-3d/`  内的改动同步回仓库根目录，保留 globe-map.6e4c800a.json 等站点资源。编辑新主题时请改 `_source/portal-dev/topics.js` 和构建脚本中的资源清单，使下次构建保留改动。
 
 | 位置（相对于 `_source`） | 用途 |
 | --- | --- |
@@ -136,14 +147,15 @@ node sites/partwise-ideas-neo-icc/test/community.js
 
 ### 更新讲解
 
-日常构建优先复用 `voice/media/` 里的 MP3，缺少时回退至仓库根目录。还需要对应的 `voice/media/` 的采样位置表。讲稿按“标识符 | 中文 | 英文”存储于八个主题的 TXT 文件。修改讲稿后应重新合成对应音轨和位置表，再执行构建。使用 `node voice/check.mjs` 可以用 FFmpeg 逐段验证音频时长、信号电平及部件覆盖。八个主题共有 218 段讲稿，每段配有两种语言。
+日常构建优先复用 `voice/media/` 里的 MP3，缺少时回退至仓库根目录。还需要对应的 `voice/media/` 的采样位置表。讲稿按“标识符 | 中文 | 英文”存储于十个主题的 TXT 文件。修改讲稿后应重新合成对应音轨和位置表，再执行构建。使用 `node voice/check.mjs` 可以用 FFmpeg 逐段验证音频时长、信号电平及部件覆盖。第 6 到 10 课的音频和部件检查请另运行 `node lab/check.mjs`。
 
-前四课保留现有 Seed-TTS 音轨。新增三课合成使用 [Kokoro v1.0 多语言模型](https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/kokoro-multi-lang-v1_0.tar.bz2)，普通话使用 zm_yunjian，英语使用 am_onyx。模型无需随网站部署。只有重新合成才需要 Python、`sherpa-onnx==1.13.8`、`numpy==2.2.6` 和支持 libmp3lame 的 FFmpeg。在 `_source` 内解压模型，确认存在 `kokoro-multi-lang-v1_0/model.onnx`，再执行下列命令。请勿提交模型或生成的 wav 缓存目录。
+前八课保留既有音轨。第 9 和 10 课的本地讲解使用 [Kokoro v1.0 多语言模型](https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/kokoro-multi-lang-v1_0.tar.bz2)，普通话使用 zm_yunjian，英语使用 am_onyx。模型无需随网站部署。只有重新合成才需要 Python、`sherpa-onnx==1.13.8`、`numpy==2.2.6` 和支持 libmp3lame 的 FFmpeg。在 `_source` 内解压模型，确认存在 `kokoro-multi-lang-v1_0/model.onnx`，再执行下列命令。请勿提交模型或生成的 wav 缓存目录。
 
 ```sh
-python3 voice/record.py zh camera
-python3 voice/record.py en camera
-node voice/check.mjs
+python3 voice/record.py zh eye ear
+python3 voice/record.py en eye ear
+python3 voice/segment_senses.py
+node lab/check.mjs
 bash portal-dev/rebuild.sh
 ```
 
@@ -168,12 +180,12 @@ bash portal-dev/rebuild.sh
 
 ## 发布后检查
 
-- 在未登录 GitHub 的浏览器中访问首页。确认第一行是自行车和心脏，第二行是电驱和涡轮增压发动机，第三行是徕卡 M6 和飞机，第四行是火箭和情绪，点击卡片或按钮只打开相应主题。
-- 逐一直接打开八个互动页地址并刷新，检查返回首页、切换主题、语言、模型显示和控制器。
+- 在未登录 GitHub 的浏览器中访问首页。确认第一行是自行车和心脏，第二行是电驱和涡轮增压发动机，第三行是徕卡 M6 和飞机，第四行是火箭和情绪，第五行是眼睛和耳朵，点击卡片或按钮只打开相应主题。
+- 逐一直接打开十个互动页地址并刷新，检查返回首页、切换主题、语言、模型显示和控制器。
 - 测试手机竖屏和横屏。依次触发各个联动演示、调速和暂停，验证多选、透视、独立查看、清空和复原。
 - 开启讲解，检查暂停、继续、停止、语言切换和字幕。检查全部音轨能以音频类型正常加载，断网后验证单文件离线版。
 - 若服务对象位于中国大陆，请从目标网络实测。GitHub Pages 的连通性会受地区、运营商和时段影响。
 
 ## 适用范围
 
-八套模型用于解释结构和原理。心脏运动、心室容积和循环输运时间采用教学示意，不用于临床诊断。自行车和汽车的部件与运动模型不用于生产加工。前端所用 Three.js、Lucide 和 Inter 的许可声明内嵌在相应页面中。
+十套模型用于解释结构和原理。心脏运动、心室容积和循环输运时间采用教学示意，不用于临床诊断。自行车和汽车的部件与运动模型不用于生产加工。前端所用 Three.js、Lucide 和 Inter 的许可声明内嵌在相应页面中。
