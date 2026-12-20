@@ -7,6 +7,7 @@ npm run build -- --outDir portal-dev/built-bike
 node engines/build.mjs
 node camera/build.mjs
 node lab/check.mjs
+node lab/sense-check.mjs
 node lab/build.mjs
 cd portal-dev
 node build.mjs

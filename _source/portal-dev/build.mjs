@@ -23,10 +23,12 @@ for(const [id,file,key] of [['bicycle','portal-dev/built-bike/index.html','separ
  apps[id]=doc
  writeFileSync(site+id+'.html',liveDoc(onlineAudio(doc,site)))
 }
-for(const id of ['motor','turbo','camera','plane','rocket','emotion']){
+for(const id of ['motor','turbo','camera','plane','rocket','emotion','eye','ear']){
  const raw=text('built-'+id+'/index.html')
  apps[id]=raw
- writeFileSync(site+id+'.html',liveDoc(onlineAudio(raw,site)))
+ const web=liveDoc(onlineAudio(raw,site))
+ // Remove trailing blanks in generated GLSL snippets on new pages.
+ writeFileSync(site+id+'.html',id==='eye'||id==='ear'?web.replace(/[ \t]+$/gm,''):web)
  writeFileSync(site+id+'.webp',readFileSync('art/'+id+'0.webp'))
 }
 const embedded=JSON.stringify(apps).replace(/</g,'\\u003c')
